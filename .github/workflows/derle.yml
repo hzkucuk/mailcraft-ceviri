@@ -98,10 +98,27 @@ jobs:
             echo "MAILCRAFT_REQUIRE_WINRES=1"
             echo "CRT=-C target-feature=+crt-static"
           } >>"$GITHUB_ENV"
-          if [ "${{ matrix.hedef }}" = aarch64-pc-windows-msvc ]; then
-            # ggml, ARM'de Microsoft'un derleyicisini kabul etmez.
-            echo "CMAKE_GENERATOR_TOOLSET=ClangCL" >>"$GITHUB_ENV"
-          fi
+      - name: Windows ARM'de Clang
+        if: matrix.hedef == 'aarch64-pc-windows-msvc'
+        shell: pwsh
+        run: |
+          # ggml, ARM'de Microsoft'un derleyicisini kabul etmez: Clang, Ninja ile. Ninja,
+          # Visual Studio'nun ortamını kendisi bulamaz; buradan verilir.
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -property installationPath
+          $var = $env:Path -split ';'
+          $yeni = @()
+          cmd /c "`"$vs\VC\Auxiliary\Build\vcvarsarm64.bat`" >nul && set" | ForEach-Object {
+            if ($_ -match '^(INCLUDE|LIB|LIBPATH)=') { $_ >> $env:GITHUB_ENV }
+            elseif ($_ -match '^Path=(.*)$') { $yeni = $Matches[1] -split ';' | Where-Object { $_ -and $var -notcontains $_ } }
+          }
+          $clang = @("$vs\VC\Tools\Llvm\ARM64\bin", "$env:ProgramFiles\LLVM\bin") | Where-Object { Test-Path "$_\clang-cl.exe" } | Select-Object -First 1
+          if (-not $clang) { throw 'clang-cl yok' }
+          "clang: $clang"
+          # Sonra yazılan öne geçer.
+          [array]::Reverse($yeni)
+          $yeni >> $env:GITHUB_PATH
+          $clang >> $env:GITHUB_PATH
+          'CMAKE_GENERATOR=Ninja', 'CC_aarch64_pc_windows_msvc=clang-cl', 'CXX_aarch64_pc_windows_msvc=clang-cl' >> $env:GITHUB_ENV
       - name: Yardımcılar
         env:
           # Model çalıştıran kod için: AVX2 2013'ten beri hemen her işlemcide var, onsuz çok yavaş.
