@@ -1,6 +1,6 @@
 # MailCraft Çeviri'nin Windows ve Linux yardımcıları: çeviri ve dikte, yerel modellerle.
 [workspace]
-members = ["ceviri", "dikte"]
+members = ["ceviri", "dikte", "indir", "ortak"]
 resolver = "3"
 
 [profile.release]

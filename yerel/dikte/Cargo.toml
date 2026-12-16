@@ -10,6 +10,7 @@ description = "MailCraft Çeviri'nin Windows ve Linux dikte yardımcısı: bu bi
 unsafe_code = "forbid"
 
 [dependencies]
+mailcraft-yerel-ortak = { path = "../ortak" }
 cpal = "0.18"
 serde_json = "1"
 sherpa-onnx = "2.0.4"

@@ -1,0 +1,16 @@
+[package]
+name = "mailcraft-modeller"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+publish = false
+description = "Yerel çeviri ve dikte modellerini indirir"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[dependencies]
+mailcraft-yerel-ortak = { path = "../ortak" }
+serde_json = "1"
+sha2 = "0.10"
+ureq = "3"

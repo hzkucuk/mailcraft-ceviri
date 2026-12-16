@@ -13,32 +13,17 @@ use llama_cpp_2::sampling::LlamaSampler;
 
 use crate::metin;
 
-/// Modelin dosya adı, `modeller` klasöründe.
-const DOSYA: &str = "ceviri.gguf";
 /// Modelin bir seferde gördüğü en çok sözcük parçası (soru ve cevap birlikte).
 const PENCERE: u32 = 4096;
 /// Bir seferde çevrilen en çok harf: cevabı da pencereye sığar.
 const PARCA: usize = 2_000;
 
-/// Model bu bilgisayarda nerede; yoksa `None`.
+/// Model bu bilgisayarda nerede; yoksa `None`. `MAILCRAFT_CEVIRI_MODELI` başka bir dosya gösterir.
 pub fn yolu() -> Option<PathBuf> {
-    let yol = match std::env::var_os("MAILCRAFT_CEVIRI_MODELI") {
-        Some(y) => PathBuf::from(y),
-        None => klasor()?.join(DOSYA),
-    };
-    yol.is_file().then_some(yol)
-}
-
-/// Modellerin klasörü: Windows'ta `%LOCALAPPDATA%`, diğerlerinde `~/.local/share` altında.
-fn klasor() -> Option<PathBuf> {
-    let kok = if cfg!(windows) {
-        PathBuf::from(std::env::var_os("LOCALAPPDATA")?)
-    } else if let Some(x) = std::env::var_os("XDG_DATA_HOME").filter(|x| !x.is_empty()) {
-        PathBuf::from(x)
-    } else {
-        PathBuf::from(std::env::var_os("HOME")?).join(".local/share")
-    };
-    Some(kok.join("mailcraft-ceviri").join("modeller"))
+    match std::env::var_os("MAILCRAFT_CEVIRI_MODELI") {
+        Some(y) => Some(PathBuf::from(y)).filter(|y| y.is_file()),
+        None => mailcraft_yerel_ortak::yerleri(mailcraft_yerel_ortak::CEVIRI)?.pop(),
+    }
 }
 
 fn yazi(e: impl std::fmt::Display) -> String {

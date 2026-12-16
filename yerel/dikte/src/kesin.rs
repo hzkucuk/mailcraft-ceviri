@@ -13,7 +13,7 @@ pub struct Kesin {
 }
 
 pub fn baslat(y: &Yollar, dil: &str) -> Option<Kesin> {
-    let yol = y.kesin.clone()?;
+    let yol = y.kesin.clone();
     let dil = dil.split(['-', '_']).next().unwrap_or("tr").to_string();
     let (ver, gelen) = channel::<Vec<f32>>();
     let (yazildi, al) = channel();
