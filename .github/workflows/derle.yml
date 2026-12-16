@@ -98,6 +98,10 @@ jobs:
             echo "MAILCRAFT_REQUIRE_WINRES=1"
             echo "CRT=-C target-feature=+crt-static"
           } >>"$GITHUB_ENV"
+          if [ "${{ matrix.hedef }}" = aarch64-pc-windows-msvc ]; then
+            # ggml, ARM'de Microsoft'un derleyicisini kabul etmez.
+            echo "CMAKE_GENERATOR_TOOLSET=ClangCL" >>"$GITHUB_ENV"
+          fi
       - name: Yardımcılar
         env:
           # Model çalıştıran kod için: AVX2 2013'ten beri hemen her işlemcide var, onsuz çok yavaş.
