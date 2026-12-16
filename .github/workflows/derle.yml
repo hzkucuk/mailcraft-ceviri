@@ -1,0 +1,137 @@
+# MailCraft'ın kaynağını alır, eklemelerimizi uygular ve Windows ile Linux için derler.
+# Elle başlatılır: Actions › Derle › Run workflow.
+name: Derle
+
+on:
+  workflow_dispatch:
+    inputs:
+      mailcraft:
+        description: "MailCraft sürümü (yama/cevir-<sürüm>.patch olmalı)"
+        type: string
+        default: "0.45.0"
+      modelle_dene:
+        description: "Modelleri indirip gerçek bir çeviri ve dikte de dene (3 GB iner)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: derle
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: never
+  CARGO_INCREMENTAL: 0
+  # storytold/craft-fonts: MailCraft'ın release.yml'indekiyle aynı.
+  CRAFT_FONTS_REF: b076417b5880bd4154bd22f00695b1d28c6bea83
+
+jobs:
+  derle:
+    name: ${{ matrix.ad }}
+    runs-on: ${{ matrix.makine }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { ad: windows-x64, makine: windows-latest, hedef: x86_64-pc-windows-msvc, uzanti: .exe }
+          - { ad: windows-arm64, makine: windows-11-arm, hedef: aarch64-pc-windows-msvc, uzanti: .exe }
+          - { ad: linux-x86_64, makine: ubuntu-22.04, hedef: x86_64-unknown-linux-gnu, uzanti: "" }
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: storytold/craft-common-actions/actions/checkout-craft-fonts@main
+        with:
+          ref: ${{ env.CRAFT_FONTS_REF }}
+      - uses: storytold/craft-common-actions/actions/checkout-craft-i18n@main
+      - name: MailCraft'ın kaynağı ve eklemelerimiz
+        env:
+          SURUM: ${{ inputs.mailcraft }}
+        run: |
+          git config --global core.autocrlf false
+          git clone -q --depth 1 --branch "v$SURUM" https://github.com/ZIDAN44/mailcraft.git kaynak
+          cd kaynak
+          git apply "../yama/cevir-$SURUM.patch"
+          # craft-i18n'in sabitlendiği yer değiştiyse derleme eski sözlükle sürmesin.
+          diff <(tr -d '[:space:]' < craft-i18n.rev) <(tr -d '[:space:]' < ../craft-i18n.rev)
+      - uses: step-security/dtolnay-rust-toolchain@8dd607977d06adf4ed49b190381e74c17a9dd25f # v1.0.0
+        with:
+          toolchain: stable
+          targets: ${{ matrix.hedef }}
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: ${{ matrix.ad }}
+          workspaces: |
+            yerel
+            kaynak
+      - name: Linux kitaplıkları
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libxkbcommon-dev libwayland-dev libx11-dev \
+            libxrandr-dev libxi-dev libgl1-mesa-dev libasound2-dev libdbus-1-dev pkg-config libclang-dev
+      - name: Windows ayarları
+        if: runner.os == 'Windows'
+        run: |
+          # C çalışma kitaplığı içine konur: kullanıcının ayrıca bir şey kurması gerekmez.
+          {
+            echo "LLAMA_STATIC_CRT=1"
+            echo "CMAKE_POLICY_DEFAULT_CMP0091=NEW"
+            echo "CMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded"
+            echo "MAILCRAFT_REQUIRE_WINRES=1"
+            echo "CRT=-C target-feature=+crt-static"
+          } >>"$GITHUB_ENV"
+      - name: Yardımcılar
+        env:
+          # Model çalıştıran kod için: AVX2 2013'ten beri hemen her işlemcide var, onsuz çok yavaş.
+          ISLEMCI: ${{ contains(matrix.hedef, 'x86_64') && '-C target-feature=+avx2,+fma,+f16c,+bmi2' || '' }}
+        working-directory: yerel
+        run: |
+          export RUSTFLAGS="${CRT:-} $ISLEMCI"
+          cargo test --release --locked --target ${{ matrix.hedef }}
+          cargo build --release --locked --target ${{ matrix.hedef }}
+      - name: Modellerle deneme
+        if: inputs.modelle_dene
+        working-directory: yerel/target/${{ matrix.hedef }}/release
+        run: |
+          export MAILCRAFT_MODELLER="$RUNNER_TEMP/modeller"
+          # Girdisi kapanınca durur: bitene kadar açık tutulur.
+          sleep 1800 > >(./mailcraft-modeller ceviri >ceviri.log) &
+          sleep 1800 > >(./mailcraft-modeller dikte >dikte.log) &
+          for i in $(seq 170); do
+            [ "$(cat ceviri.log dikte.log | grep -cE 'ready|error')" = 2 ] && break
+            sleep 10
+          done
+          tail -n 1 ceviri.log dikte.log
+          ls -la "$MAILCRAFT_MODELLER"
+          time (echo '{"texts":["Could you let me know by Friday whether the payment has been processed?"]}' | ./mailcraft-ceviri)
+      - name: Program
+        working-directory: kaynak
+        env:
+          CRAFT_FONTS_DIR: ${{ github.workspace }}/craft-fonts
+          CRAFT_FONTS_REQUIRED: "1"
+        run: |
+          export RUSTFLAGS="${CRT:-}"
+          cargo build --release --locked -p mailcraft --target ${{ matrix.hedef }}
+      - name: Topla
+        run: |
+          D="cikti/MailCraft-Ceviri-${{ inputs.mailcraft }}-${{ matrix.ad }}"
+          mkdir -p "$D"
+          cp "kaynak/target/${{ matrix.hedef }}/release/mailcraft${{ matrix.uzanti }}" "$D/"
+          for y in mailcraft-ceviri mailcraft-dikte mailcraft-modeller; do
+            cp "yerel/target/${{ matrix.hedef }}/release/$y${{ matrix.uzanti }}" "$D/"
+          done
+          cp README.md LICENSE-MIT LICENSE-APACHE kaynak/ATTRIBUTION.md "$D/"
+          if [ "$RUNNER_OS" = Windows ]; then cp kaynak/packaging/windows/portable.txt "$D/"; fi
+          ls -la "$D"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.ad }}
+          path: cikti/*
+          if-no-files-found: error
