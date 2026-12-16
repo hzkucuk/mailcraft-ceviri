@@ -60,10 +60,21 @@ jobs:
           git apply "../yama/cevir-$SURUM.patch"
           # craft-i18n'in sabitlendiği yer değiştiyse derleme eski sözlükle sürmesin.
           diff <(tr -d '[:space:]' < craft-i18n.rev) <(tr -d '[:space:]' < ../craft-i18n.rev)
-      - uses: step-security/dtolnay-rust-toolchain@8dd607977d06adf4ed49b190381e74c17a9dd25f # v1.0.0
-        with:
-          toolchain: stable
-          targets: ${{ matrix.hedef }}
+      - name: Rust
+        run: |
+          if ! command -v rustup >/dev/null; then
+            if [ "$RUNNER_OS" = Windows ]; then
+              curl -fsSL -o rustup-init.exe "https://static.rust-lang.org/rustup/dist/${{ matrix.hedef }}/rustup-init.exe"
+              ./rustup-init.exe -y --profile minimal && rm rustup-init.exe
+            else
+              curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal
+            fi
+            echo "$HOME/.cargo/bin" >>"$GITHUB_PATH"
+            export PATH="$HOME/.cargo/bin:$PATH"
+          fi
+          rustup toolchain install stable --profile minimal --target ${{ matrix.hedef }}
+          rustup default stable
+          rustc -vV
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           key: ${{ matrix.ad }}
