@@ -55,13 +55,36 @@ fn main() {
     });
 }
 
+/// Bağlantı koptuğunda, hiç ilerlemeden üst üste en çok bu kadar yeniden denenir; arada beklenir.
+const DENEME: u32 = 5;
+const ARA: Duration = Duration::from_secs(3);
+
+/// Koptukça `dene`r; `dene` bir şey indirebildiyse bunu bildirir, sayaç baştan başlar.
+fn israrla(deneme: u32, ara: Duration, dene: &mut dyn FnMut(&mut bool) -> Result<(), Hata>) -> Result<(), Hata> {
+    let mut kalan = deneme;
+    loop {
+        let mut ilerledi = false;
+        match dene(&mut ilerledi) {
+            Err(Hata::Ag) if ilerledi => kalan = deneme,
+            Err(Hata::Ag) if kalan > 0 => kalan -= 1,
+            sonuc => return sonuc,
+        }
+        std::thread::sleep(ara);
+    }
+}
+
 fn hepsi(klasor: &Path, dosyalar: &[Dosya], ilerle: &mut dyn FnMut(u64, u64)) -> Result<(), Hata> {
     std::fs::create_dir_all(klasor).map_err(disk)?;
     let toplam = dosyalar.iter().map(|d| d.boy).sum();
     let mut once = 0;
     for d in dosyalar {
         ilerle(once, toplam);
-        bir(klasor, d, &mut |n| ilerle(once + n, toplam))?;
+        israrla(DENEME, ARA, &mut |ilerledi| {
+            bir(klasor, d, &mut |n| {
+                *ilerledi = true;
+                ilerle(once + n, toplam);
+            })
+        })?;
         once += d.boy;
     }
     Ok(())
@@ -215,6 +238,31 @@ mod tests {
         // Yerindeyse ağa çıkılmaz.
         assert_eq!(bir(&k, &dosya("http://127.0.0.1:1/", OZET), &mut |_| {}), Ok(()));
         std::fs::remove_dir_all(k).unwrap();
+    }
+
+    #[test]
+    fn kopunca_yeniden_denenir() {
+        let mut sonuclar = vec![
+            (false, Ok(())),
+            (false, Err(Hata::Ag)),
+            (true, Err(Hata::Ag)),
+            (false, Err(Hata::Ag)),
+        ];
+        let mut dene = |ilerledi: &mut bool| {
+            let (i, s) = sonuclar.pop().unwrap();
+            *ilerledi = i;
+            s
+        };
+        assert_eq!(israrla(1, Duration::ZERO, &mut dene), Ok(()), "ilerleyince sayaç baştan başlar");
+        let mut kac = 0;
+        let mut hep = |_: &mut bool| {
+            kac += 1;
+            Err(Hata::Ag)
+        };
+        assert_eq!(israrla(2, Duration::ZERO, &mut hep), Err(Hata::Ag));
+        assert_eq!(kac, 3);
+        // Ağla ilgisi olmayan hata yinelenmez.
+        assert_eq!(israrla(2, Duration::ZERO, &mut |_| Err(Hata::Yer)), Err(Hata::Yer));
     }
 
     #[test]
