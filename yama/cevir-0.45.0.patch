@@ -426,10 +426,10 @@ index 0000000..f49c78e
 +}
 diff --git a/apps/mailcraft/src/desktop/translate.rs b/apps/mailcraft/src/desktop/translate.rs
 new file mode 100644
-index 0000000..113c10f
+index 0000000..98346bf
 --- /dev/null
 +++ b/apps/mailcraft/src/desktop/translate.rs
-@@ -0,0 +1,105 @@
+@@ -0,0 +1,122 @@
 +//! Messages translated on this computer by a small helper beside MailCraft, `mailcraft-ceviri`:
 +//! with macOS' own translation there, with a model of its own on Windows and Linux. It's given the texts as JSON and answers in JSON; no mail is logged or
 +//! written to a file.
@@ -445,8 +445,11 @@ index 0000000..113c10f
 +
 +/// The helper's file name, beside MailCraft's own.
 +const HELPER: &str = "mailcraft-ceviri";
-+/// A translation that takes longer than this is given up.
++/// A short translation that takes longer than this is given up; a longer text has more
++/// ([`longest`]).
 +const LONGEST: Duration = Duration::from_secs(120);
++/// However long the text.
++const LONGEST_OF_ALL: Duration = Duration::from_secs(15 * 60);
 +/// The most the helper's answer may be.
 +const MOST: u64 = 64 * 1024 * 1024;
 +
@@ -477,6 +480,13 @@ index 0000000..113c10f
 +    read_answer(&answer?, texts.len())
 +}
 +
++/// How long `texts` may take: a model on a computer with two cores writes some thirty letters a
++/// second, and a third of that is still waited for.
++fn longest(texts: &[String]) -> Duration {
++    let letters = texts.iter().fold(0u64, |n, t| n.saturating_add(t.len() as u64));
++    LONGEST.saturating_add(Duration::from_secs(letters / 10)).min(LONGEST_OF_ALL)
++}
++
 +fn ask(child: &mut Child, texts: &[String]) -> Option<Vec<u8>> {
 +    let (mut to, from) = (child.stdin.take()?, child.stdout.take()?);
 +    to.write_all(json!({ "texts": texts }).to_string().as_bytes()).ok()?;
@@ -490,7 +500,7 @@ index 0000000..113c10f
 +            let _ = tell.send(read.ok().map(|_| all));
 +        })
 +        .ok()?;
-+    told.recv_timeout(LONGEST).unwrap_or_default()
++    told.recv_timeout(longest(texts)).unwrap_or_default()
 +}
 +
 +/// The helper's answer about `n` texts.
@@ -527,6 +537,13 @@ index 0000000..113c10f
 +        }
 +    }
 +
++    #[test]
++    fn a_long_message_has_longer() {
++        assert_eq!(longest(&["Merhaba".into()]), LONGEST);
++        assert_eq!(longest(&["a".repeat(3000), "b".repeat(2000)]), LONGEST + Duration::from_secs(500));
++        assert_eq!(longest(&["a".repeat(1 << 20)]), LONGEST_OF_ALL);
++    }
++
 +    /// A helper that isn't one, or ends without a word, is a translation that failed.
 +    #[cfg(unix)]
 +    #[test]
@@ -536,17 +553,17 @@ index 0000000..113c10f
 +    }
 +}
 diff --git a/apps/mailcraft/src/main.rs b/apps/mailcraft/src/main.rs
-index 2a9d767..f650c41 100644
+index 2a9d767..939678b 100644
 --- a/apps/mailcraft/src/main.rs
 +++ b/apps/mailcraft/src/main.rs
-@@ -561,6 +561,7 @@ fn run(options: eframe::NativeOptions, started: Started) -> eframe::Result {
+@@ -560,6 +560,7 @@ fn run(options: eframe::NativeOptions, started: Started) -> eframe::Result {
+             }
              // The window's font (its Semibold too); PDFs embed the static faces they always have.
              let ui_font = desktop::ui_font::ui_font();
-             mailcraft_ui_egui::theme::install_fonts(&cc.egui_ctx, &ui_font);
 +            platform::color_emoji::install(&cc.egui_ctx);
+             mailcraft_ui_egui::theme::install_fonts(&cc.egui_ctx, &ui_font);
              let (regular, bold) = system_fonts();
              // The computer's fonts, to write in (issue #166).
-             mailcraft_ui_egui::mail_fonts::install(&cc.egui_ctx, std::sync::Arc::new(desktop::fonts::CatalogFonts::start()));
 diff --git a/apps/mailcraft/src/platform.rs b/apps/mailcraft/src/platform.rs
 index a1bdddb..79f6b15 100644
 --- a/apps/mailcraft/src/platform.rs
@@ -561,15 +578,33 @@ index a1bdddb..79f6b15 100644
  pub(super) mod paper;
 diff --git a/apps/mailcraft/src/platform/color_emoji.rs b/apps/mailcraft/src/platform/color_emoji.rs
 new file mode 100644
-index 0000000..9e3821e
+index 0000000..48c7363
 --- /dev/null
 +++ b/apps/mailcraft/src/platform/color_emoji.rs
-@@ -0,0 +1,104 @@
-+//! Emoji in colour on macOS: drawn by the system with its own emoji font, as every other app
-+//! shows them (the window's fonts have outlines of some alone). Elsewhere they stay as they were.
+@@ -0,0 +1,122 @@
++//! Emoji in colour, with the system's own emoji font, as every other app shows them (the window's
++//! fonts have black outlines of some alone): drawn by the system on macOS, from the font's file
++//! elsewhere. Without one they stay as they were.
 +
++/// Called before the window's fonts are installed.
 +#[cfg(not(target_os = "macos"))]
-+pub(crate) fn install(_ctx: &eframe::egui::Context) {}
++pub(crate) fn install(_ctx: &eframe::egui::Context) {
++    #[cfg(windows)]
++    let places = [crate::desktop::windows_fonts_dir().join("seguiemj.ttf")];
++    // Debian and Ubuntu, Fedora (newer, older), Arch, openSUSE.
++    #[cfg(not(windows))]
++    let places = [
++        "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf",
++        "/usr/share/fonts/google-noto-color-emoji-fonts/Noto-COLRv1.ttf",
++        "/usr/share/fonts/google-noto-emoji/NotoColorEmoji.ttf",
++        "/usr/share/fonts/noto/NotoColorEmoji.ttf",
++        "/usr/share/fonts/truetype/NotoColorEmoji.ttf",
++    ]
++    .map(std::path::PathBuf::from);
++    if let Some((bytes, _)) = crate::desktop::fonts::first_readable(places.map(|p| (p, 0))) {
++        mailcraft_ui_egui::theme::use_color_emoji(bytes);
++    }
++}
 +
 +#[cfg(target_os = "macos")]
 +pub(crate) fn install(ctx: &eframe::egui::Context) {
@@ -1355,6 +1390,72 @@ index b924c7f..a7523ef 100644
          Icon::Download => {
              pen.line(&[(8.0, 1.5), (8.0, 10.5)]);
              pen.line(&[(4.5, 7.0), (8.0, 10.5), (11.5, 7.0)]);
+diff --git a/crates/ui-egui/src/look/theme.rs b/crates/ui-egui/src/look/theme.rs
+index 0fcb5c4..711c98f 100644
+--- a/crates/ui-egui/src/look/theme.rs
++++ b/crates/ui-egui/src/look/theme.rs
+@@ -488,6 +488,26 @@ pub fn install_fonts_with(ctx: &egui::Context, font: &UiFont, cjk: Vec<(Vec<u8>,
+     ctx.set_fonts(fonts);
+ }
+ 
++/// The computer's own colour emoji font, when the app found one ([`use_color_emoji`]).
++static COLOR_EMOJI: std::sync::OnceLock<Arc<FontData>> = std::sync::OnceLock::new();
++
++/// Emoji drawn with the computer's colour font, its file's `bytes`; called before the fonts are
++/// installed, once.
++pub fn use_color_emoji(bytes: Vec<u8>) {
++    let _ = COLOR_EMOJI.set(Arc::new(FontData::from_owned(bytes)));
++}
++
++/// `emoji` asked before the outlines of some emoji built into egui, which would otherwise draw
++/// those in black and leave the rest in colour; after the fonts text is drawn with, as it has
++/// digits of its own.
++fn color_before_outlines(fonts: &mut FontDefinitions, emoji: Arc<FontData>) {
++    fonts.font_data.insert("color-emoji".into(), emoji);
++    for list in fonts.families.values_mut() {
++        let at = list.iter().position(|n| n == "NotoEmoji-Regular" || n == "emoji-icon-font").unwrap_or(list.len());
++        list.insert(at, "color-emoji".into());
++    }
++}
++
+ /// The fonts [`install_fonts_with`] installs.
+ fn font_definitions(font: &UiFont, cjk: Vec<(Vec<u8>, u32)>, rtl: Option<RtlFont>) -> FontDefinitions {
+     let mut fonts = FontDefinitions::default();
+@@ -516,6 +536,9 @@ fn font_definitions(font: &UiFont, cjk: Vec<(Vec<u8>, u32)>, rtl: Option<RtlFont
+         }
+     }
+     add_craft_fallbacks(&mut fonts);
++    if let Some(emoji) = COLOR_EMOJI.get() {
++        color_before_outlines(&mut fonts, emoji.clone());
++    }
+     // A variable font's three faces share its bytes, each at its weight.
+     let regular = font.regular.clone().map(FontData::from_owned);
+     let at = |data: &FontData, weight: f32| {
+diff --git a/crates/ui-egui/src/look/theme/tests.rs b/crates/ui-egui/src/look/theme/tests.rs
+index 75c0170..16edf57 100644
+--- a/crates/ui-egui/src/look/theme/tests.rs
++++ b/crates/ui-egui/src/look/theme/tests.rs
+@@ -150,6 +150,20 @@ fn chinese_japanese_and_korean_sit_on_the_line() {
+     }
+ }
+ 
++/// The computer's colour emoji come before egui's black outlines, and after the text's fonts,
++/// whose digits they'd draw too.
++#[test]
++fn colour_emoji_come_before_the_outlines() {
++    let mut fonts = font_definitions(&UiFont::default(), Vec::new(), None);
++    color_before_outlines(&mut fonts, Arc::new(FontData::from_static(&[0])));
++    for (family, list) in &fonts.families {
++        let at = |name: &str| list.iter().position(|n| n == name);
++        let emoji = at("color-emoji").expect("in every family");
++        assert!(emoji > 0, "{family:?}: {list:?}");
++        assert!(at("NotoEmoji-Regular").is_some_and(|n| emoji < n), "{family:?}: {list:?}");
++    }
++}
++
+ /// Issue #41: a pale tint on a pale page is still a box (a newsletter's light yellow blocks
+ /// on light grey, as Outlook shows them); the page's own colour, or one a shade off it, isn't.
+ #[test]
 diff --git a/crates/ui-egui/src/reading.rs b/crates/ui-egui/src/reading.rs
 index 9005b11..e6f353d 100644
 --- a/crates/ui-egui/src/reading.rs
