@@ -1,0 +1,16 @@
+[package]
+name = "mailcraft-dikte"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+publish = false
+description = "MailCraft Çeviri'nin Windows ve Linux dikte yardımcısı: bu bilgisayarda, yerel modelle"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[dependencies]
+cpal = "0.18"
+serde_json = "1"
+sherpa-onnx = "2.0.4"
+whisper-rs = "0.16"

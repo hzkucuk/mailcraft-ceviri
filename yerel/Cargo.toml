@@ -1,0 +1,8 @@
+# MailCraft Çeviri'nin Windows ve Linux yardımcıları: çeviri ve dikte, yerel modellerle.
+[workspace]
+members = ["ceviri", "dikte"]
+resolver = "3"
+
+[profile.release]
+lto = "thin"
+strip = true
