@@ -65,3 +65,13 @@ Yeni etiketin kaynağını `kaynak/` yerine al, yamayı `git apply` ile uygula, 
 ## Eskisine dönmek
 
 MailCraft Çeviri'yi kapat, `yedek/MailCraft.app`'i Uygulamalar'a geri taşı. İkisi aynı posta verisini kullanır. Dock'un önceki ayarı: `yedek/dock-onceki.plist`.
+
+## Windows ve Linux (16 Aralık 2026, kullanıcı istedi)
+
+- Başlangıç: 16 Aralık 2026. Bitiş: en geç 18 Aralık 2026.
+- Kararlar (kullanıcı): sürümler herkese açık depoda; MailCraft'a açık atıf; MailCraft'ın simgesi değişmez, asıl projeye bir şey gönderilmez; model 1–2 GB olabilir; resimli kullanım belgesi yazılacak.
+- `yerel/`: üç yardımcı, Mac'tekilerle aynı JSON biçimiyle konuşur. `mailcraft-ceviri` (llama.cpp + Hy-MT3-1.8B Q8, 1,9 GB), `mailcraft-dikte` (canlı yazı Nemotron 3.5, kesin yazı Whisper large-v3-turbo; 1,26 GB), `mailcraft-modeller` (indirir, kaldığı yerden sürer, SHA-256 ile doğrular). Modellerin yeri: Windows'ta `%LOCALAPPDATA%\mailcraft-ceviri\modeller`, Linux'ta `~/.local/share/mailcraft-ceviri/modeller`.
+- Model yoksa program boyutunu söyleyip "İndir" düğmesi gösterir; istenmeden bir şey inmez. Mac'te bu düğme yoktur, sistemin kendi çevirisi ve diktesi kullanılır.
+- Çeviri seçimi (15 uydurma metin): Hy-MT3 Q8'de gün, tutar ve olumsuzluklar doğru çıktı; arada yazım kusuru görüldü ("araabilir"). Elenenler: Hy-MT2 ve Hy-MT3 Q4 (anlam hatası), TranslateGemma 4B (gün ve anlam hatası), Gemma 4 E2B (gün hatası, bir metinde döngü), Hy-MT3 7B (doğru ama 3–4 kat yavaş, 5,1 GB).
+- Dikte ölçümü (20 gerçek FLEURS kaydı): kelime hatası Nemotron'da %19, Whisper'da %12.
+- Henüz yapılmadı: Windows ve Linux'ta derleme ve deneme, gerçek mikrofonla deneme, kurulum paketleri, otomatik güncelleme, resimli belge.
