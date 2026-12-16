@@ -426,7 +426,7 @@ index 0000000..f49c78e
 +}
 diff --git a/apps/mailcraft/src/desktop/translate.rs b/apps/mailcraft/src/desktop/translate.rs
 new file mode 100644
-index 0000000..e7c5032
+index 0000000..657a236
 --- /dev/null
 +++ b/apps/mailcraft/src/desktop/translate.rs
 @@ -0,0 +1,122 @@
@@ -539,7 +539,7 @@ index 0000000..e7c5032
 +
 +    #[test]
 +    fn a_long_message_has_longer() {
-+        assert_eq!(longest(&["Merhaba".into()]), LONGEST);
++        assert_eq!(longest(&["Hi".into()]), LONGEST);
 +        assert_eq!(longest(&["a".repeat(1500), "b".repeat(500)]), LONGEST + Duration::from_secs(500));
 +        assert_eq!(longest(&["a".repeat(1 << 20)]), LONGEST_OF_ALL);
 +    }
