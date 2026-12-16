@@ -26,6 +26,8 @@ env:
   CARGO_INCREMENTAL: 0
   # storytold/craft-fonts: MailCraft'ın release.yml'indekiyle aynı.
   CRAFT_FONTS_REF: b076417b5880bd4154bd22f00695b1d28c6bea83
+  # Yoksa ses motoru derleyen makinenin işlemcisine göre derlenir, başka bilgisayarda çöker.
+  GGML_NATIVE: "OFF"
 
 jobs:
   derle:
@@ -118,7 +120,9 @@ jobs:
           [array]::Reverse($yeni)
           $yeni >> $env:GITHUB_PATH
           $clang >> $env:GITHUB_PATH
-          'CMAKE_GENERATOR=Ninja', 'CC_aarch64_pc_windows_msvc=clang-cl', 'CXX_aarch64_pc_windows_msvc=clang-cl' >> $env:GITHUB_ENV
+          'CMAKE_GENERATOR=Ninja', 'CC_aarch64_pc_windows_msvc=clang-cl', 'CXX_aarch64_pc_windows_msvc=clang-cl', 'CXXFLAGS_aarch64_pc_windows_msvc=-EHsc' >> $env:GITHUB_ENV
+          # Windows 11 çalıştıran bütün ARM işlemcilerde var.
+          'GGML_CPU_ARM_ARCH=armv8.2-a+dotprod+fp16' >> $env:GITHUB_ENV
       - name: Yardımcılar
         env:
           # Model çalıştıran kod için: AVX2 2013'ten beri hemen her işlemcide var, onsuz çok yavaş.
