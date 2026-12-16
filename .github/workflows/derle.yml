@@ -143,6 +143,9 @@ jobs:
           tail -n 1 ceviri.log dikte.log
           ls -la "$MAILCRAFT_MODELLER"
           time (echo '{"texts":["Could you let me know by Friday whether the payment has been processed?"]}' | ./mailcraft-ceviri)
+          # Sıradan uzunlukta bir ileti: program 120 saniye bekler.
+          time (echo '{"texts":["Dear Ms. Kaya,","Thank you for your order of 24 October. Unfortunately, two of the twelve chairs arrived with scratched legs, and we are very sorry about that. We will send replacements at no cost; they should reach you by Tuesday, 3 November.","Please do not return the damaged chairs yourself. Our driver will collect them when the new ones are delivered, between 9:00 and 13:00. If that time does not suit you, let us know at least one day before.","The invoice of 1,480.50 euros stays as it is, and payment is due within 30 days. If you have already paid, you can ignore this reminder.","Kind regards,","Customer Service"]}' | ./mailcraft-ceviri)
+          nproc
       - name: Program
         working-directory: kaynak
         env:
