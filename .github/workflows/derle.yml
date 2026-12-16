@@ -77,12 +77,6 @@ jobs:
           rustup toolchain install stable --profile minimal --target ${{ matrix.hedef }}
           rustup default stable
           rustc -vV
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-        with:
-          key: ${{ matrix.ad }}
-          workspaces: |
-            yerel
-            kaynak
       - name: Linux kitaplıkları
         if: runner.os == 'Linux'
         run: |
@@ -123,6 +117,14 @@ jobs:
           'CMAKE_GENERATOR=Ninja', 'CC_aarch64_pc_windows_msvc=clang-cl', 'CXX_aarch64_pc_windows_msvc=clang-cl', 'CXXFLAGS_aarch64_pc_windows_msvc=-EHsc' >> $env:GITHUB_ENV
           # Windows 11 çalıştıran bütün ARM işlemcilerde var.
           'GGML_CPU_ARM_ARCH=armv8.2-a+dotprod+fp16' >> $env:GITHUB_ENV
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: ${{ matrix.ad }}
+          # GGML ve LLAMA: bu ayarlar değişince eski derleme kullanılmasın.
+          env-vars: CARGO CC CFLAGS CXX CMAKE RUST GGML LLAMA
+          workspaces: |
+            yerel
+            kaynak
       - name: Yardımcılar
         env:
           # Model çalıştıran kod için: AVX2 2013'ten beri hemen her işlemcide var, onsuz çok yavaş.
@@ -132,6 +134,9 @@ jobs:
           export RUSTFLAGS="${CRT:-} $ISLEMCI"
           cargo test --release --locked --target ${{ matrix.hedef }}
           cargo build --release --locked --target ${{ matrix.hedef }}
+          # İki motor da her bilgisayarda çalışacak kodla derlenmiş olmalı.
+          grep -rhs --include=CMakeCache.txt '^GGML_NATIVE:' "target/${{ matrix.hedef }}/release/build" | tee native.txt
+          [ "$(grep -c '=OFF' native.txt)" -ge 2 ] && ! grep -q '=ON' native.txt
       - name: Modellerle deneme
         if: inputs.modelle_dene
         working-directory: yerel/target/${{ matrix.hedef }}/release
