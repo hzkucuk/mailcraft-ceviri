@@ -36,7 +36,7 @@ pub fn cevir(yol: &Path, metinler: &[String]) -> Result<Vec<String>, String> {
     arka.void_logs();
     let model = LlamaModel::load_from_file(&arka, yol, &LlamaModelParams::default()).map_err(yazi)?;
     let kalip = model.chat_template(None).map_err(yazi)?;
-    let cekirdek = std::thread::available_parallelism().map_or(4, |n| n.get()).clamp(1, 8) as i32;
+    let cekirdek = mailcraft_yerel_ortak::cekirdek();
     let ayar = LlamaContextParams::default()
         .with_n_ctx(NonZeroU32::new(PENCERE))
         .with_n_batch(PENCERE)

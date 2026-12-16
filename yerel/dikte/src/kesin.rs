@@ -37,7 +37,7 @@ pub fn baslat(y: &Yollar, dil: &str) -> Option<Kesin> {
 fn bir(durum: &mut WhisperState, dil: &str, ses: &[f32]) -> Option<String> {
     let mut ayar = FullParams::new(SamplingStrategy::Greedy { best_of: 1 });
     ayar.set_language(Some(dil));
-    ayar.set_n_threads(std::thread::available_parallelism().map_or(4, |n| n.get()).clamp(1, 8) as i32);
+    ayar.set_n_threads(mailcraft_yerel_ortak::cekirdek());
     ayar.set_no_context(true);
     ayar.set_suppress_blank(true);
     ayar.set_print_special(false);

@@ -88,3 +88,25 @@ pub fn yerleri(dosyalar: &[Dosya]) -> Option<Vec<PathBuf>> {
         })
         .collect()
 }
+/// Bir modelin kaç iş parçacığıyla çalışacağı. Bilgisayarda biri boş bırakılır: hepsi
+/// doluyken parçacıklar birbirini bekler ve iş uzar. `MAILCRAFT_CEKIRDEK` başka bir sayı verir
+/// (deneme için).
+pub fn cekirdek() -> i32 {
+    let istenen = std::env::var("MAILCRAFT_CEKIRDEK").ok().and_then(|s| s.parse().ok());
+    istenen.unwrap_or_else(|| cekirdekten(std::thread::available_parallelism().map_or(4, |n| n.get())))
+}
+
+fn cekirdekten(var: usize) -> i32 {
+    let n = if var > 3 { var - 1 } else { var };
+    n.clamp(1, 8) as i32
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn bir_cekirdek_bos_kalir() {
+        assert_eq!([1, 2, 4, 6, 8, 32].map(cekirdekten), [1, 2, 3, 5, 7, 8]);
+    }
+}

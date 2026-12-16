@@ -426,7 +426,7 @@ index 0000000..f49c78e
 +}
 diff --git a/apps/mailcraft/src/desktop/translate.rs b/apps/mailcraft/src/desktop/translate.rs
 new file mode 100644
-index 0000000..98346bf
+index 0000000..e7c5032
 --- /dev/null
 +++ b/apps/mailcraft/src/desktop/translate.rs
 @@ -0,0 +1,122 @@
@@ -481,10 +481,10 @@ index 0000000..98346bf
 +}
 +
 +/// How long `texts` may take: a model on a computer with two cores writes some thirty letters a
-+/// second, and a third of that is still waited for.
++/// second, and a busy one that's many times slower is still waited for.
 +fn longest(texts: &[String]) -> Duration {
 +    let letters = texts.iter().fold(0u64, |n, t| n.saturating_add(t.len() as u64));
-+    LONGEST.saturating_add(Duration::from_secs(letters / 10)).min(LONGEST_OF_ALL)
++    LONGEST.saturating_add(Duration::from_secs(letters / 4)).min(LONGEST_OF_ALL)
 +}
 +
 +fn ask(child: &mut Child, texts: &[String]) -> Option<Vec<u8>> {
@@ -540,7 +540,7 @@ index 0000000..98346bf
 +    #[test]
 +    fn a_long_message_has_longer() {
 +        assert_eq!(longest(&["Merhaba".into()]), LONGEST);
-+        assert_eq!(longest(&["a".repeat(3000), "b".repeat(2000)]), LONGEST + Duration::from_secs(500));
++        assert_eq!(longest(&["a".repeat(1500), "b".repeat(500)]), LONGEST + Duration::from_secs(500));
 +        assert_eq!(longest(&["a".repeat(1 << 20)]), LONGEST_OF_ALL);
 +    }
 +
@@ -1872,10 +1872,10 @@ index 0000000..96ecbff
 +}
 diff --git a/crates/ui-egui/src/reading/translate.rs b/crates/ui-egui/src/reading/translate.rs
 new file mode 100644
-index 0000000..f931cb7
+index 0000000..9530e07
 --- /dev/null
 +++ b/crates/ui-egui/src/reading/translate.rs
-@@ -0,0 +1,345 @@
+@@ -0,0 +1,354 @@
 +//! The open message translated on this computer: a button over the text, the translation above
 +//! the message and the message itself under it, as it was. Nothing of it is kept in the message,
 +//! its file or on the server; the translator is the platform's ([`crate::Services::translate`]).
@@ -1894,7 +1894,7 @@ index 0000000..f931cb7
 +/// A line of plain text this long was wrapped by its sender's program, not ended by its writer.
 +const WRAPPED: usize = 55;
 +/// How often a translation on its way is looked for.
-+const LOOK: Duration = Duration::from_millis(100);
++const LOOK: Duration = Duration::from_millis(200);
 +
 +/// A paragraph of a plain message: what it's quoted with (`> `) and its text.
 +#[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -2122,6 +2122,15 @@ index 0000000..f931cb7
 +    out
 +}
 +
++/// A spinner that turns a step each [`LOOK`]. egui's own draws the window again and again, which
++/// on a computer without a graphics card took two cores from the translation it was waiting for.
++fn turning(ui: &mut Ui, color: egui::Color32) {
++    let (rect, _) = ui.allocate_exact_size(vec2(16.0, 16.0), egui::Sense::hover());
++    let from = if crate::motion::enabled(ui.ctx()) { (ui.input(|i| i.time) * 3.0).rem_euclid(std::f64::consts::TAU) as f32 } else { 0.0 };
++    let round = (0..=16u8).map(|i| rect.center() + 6.0 * egui::Vec2::angled(from + f32::from(i) * 0.25)).collect();
++    ui.painter().add(egui::Shape::line(round, egui::Stroke::new(2.0, color)));
++}
++
 +/// Over the text: the button that translates it, or how its translation went.
 +pub(super) fn bar(st: &mut UiState, ui: &mut Ui, key: &MessageKey, p: &mime::Parsed, formatted: bool, acts: &mut Vec<Action>) {
 +    if !st.can_translate || p.text.trim().is_empty() {
@@ -2150,7 +2159,7 @@ index 0000000..f931cb7
 +        match one.map(|one| &one.state) {
 +            None => ask = widgets::secondary(ui, tl!("Translate")).clicked(),
 +            Some(State::Working(_)) => {
-+                ui.spinner();
++                turning(ui, t.dim);
 +                said(ui, tl!("Translating…"));
 +            }
 +            Some(State::Done(language)) => {
