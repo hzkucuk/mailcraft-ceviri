@@ -1,0 +1,5 @@
+# MailCraft kaynağı (asıl deposundan alınır), derlenen uygulama ve kişisel yedekler
+/kaynak/
+/cikti/
+/yedek/
+.DS_Store

@@ -1,0 +1,2572 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 0dacc3a..c797206 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -1339,6 +1339,18 @@ dependencies = [
+  "libc",
+ ]
+ 
++[[package]]
++name = "core-text"
++version = "21.0.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "a593227b66cbd4007b2a050dfdd9e1d1318311409c8d600dc82ba1b15ca9c130"
++dependencies = [
++ "core-foundation 0.10.1",
++ "core-graphics 0.24.0",
++ "foreign-types",
++ "libc",
++]
++
+ [[package]]
+ name = "core_detect"
+ version = "1.0.0"
+@@ -4269,6 +4281,9 @@ dependencies = [
+  "blake2 0.11.0",
+  "chrono",
+  "clipboard-win",
++ "core-foundation 0.10.1",
++ "core-graphics 0.24.0",
++ "core-text",
+  "craft-atomic",
+  "craft-control",
+  "craft-font-catalog",
+@@ -4958,7 +4973,7 @@ version = "0.7.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "680998035259dcfcafe653688bf2aa6d3e2dc05e98be6ab46afb089dc84f1df8"
+ dependencies = [
+- "proc-macro-crate 2.0.2",
++ "proc-macro-crate 3.5.0",
+  "proc-macro2",
+  "quote",
+  "syn 2.0.119",
+diff --git a/apps/mailcraft/Cargo.toml b/apps/mailcraft/Cargo.toml
+index 8375010..dadb69f 100644
+--- a/apps/mailcraft/Cargo.toml
++++ b/apps/mailcraft/Cargo.toml
+@@ -106,6 +106,10 @@ objc2 = { version = "0.6.4", default-features = false, features = ["std"] }
+ objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std", "NSApplication", "NSResponder", "NSDockTile", "NSScreen", "objc2-core-foundation"] }
+ objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSString", "NSArray", "NSEnumerator", "NSGeometry"] }
+ muda = { version = "0.22", default-features = false }
++# Emoji in colour, drawn by the system (`platform/color_emoji.rs`): safe wrappers over Core Text.
++core-text = "21"
++core-graphics = "0.24"
++core-foundation = "0.10"
+ # OpenGL, for a Mac whose graphics have no Metal (issue #373; `window/graphics.rs`): eframe's glow
+ # renderer draws the window there. wgpu stays the renderer everywhere else.
+ eframe = { workspace = true, features = ["glow"] }
+diff --git a/apps/mailcraft/src/desktop.rs b/apps/mailcraft/src/desktop.rs
+index bd269a4..52c9333 100644
+--- a/apps/mailcraft/src/desktop.rs
++++ b/apps/mailcraft/src/desktop.rs
+@@ -6,6 +6,7 @@ use super::*;
+ 
+ pub(crate) mod agents;
+ pub(crate) mod boot;
++mod dictate;
+ pub(crate) mod fonts;
+ mod lanes;
+ pub(crate) mod launch;
+@@ -13,6 +14,7 @@ pub(crate) mod notified;
+ pub(crate) mod organisation;
+ pub(crate) mod start;
+ pub(crate) mod state_writer;
++mod translate;
+ pub(crate) mod tray;
+ pub(crate) mod ui_font;
+ pub(super) mod video;
+@@ -330,6 +332,18 @@ impl Services for Desktop {
+     fn tend_background(&mut self) {
+         self.lanes.tend();
+     }
++    fn can_translate(&self) -> bool {
++        translate::helper().is_some()
++    }
++    fn translate(&mut self, texts: Vec<String>) -> Option<std::sync::mpsc::Receiver<mailcraft_ui_egui::Translated>> {
++        translate::start(texts)
++    }
++    fn can_dictate(&self) -> bool {
++        dictate::helper().is_some()
++    }
++    fn dictate(&mut self, language: &str) -> Option<mailcraft_ui_egui::Listening> {
++        dictate::start(language)
++    }
+     fn pick_folder(&mut self) -> Option<PathBuf> {
+         let folder = Self::modal(|| self.dialog(&words("Save attachments to")).pick_folder());
+         self.used(folder, true)
+diff --git a/apps/mailcraft/src/desktop/dictate.rs b/apps/mailcraft/src/desktop/dictate.rs
+new file mode 100644
+index 0000000..47606ff
+--- /dev/null
++++ b/apps/mailcraft/src/desktop/dictate.rs
+@@ -0,0 +1,144 @@
++//! What's dictated, written down by the system (macOS' own dictation, on this computer): a small
++//! helper beside MailCraft in its bundle, `mailcraft-dikte`, listens and says what it heard a
++//! line of JSON at a time. It stops when its input closes, so it never outlives MailCraft; no
++//! sound or text is logged or written to a file.
++
++use std::io::{BufRead, BufReader, Read};
++use std::path::PathBuf;
++use std::process::{Child, Command, Stdio};
++use std::sync::mpsc::{Sender, channel};
++use std::time::{Duration, Instant};
++
++use mailcraft_ui_egui::{Heard, Listening};
++use serde_json::Value;
++
++/// The helper's file name, beside MailCraft's own.
++const HELPER: &str = "mailcraft-dikte";
++/// The longest line the helper may say.
++const LINE: u64 = 1024 * 1024;
++/// How long the last words may take once it's stopped: they're punctuated first, which takes a
++/// long dictation some seconds.
++const LAST: Duration = Duration::from_secs(60);
++
++/// The helper, where this copy of MailCraft has it.
++pub(super) fn helper() -> Option<PathBuf> {
++    if !cfg!(target_os = "macos") {
++        return None;
++    }
++    let path = std::env::current_exe().ok()?.parent()?.join(HELPER);
++    path.is_file().then_some(path)
++}
++
++/// Listens on threads of its own.
++pub(super) fn start(language: &str) -> Option<Listening> {
++    let mut command = Command::new(helper()?);
++    command.arg(language);
++    listen(command)
++}
++
++fn listen(mut command: Command) -> Option<Listening> {
++    let mut child = command.stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null()).spawn().ok()?;
++    let (Some(input), Some(output)) = (child.stdin.take(), child.stdout.take()) else {
++        end(child, Duration::ZERO);
++        return None;
++    };
++    let (tell, heard) = channel();
++    let (stop, stopped) = channel::<()>();
++    let read = std::thread::Builder::new().name("dictate-read".into()).spawn(move || hear(output, &tell));
++    let wait = std::thread::Builder::new().name("dictate".into()).spawn(move || {
++        // Until it's stopped (the sender dropped) or the helper has ended by itself.
++        while matches!(stopped.recv_timeout(Duration::from_millis(250)), Err(std::sync::mpsc::RecvTimeoutError::Timeout)) {
++            if !matches!(child.try_wait(), Ok(None)) {
++                break;
++            }
++        }
++        drop(input);
++        end(child, LAST);
++    });
++    (read.is_ok() && wait.is_ok()).then_some(Listening { heard, stop })
++}
++
++/// Waits for the helper to end, `grace` at most, then ends it.
++fn end(mut child: Child, grace: Duration) {
++    let from = Instant::now();
++    while from.elapsed() < grace && matches!(child.try_wait(), Ok(None)) {
++        std::thread::sleep(Duration::from_millis(50));
++    }
++    let _ = child.kill();
++    let _ = child.wait();
++}
++
++/// Passes on what the helper says, until it ends or nobody listens.
++fn hear(output: impl Read, tell: &Sender<Heard>) {
++    let mut output = BufReader::new(output);
++    let mut any = false;
++    loop {
++        let mut line = Vec::new();
++        match output.by_ref().take(LINE).read_until(b'\n', &mut line) {
++            Ok(n) if n > 0 => {}
++            _ => break,
++        }
++        let Some(said) = read_line(&line) else { continue };
++        any = true;
++        if tell.send(said).is_err() {
++            return;
++        }
++    }
++    // Ended without a word: it couldn't start.
++    if !any {
++        let _ = tell.send(Heard::Failed);
++    }
++}
++
++fn read_line(line: &[u8]) -> Option<Heard> {
++    let v: Value = serde_json::from_slice(line).ok()?;
++    let text = |key: &str| v.get(key).and_then(Value::as_str).map(str::to_string);
++    if let Some(why) = text("error") {
++        return Some(match why.as_str() {
++            "denied" => Heard::NotAllowed,
++            "missing" => Heard::Missing,
++            _ => Heard::Failed,
++        });
++    }
++    text("said").map(Heard::Said).or_else(|| text("soon").map(Heard::Soon)).or_else(|| v.get("ready").map(|_| Heard::Ready))
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn the_helpers_lines_are_read() {
++        assert_eq!(read_line(br#"{"ready":true}"#), Some(Heard::Ready));
++        assert_eq!(read_line(r#"{"soon":"yarınki"}"#.as_bytes()), Some(Heard::Soon("yarınki".into())));
++        assert_eq!(read_line(br#"{"said":"merhaba"}"#), Some(Heard::Said("merhaba".into())));
++        assert_eq!(read_line(br#"{"error":"denied"}"#), Some(Heard::NotAllowed));
++        assert_eq!(read_line(br#"{"error":"missing"}"#), Some(Heard::Missing));
++        assert_eq!(read_line(br#"{"error":"else"}"#), Some(Heard::Failed));
++        for junk in ["", "[]", "{", r#"{"said":1}"#, "\u{0}"] {
++            assert_eq!(read_line(junk.as_bytes()), None, "{junk}");
++        }
++    }
++
++    /// Stopping closes the helper's input: what it says then still arrives, and then the end.
++    #[cfg(unix)]
++    #[test]
++    fn the_last_words_arrive_after_its_stopped() {
++        let mut command = Command::new("sh");
++        command.args(["-c", r#"echo '{"ready":true}'; cat >/dev/null; echo '{"said":"son"}'"#]);
++        let Listening { heard, stop } = listen(command).unwrap();
++        let next = || heard.recv_timeout(Duration::from_secs(20));
++        assert_eq!(next(), Ok(Heard::Ready));
++        drop(stop);
++        assert_eq!(next(), Ok(Heard::Said("son".into())));
++        assert!(next().is_err(), "ended");
++    }
++
++    #[cfg(unix)]
++    #[test]
++    fn a_helper_that_says_nothing_failed() {
++        let Listening { heard, stop: _stop } = listen(Command::new("true")).unwrap();
++        assert_eq!(heard.recv_timeout(Duration::from_secs(20)), Ok(Heard::Failed));
++        assert!(listen(Command::new("/nowhere/at/all")).is_none());
++    }
++}
+diff --git a/apps/mailcraft/src/desktop/translate.rs b/apps/mailcraft/src/desktop/translate.rs
+new file mode 100644
+index 0000000..31b9f55
+--- /dev/null
++++ b/apps/mailcraft/src/desktop/translate.rs
+@@ -0,0 +1,110 @@
++//! Messages translated by the system (macOS' own translation, on this computer): a small helper
++//! beside MailCraft in its bundle, `mailcraft-ceviri`, asks the system, as its translation is
++//! only there for Swift. It's given the texts as JSON and answers in JSON; no mail is logged or
++//! written to a file.
++
++use std::io::{Read, Write};
++use std::path::PathBuf;
++use std::process::{Child, Command, Stdio};
++use std::sync::mpsc::{Receiver, channel};
++use std::time::Duration;
++
++use mailcraft_ui_egui::Translated;
++use serde_json::{Value, json};
++
++/// The helper's file name, beside MailCraft's own.
++const HELPER: &str = "mailcraft-ceviri";
++/// A translation that takes longer than this is given up.
++const LONGEST: Duration = Duration::from_secs(120);
++/// The most the helper's answer may be.
++const MOST: u64 = 64 * 1024 * 1024;
++
++/// The helper, where this copy of MailCraft has it.
++pub(super) fn helper() -> Option<PathBuf> {
++    if !cfg!(target_os = "macos") {
++        return None;
++    }
++    let path = std::env::current_exe().ok()?.parent()?.join(HELPER);
++    path.is_file().then_some(path)
++}
++
++/// Translates `texts` on a thread of its own.
++pub(super) fn start(texts: Vec<String>) -> Option<Receiver<Translated>> {
++    let helper = helper()?;
++    let (tell, told) = channel();
++    std::thread::Builder::new()
++        .name("translate".into())
++        .spawn(move || {
++            let _ = tell.send(run(Command::new(helper), &texts).unwrap_or(Translated::Failed));
++        })
++        .ok()?;
++    Some(told)
++}
++
++fn run(mut command: Command, texts: &[String]) -> Option<Translated> {
++    let mut child = command.stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null()).spawn().ok()?;
++    let answer = ask(&mut child, texts);
++    // Done, or caught: it's ended either way, and waited for.
++    let _ = child.kill();
++    let _ = child.wait();
++    read_answer(&answer?, texts.len())
++}
++
++fn ask(child: &mut Child, texts: &[String]) -> Option<Vec<u8>> {
++    let (mut to, from) = (child.stdin.take()?, child.stdout.take()?);
++    to.write_all(json!({ "texts": texts }).to_string().as_bytes()).ok()?;
++    drop(to);
++    let (tell, told) = channel();
++    std::thread::Builder::new()
++        .name("translate-read".into())
++        .spawn(move || {
++            let mut all = Vec::new();
++            let read = from.take(MOST).read_to_end(&mut all);
++            let _ = tell.send(read.ok().map(|_| all));
++        })
++        .ok()?;
++    told.recv_timeout(LONGEST).unwrap_or_default()
++}
++
++/// The helper's answer about `n` texts.
++fn read_answer(answer: &[u8], n: usize) -> Option<Translated> {
++    let v: Value = serde_json::from_slice(answer).ok()?;
++    let language = v.get("name").and_then(Value::as_str).unwrap_or_default().to_string();
++    if let Some(why) = v.get("error").and_then(Value::as_str) {
++        return Some(match why {
++            "same" => Translated::Same,
++            "unknown" => Translated::Unknown,
++            "unsupported" => Translated::Unsupported { language },
++            "missing" => Translated::Missing { language },
++            _ => Translated::Failed,
++        });
++    }
++    let texts: Vec<String> = v.get("texts")?.as_array()?.iter().map(|t| t.as_str().map(str::to_string)).collect::<Option<_>>()?;
++    (texts.len() == n).then_some(Translated::Done { language, texts })
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn the_helpers_answers_are_read() {
++        let done = r#"{"language":"de","name":"Almanca","texts":["Merhaba",""]}"#.as_bytes();
++        assert_eq!(read_answer(done, 2), Some(Translated::Done { language: "Almanca".into(), texts: vec!["Merhaba".into(), String::new()] }));
++        assert_eq!(read_answer(done, 3), None, "one text lost: nothing is shown against the wrong paragraph");
++        assert_eq!(read_answer(br#"{"error":"same"}"#, 1), Some(Translated::Same));
++        assert_eq!(read_answer(br#"{"error":"missing","name":"Fince"}"#, 1), Some(Translated::Missing { language: "Fince".into() }));
++        assert_eq!(read_answer(br#"{"error":"else"}"#, 1), Some(Translated::Failed));
++        for junk in ["", "[]", "{", r#"{"texts":[1]}"#, r#"{"texts":"a"}"#] {
++            assert_eq!(read_answer(junk.as_bytes(), 1), None, "{junk}");
++        }
++    }
++
++    /// A helper that isn't one, or ends without a word, is a translation that failed.
++    #[cfg(unix)]
++    #[test]
++    fn a_helper_that_fails_is_said_to() {
++        assert_eq!(run(Command::new("/nowhere/at/all"), &["a".into()]), None);
++        assert_eq!(run(Command::new("true"), &["a".into()]), None);
++    }
++}
+diff --git a/apps/mailcraft/src/main.rs b/apps/mailcraft/src/main.rs
+index 2a9d767..f650c41 100644
+--- a/apps/mailcraft/src/main.rs
++++ b/apps/mailcraft/src/main.rs
+@@ -561,6 +561,7 @@ fn run(options: eframe::NativeOptions, started: Started) -> eframe::Result {
+             // The window's font (its Semibold too); PDFs embed the static faces they always have.
+             let ui_font = desktop::ui_font::ui_font();
+             mailcraft_ui_egui::theme::install_fonts(&cc.egui_ctx, &ui_font);
++            platform::color_emoji::install(&cc.egui_ctx);
+             let (regular, bold) = system_fonts();
+             // The computer's fonts, to write in (issue #166).
+             mailcraft_ui_egui::mail_fonts::install(&cc.egui_ctx, std::sync::Arc::new(desktop::fonts::CatalogFonts::start()));
+diff --git a/apps/mailcraft/src/platform.rs b/apps/mailcraft/src/platform.rs
+index a1bdddb..79f6b15 100644
+--- a/apps/mailcraft/src/platform.rs
++++ b/apps/mailcraft/src/platform.rs
+@@ -6,6 +6,7 @@
+ pub(super) mod appearance;
+ #[cfg(target_os = "macos")]
+ pub(super) mod apple_events;
++pub(super) mod color_emoji;
+ #[cfg(any(target_os = "macos", test))]
+ pub(super) mod notifications;
+ pub(super) mod paper;
+diff --git a/apps/mailcraft/src/platform/color_emoji.rs b/apps/mailcraft/src/platform/color_emoji.rs
+new file mode 100644
+index 0000000..9e3821e
+--- /dev/null
++++ b/apps/mailcraft/src/platform/color_emoji.rs
+@@ -0,0 +1,104 @@
++//! Emoji in colour on macOS: drawn by the system with its own emoji font, as every other app
++//! shows them (the window's fonts have outlines of some alone). Elsewhere they stay as they were.
++
++#[cfg(not(target_os = "macos"))]
++pub(crate) fn install(_ctx: &eframe::egui::Context) {}
++
++#[cfg(target_os = "macos")]
++pub(crate) fn install(ctx: &eframe::egui::Context) {
++    use eframe::epaint::text::FontPriority;
++    use eframe::epaint::text::GlyphRasterizer;
++    let emoji = GlyphRasterizer::new("mailcraft::color_emoji", |asked| mac::draw(asked.cluster, asked.font_size_px));
++    ctx.add_glyph_rasterizer(emoji.with_priority(FontPriority::Highest));
++}
++
++#[cfg(target_os = "macos")]
++mod mac {
++    use core_foundation::attributed_string::CFMutableAttributedString;
++    use core_foundation::base::{CFRange, TCFType};
++    use core_foundation::string::CFString;
++    use core_graphics::base::kCGImageAlphaPremultipliedLast;
++    use core_graphics::color_space::CGColorSpace;
++    use core_graphics::context::CGContext;
++    use core_text::line::CTLine;
++    use eframe::egui::{Color32, ColorImage, vec2};
++    use eframe::epaint::text::{GlyphBitmap, RasterizedGlyph, has_emoji_presentation};
++
++    /// The largest an emoji is drawn, in pixels.
++    const MOST: f32 = 200.0;
++    /// Room around it: its edges are smoothed.
++    const PAD: f64 = 1.0;
++
++    /// `cluster` (an emoji, a flag, a family of several) `size` pixels tall; `None` for what
++    /// isn't an emoji, which the window's fonts draw.
++    pub(super) fn draw(cluster: &str, size: f32) -> Option<RasterizedGlyph> {
++        if !has_emoji_presentation(cluster) || !(1.0..=MOST).contains(&size) {
++            return None;
++        }
++        let font = core_text::font::new_from_name("Apple Color Emoji", f64::from(size)).ok()?;
++        let mut text = CFMutableAttributedString::new();
++        text.replace_str(&CFString::new(cluster), CFRange::init(0, 0));
++        let all = CFRange::init(0, text.char_len());
++        // Core Text's name for a font (`kCTFontAttributeName`).
++        text.set_attribute(all, CFString::from_static_string("NSFont").as_concrete_TypeRef(), &font);
++        let line = CTLine::new_with_attributed_string(text.as_concrete_TypeRef());
++        let bounds = line.get_typographic_bounds();
++        let (w, h) = ((bounds.width + 2.0 * PAD).ceil(), (bounds.ascent.ceil() + bounds.descent.ceil() + 2.0 * PAD));
++        if !(1.0..=4.0 * f64::from(MOST)).contains(&w) || !(1.0..=4.0 * f64::from(MOST)).contains(&h) {
++            return None;
++        }
++        let (wide, tall) = (w as usize, h as usize);
++        let mut on = CGContext::create_bitmap_context(
++            None,
++            wide,
++            tall,
++            8,
++            wide.checked_mul(4)?,
++            &CGColorSpace::create_device_rgb(),
++            kCGImageAlphaPremultipliedLast,
++        );
++        // From the bottom up, the text's line at its descent.
++        on.set_text_position(PAD, bounds.descent.ceil() + PAD);
++        line.draw(&on);
++        on.flush();
++        let pixels: Vec<Color32> = on
++            .data()
++            .as_chunks::<4>()
++            .0
++            .iter()
++            .take(wide.checked_mul(tall)?)
++            .map(|[r, g, b, a]| Color32::from_rgba_premultiplied(*r, *g, *b, *a))
++            .collect();
++        // One the font hasn't: nothing drawn.
++        if pixels.len() != wide.checked_mul(tall)? || pixels.iter().all(|p| p.a() == 0) {
++            return None;
++        }
++        Some(RasterizedGlyph {
++            bitmap: GlyphBitmap {
++                image: ColorImage::new([wide, tall], pixels),
++                offset_px: vec2(-PAD as f32, -(bounds.ascent.ceil() + PAD) as f32),
++                is_color: true,
++            },
++            advance_px: bounds.width as f32,
++        })
++    }
++
++    #[cfg(test)]
++    mod tests {
++        use super::*;
++
++        #[test]
++        fn emoji_are_drawn_in_colour_and_letters_left_to_the_fonts() {
++            for emoji in ["😊", "❤\u{FE0F}", "👍🏽", "🇹🇷", "👨‍👩‍👧"] {
++                let drawn = draw(emoji, 28.0).unwrap_or_else(|| panic!("{emoji}"));
++                assert!(drawn.bitmap.is_color && (20.0..60.0).contains(&drawn.advance_px), "{emoji}: {}", drawn.advance_px);
++                let coloured = drawn.bitmap.image.pixels.iter().any(|p| p.a() > 200 && p.r().abs_diff(p.b()) > 60);
++                assert!(coloured, "{emoji}");
++            }
++            for text in ["a", "ş", "1", "…", ""] {
++                assert!(draw(text, 28.0).is_none(), "{text}");
++            }
++            assert!(draw("😊", 0.0).is_none() && draw("😊", f32::NAN).is_none() && draw("😊", 5000.0).is_none());
++        }
++    }
++}
+diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index ef44a5a..9cdfd31 100644
+--- a/crates/ui-egui/src/app.rs
++++ b/crates/ui-egui/src/app.rs
+@@ -56,6 +56,8 @@ impl MailApp {
+     pub fn new(session: Session, backend: Box<dyn Backend>, mut services: Box<dyn Services>) -> MailApp {
+         let seen = session.notices.len();
+         let has_files = !services.downloads();
++        let can_translate = services.can_translate();
++        let can_dictate = services.can_dictate();
+         let keeps_running = services.keeps_running();
+         let at_sign_in = services.starts_at_sign_in();
+         let (data_folder, pending_move) = (services.data_folder(), services.pending_data_move());
+@@ -89,6 +91,8 @@ impl MailApp {
+             .collect();
+         let ui = UiState {
+             has_files,
++            can_translate,
++            can_dictate,
+             keeps_running,
+             at_sign_in,
+             data_folder,
+diff --git a/crates/ui-egui/src/app/actions.rs b/crates/ui-egui/src/app/actions.rs
+index 9b9f5f4..017243c 100644
+--- a/crates/ui-egui/src/app/actions.rs
++++ b/crates/ui-egui/src/app/actions.rs
+@@ -211,6 +211,10 @@ pub enum Action {
+     /// Show one message formatted (true) or as plain text, whatever the setting for all mail
+     /// says (that stays as it is).
+     ShowFormatted(MessageKey, bool),
++    /// Translate a message (or show its translation again).
++    Translate(MessageKey, crate::reading::translate::Source),
++    /// Start writing down what's dictated into message `id`, or stop.
++    Dictate(u64),
+     /// Forget a move asked for.
+     CancelDataMove,
+ }
+@@ -381,6 +385,20 @@ impl MailApp {
+                 Err(e) => self.session.notice(tf!("Starting MailCraft at sign-in couldn't be changed: {error}", error = e), true),
+             },
+             Action::ShowFormatted(key, on) => self.ui.shown_as.set(&key, on, self.session.prefs.show_html),
++            Action::Translate(key, mut source) => {
++                if !self.ui.translations.show_again(&key)
++                    && let Some(from) = self.services.translate(source.texts())
++                {
++                    self.ui.translations.start(key, source, from);
++                }
++            }
++            Action::Dictate(id) => {
++                if !self.ui.dictation.stop(id)
++                    && let Some(listening) = self.services.dictate(crate::i18n::current().code())
++                {
++                    self.ui.dictation.start(id, listening);
++                }
++            }
+             Action::SetLanguage(l) => {
+                 if !self.session.org.language.as_ref().is_some_and(|g| g.locked) {
+                     self.ui.language = l;
+diff --git a/crates/ui-egui/src/app/state.rs b/crates/ui-egui/src/app/state.rs
+index a5709b8..e64dbe4 100644
+--- a/crates/ui-egui/src/app/state.rs
++++ b/crates/ui-egui/src/app/state.rs
+@@ -147,6 +147,12 @@ pub struct UiState {
+     pub(crate) attachment_shown: Option<reading::ShownAttachment>,
+     /// The messages shown formatted or as plain text for themselves, not by the setting.
+     pub(crate) shown_as: reading::body::ShownAs,
++    /// Whether messages can be translated here, and the translations asked for.
++    pub(crate) can_translate: bool,
++    pub(crate) translations: reading::translate::Translations,
++    /// Whether messages can be dictated here, and the dictation going on.
++    pub(crate) can_dictate: bool,
++    pub(crate) dictation: reading::Dictation,
+     /// The preview a plain click on a chip waits to show, and when: once the double-click time
+     /// is out, as a double-click only opens the file (a click's preview showed behind it).
+     pub attachment_click: Option<(MessageKey, usize, f64)>,
+diff --git a/crates/ui-egui/src/app/windows.rs b/crates/ui-egui/src/app/windows.rs
+index 2fd6316..8229550 100644
+--- a/crates/ui-egui/src/app/windows.rs
++++ b/crates/ui-egui/src/app/windows.rs
+@@ -34,6 +34,8 @@ impl MailApp {
+         let live: std::collections::HashSet<u64> = self.session.all_composes().map(|c| c.id).collect();
+         self.ui.editors.retain(|id, _| live.contains(id));
+         self.ui.compose_shown.retain(|id| live.contains(id));
++        // Nobody is listened to for a message that's gone.
++        self.ui.dictation.keep(&live);
+         if self.ui.dialog_for.is_some_and(|id| !live.contains(&id)) {
+             self.ui.dialog_for = None;
+         }
+diff --git a/crates/ui-egui/src/i18n/ar.tsv b/crates/ui-egui/src/i18n/ar.tsv
+index 19761c0..c3035e0 100644
+--- a/crates/ui-egui/src/i18n/ar.tsv
++++ b/crates/ui-egui/src/i18n/ar.tsv
+@@ -2429,3 +2429,19 @@ count	occurrences	مرات
+ 	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	لم يُجب أحد الخوادم كما هو متوقع. تحقق من الإعدادات، أو تابع على أي حال: يواصل MailCraft محاولة الاتصال.
+ 	Add anyway	إضافة على أي حال
+ 	Save anyway	حفظ على أي حال
++	Translate	ترجمة
++	Translating…	جارٍ الترجمة…
++	Translated from {language}	مترجمة من: {language}
++	Hide translation	إخفاء الترجمة
++	Original message	الرسالة الأصلية
++	This message is already in your language.	هذه الرسالة بلغتك بالفعل.
++	The language of this message isn't clear enough to translate it.	لغة هذه الرسالة ليست واضحة بما يكفي لترجمتها.
++	This Mac can't translate from {language}.	لا يستطيع هذا الـ Mac الترجمة من: {language}.
++	Download {language} first, in System Settings › General › Language & Region › Translation Languages.	نزِّل أولًا هذه اللغة: {language}، من إعدادات النظام › عام › اللغة والمنطقة › لغات الترجمة.
++	This message couldn't be translated.	تعذّرت ترجمة هذه الرسالة.
++	Dictate	إملاء
++	Listening… Press Enter to finish.	جارٍ الاستماع… اضغط على Enter للإنهاء.
++	MailCraft may not use the microphone. Allow it in System Settings › Privacy & Security › Microphone.	لا يُسمح لـ MailCraft باستخدام الميكروفون. اسمح بذلك من إعدادات النظام › الخصوصية والأمن › الميكروفون.
++	This Mac can't take dictation in this language yet. Turn on Dictation for it in System Settings › Keyboard.	لا يدعم هذا الـ Mac الإملاء بهذه اللغة بعد. شغّل الإملاء لها من إعدادات النظام › لوحة المفاتيح.
++	Dictation stopped because of an error. Try again.	توقف الإملاء بسبب خطأ. حاول مرة أخرى.
++	Emoji	رموز تعبيرية
+diff --git a/crates/ui-egui/src/i18n/de.tsv b/crates/ui-egui/src/i18n/de.tsv
+index 2d71625..37d8627 100644
+--- a/crates/ui-egui/src/i18n/de.tsv
++++ b/crates/ui-egui/src/i18n/de.tsv
+@@ -2425,3 +2425,19 @@ count	occurrences	Terminen
+ 	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	Ein Server hat nicht wie erwartet geantwortet. Prüfen Sie die Einstellungen oder fahren Sie trotzdem fort: MailCraft versucht weiter, eine Verbindung herzustellen.
+ 	Add anyway	Trotzdem hinzufügen
+ 	Save anyway	Trotzdem speichern
++	Translate	Übersetzen
++	Translating…	Wird übersetzt…
++	Translated from {language}	Übersetzt aus: {language}
++	Hide translation	Übersetzung ausblenden
++	Original message	Originalnachricht
++	This message is already in your language.	Diese Nachricht ist bereits in Ihrer Sprache.
++	The language of this message isn't clear enough to translate it.	Die Sprache dieser Nachricht ist nicht eindeutig genug, um sie zu übersetzen.
++	This Mac can't translate from {language}.	Dieser Mac kann nicht aus dieser Sprache übersetzen: {language}.
++	Download {language} first, in System Settings › General › Language & Region › Translation Languages.	Laden Sie zuerst diese Sprache: {language}, unter Systemeinstellungen › Allgemein › Sprache & Region › Übersetzungssprachen.
++	This message couldn't be translated.	Diese Nachricht konnte nicht übersetzt werden.
++	Dictate	Diktieren
++	Listening… Press Enter to finish.	Hört zu… Zum Beenden die Eingabetaste drücken.
++	MailCraft may not use the microphone. Allow it in System Settings › Privacy & Security › Microphone.	MailCraft darf das Mikrofon nicht verwenden. Erlauben Sie es unter Systemeinstellungen › Datenschutz & Sicherheit › Mikrofon.
++	This Mac can't take dictation in this language yet. Turn on Dictation for it in System Settings › Keyboard.	Dieser Mac kann in dieser Sprache noch kein Diktat aufnehmen. Aktivieren Sie die Diktierfunktion dafür unter Systemeinstellungen › Tastatur.
++	Dictation stopped because of an error. Try again.	Das Diktat wurde wegen eines Fehlers beendet. Versuchen Sie es erneut.
++	Emoji	Emoji
+diff --git a/crates/ui-egui/src/i18n/es.tsv b/crates/ui-egui/src/i18n/es.tsv
+index 169ea62..5141201 100644
+--- a/crates/ui-egui/src/i18n/es.tsv
++++ b/crates/ui-egui/src/i18n/es.tsv
+@@ -2425,3 +2425,19 @@ count	occurrences	repeticiones
+ 	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	Un servidor no respondió como se esperaba. Revise la configuración o continúe de todos modos: MailCraft seguirá intentando conectarse.
+ 	Add anyway	Agregar de todos modos
+ 	Save anyway	Guardar de todos modos
++	Translate	Traducir
++	Translating…	Traduciendo…
++	Translated from {language}	Traducido de: {language}
++	Hide translation	Ocultar la traducción
++	Original message	Mensaje original
++	This message is already in your language.	Este mensaje ya está en su idioma.
++	The language of this message isn't clear enough to translate it.	El idioma de este mensaje no está lo bastante claro para traducirlo.
++	This Mac can't translate from {language}.	Este Mac no puede traducir de este idioma: {language}.
++	Download {language} first, in System Settings › General › Language & Region › Translation Languages.	Descargue primero este idioma: {language}, en Ajustes del Sistema › General › Idioma y región › Idiomas de traducción.
++	This message couldn't be translated.	No se pudo traducir este mensaje.
++	Dictate	Dictar
++	Listening… Press Enter to finish.	Escuchando… Pulse Intro para terminar.
++	MailCraft may not use the microphone. Allow it in System Settings › Privacy & Security › Microphone.	MailCraft no puede usar el micrófono. Permítalo en Ajustes del Sistema › Privacidad y seguridad › Micrófono.
++	This Mac can't take dictation in this language yet. Turn on Dictation for it in System Settings › Keyboard.	Este Mac aún no admite el dictado en este idioma. Active Dictado para él en Ajustes del Sistema › Teclado.
++	Dictation stopped because of an error. Try again.	El dictado se detuvo por un error. Inténtelo de nuevo.
++	Emoji	Emoji
+diff --git a/crates/ui-egui/src/i18n/fr.tsv b/crates/ui-egui/src/i18n/fr.tsv
+index 2f73f34..a7d2824 100644
+--- a/crates/ui-egui/src/i18n/fr.tsv
++++ b/crates/ui-egui/src/i18n/fr.tsv
+@@ -2425,3 +2425,19 @@ count	occurrences	occurrences
+ 	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	Un serveur n'a pas répondu comme prévu. Vérifiez les paramètres, ou continuez quand même : MailCraft continue d'essayer de se connecter.
+ 	Add anyway	Ajouter quand même
+ 	Save anyway	Enregistrer quand même
++	Translate	Traduire
++	Translating…	Traduction en cours…
++	Translated from {language}	Traduit depuis : {language}
++	Hide translation	Masquer la traduction
++	Original message	Message d’origine
++	This message is already in your language.	Ce message est déjà dans votre langue.
++	The language of this message isn't clear enough to translate it.	La langue de ce message n’est pas assez claire pour le traduire.
++	This Mac can't translate from {language}.	Ce Mac ne peut pas traduire depuis cette langue : {language}.
++	Download {language} first, in System Settings › General › Language & Region › Translation Languages.	Téléchargez d’abord cette langue : {language}, dans Réglages Système › Général › Langue et région › Langues de traduction.
++	This message couldn't be translated.	Ce message n’a pas pu être traduit.
++	Dictate	Dicter
++	Listening… Press Enter to finish.	Écoute en cours… Appuyez sur Entrée pour terminer.
++	MailCraft may not use the microphone. Allow it in System Settings › Privacy & Security › Microphone.	MailCraft n’est pas autorisé à utiliser le micro. Autorisez-le dans Réglages Système › Confidentialité et sécurité › Microphone.
++	This Mac can't take dictation in this language yet. Turn on Dictation for it in System Settings › Keyboard.	Ce Mac ne prend pas encore la dictée dans cette langue. Activez Dictée pour celle-ci dans Réglages Système › Clavier.
++	Dictation stopped because of an error. Try again.	La dictée s’est arrêtée à cause d’une erreur. Réessayez.
++	Emoji	Emoji
+diff --git a/crates/ui-egui/src/i18n/he.tsv b/crates/ui-egui/src/i18n/he.tsv
+index 53d4f54..49f7e41 100644
+--- a/crates/ui-egui/src/i18n/he.tsv
++++ b/crates/ui-egui/src/i18n/he.tsv
+@@ -2420,3 +2420,19 @@ count	occurrences	פעמים
+ 	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	שרת לא ענה כמצופה. בדקו את ההגדרות, או המשיכו בכל זאת: MailCraft ימשיך לנסות להתחבר.
+ 	Add anyway	הוסף בכל זאת
+ 	Save anyway	שמור בכל זאת
++	Translate	תרגום
++	Translating…	מתרגם…
++	Translated from {language}	תורגם מ: {language}
++	Hide translation	הסתרת התרגום
++	Original message	ההודעה המקורית
++	This message is already in your language.	ההודעה הזו כבר בשפה שלך.
++	The language of this message isn't clear enough to translate it.	השפה של ההודעה הזו אינה ברורה מספיק כדי לתרגם אותה.
++	This Mac can't translate from {language}.	ה-Mac הזה לא יכול לתרגם מ: {language}.
++	Download {language} first, in System Settings › General › Language & Region › Translation Languages.	יש להוריד תחילה את השפה: {language}, בהגדרות המערכת › כללי › שפה ואזור › שפות תרגום.
++	This message couldn't be translated.	לא ניתן היה לתרגם את ההודעה הזו.
++	Dictate	הכתבה
++	Listening… Press Enter to finish.	מאזין… יש להקיש Enter לסיום.
++	MailCraft may not use the microphone. Allow it in System Settings › Privacy & Security › Microphone.	ל-MailCraft אין הרשאה להשתמש במיקרופון. יש לאפשר זאת בהגדרות המערכת › פרטיות ואבטחה › מיקרופון.
++	This Mac can't take dictation in this language yet. Turn on Dictation for it in System Settings › Keyboard.	ה-Mac הזה עדיין לא תומך בהכתבה בשפה הזו. יש להפעיל עבורה הכתבה בהגדרות המערכת › מקלדת.
++	Dictation stopped because of an error. Try again.	ההכתבה נעצרה בגלל שגיאה. יש לנסות שוב.
++	Emoji	אמוג'י
+diff --git a/crates/ui-egui/src/i18n/hu.tsv b/crates/ui-egui/src/i18n/hu.tsv
+index 12a61c8..ef9d653 100644
+--- a/crates/ui-egui/src/i18n/hu.tsv
++++ b/crates/ui-egui/src/i18n/hu.tsv
+@@ -2425,3 +2425,19 @@ count	occurrences	előfordulás
+ 	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	Egy kiszolgáló nem a várt módon válaszolt. Ellenőrizze a beállításokat, vagy folytassa mégis: a MailCraft tovább próbál kapcsolódni.
+ 	Add anyway	Hozzáadás mégis
+ 	Save anyway	Mentés mégis
++	Translate	Fordítás
++	Translating…	Fordítás folyamatban…
++	Translated from {language}	Fordítás erről a nyelvről: {language}
++	Hide translation	Fordítás elrejtése
++	Original message	Eredeti üzenet
++	This message is already in your language.	Ez az üzenet már az Ön nyelvén van.
++	The language of this message isn't clear enough to translate it.	Az üzenet nyelve nem elég egyértelmű a fordításhoz.
++	This Mac can't translate from {language}.	Ez a Mac nem tud fordítani erről a nyelvről: {language}.
++	Download {language} first, in System Settings › General › Language & Region › Translation Languages.	Először töltse le ezt a nyelvet: {language}, itt: Rendszerbeállítások › Általános › Nyelv és régió › Fordítási nyelvek.
++	This message couldn't be translated.	Ezt az üzenetet nem sikerült lefordítani.
++	Dictate	Diktálás
++	Listening… Press Enter to finish.	Figyel… A befejezéshez nyomja meg az Enter billentyűt.
++	MailCraft may not use the microphone. Allow it in System Settings › Privacy & Security › Microphone.	A MailCraft nem használhatja a mikrofont. Engedélyezze itt: Rendszerbeállítások › Adatvédelem és biztonság › Mikrofon.
++	This Mac can't take dictation in this language yet. Turn on Dictation for it in System Settings › Keyboard.	Ez a Mac ezen a nyelven még nem tud diktálást fogadni. Kapcsolja be hozzá a Diktálást itt: Rendszerbeállítások › Billentyűzet.
++	Dictation stopped because of an error. Try again.	A diktálás hiba miatt leállt. Próbálja újra.
++	Emoji	Emoji
+diff --git a/crates/ui-egui/src/i18n/it.tsv b/crates/ui-egui/src/i18n/it.tsv
+index 75ef4c7..2caefd9 100644
+--- a/crates/ui-egui/src/i18n/it.tsv
++++ b/crates/ui-egui/src/i18n/it.tsv
+@@ -2424,3 +2424,19 @@ count	occurrences	ripetizioni
+ 	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	Un server non ha risposto come previsto. Controlla le impostazioni o continua comunque: MailCraft continua a provare a connettersi.
+ 	Add anyway	Aggiungi comunque
+ 	Save anyway	Salva comunque
++	Translate	Traduci
++	Translating…	Traduzione in corso…
++	Translated from {language}	Tradotto da: {language}
++	Hide translation	Nascondi la traduzione
++	Original message	Messaggio originale
++	This message is already in your language.	Questo messaggio è già nella tua lingua.
++	The language of this message isn't clear enough to translate it.	La lingua di questo messaggio non è abbastanza chiara per tradurlo.
++	This Mac can't translate from {language}.	Questo Mac non può tradurre da questa lingua: {language}.
++	Download {language} first, in System Settings › General › Language & Region › Translation Languages.	Scarica prima questa lingua: {language}, in Impostazioni di Sistema › Generali › Lingua e Zona › Lingue di traduzione.
++	This message couldn't be translated.	Non è stato possibile tradurre questo messaggio.
++	Dictate	Detta
++	Listening… Press Enter to finish.	In ascolto… Premi Invio per terminare.
++	MailCraft may not use the microphone. Allow it in System Settings › Privacy & Security › Microphone.	MailCraft non può usare il microfono. Consentilo in Impostazioni di Sistema › Privacy e sicurezza › Microfono.
++	This Mac can't take dictation in this language yet. Turn on Dictation for it in System Settings › Keyboard.	Questo Mac non supporta ancora la dettatura in questa lingua. Attiva Dettatura per questa lingua in Impostazioni di Sistema › Tastiera.
++	Dictation stopped because of an error. Try again.	La dettatura si è interrotta per un errore. Riprova.
++	Emoji	Emoji
+diff --git a/crates/ui-egui/src/i18n/ja.tsv b/crates/ui-egui/src/i18n/ja.tsv
+index 80608ac..7298451 100644
+--- a/crates/ui-egui/src/i18n/ja.tsv
++++ b/crates/ui-egui/src/i18n/ja.tsv
+@@ -2421,3 +2421,19 @@ count	occurrences	回
+ 	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	サーバーが想定どおりに応答しませんでした。設定を確認するか、このまま続行してください。MailCraft は接続を試み続けます。
+ 	Add anyway	このまま追加
+ 	Save anyway	このまま保存
++	Translate	翻訳
++	Translating…	翻訳しています…
++	Translated from {language}	翻訳元の言語: {language}
++	Hide translation	翻訳を非表示
++	Original message	元のメッセージ
++	This message is already in your language.	このメッセージはすでにお使いの言語です。
++	The language of this message isn't clear enough to translate it.	このメッセージの言語がはっきりしないため、翻訳できません。
++	This Mac can't translate from {language}.	このMacでは次の言語から翻訳できません: {language}。
++	Download {language} first, in System Settings › General › Language & Region › Translation Languages.	先に次の言語をダウンロードしてください: {language}（システム設定 › 一般 › 言語と地域 › 翻訳言語）。
++	This message couldn't be translated.	このメッセージを翻訳できませんでした。
++	Dictate	音声入力
++	Listening… Press Enter to finish.	聞き取り中… Enter キーで終了します。
++	MailCraft may not use the microphone. Allow it in System Settings › Privacy & Security › Microphone.	MailCraft はマイクを使用できません。システム設定 › プライバシーとセキュリティ › マイクで許可してください。
++	This Mac can't take dictation in this language yet. Turn on Dictation for it in System Settings › Keyboard.	この Mac はまだこの言語の音声入力に対応していません。システム設定 › キーボードでこの言語の音声入力をオンにしてください。
++	Dictation stopped because of an error. Try again.	エラーのため音声入力が停止しました。もう一度お試しください。
++	Emoji	絵文字
+diff --git a/crates/ui-egui/src/i18n/ko.tsv b/crates/ui-egui/src/i18n/ko.tsv
+index 23d06f4..2b387a1 100644
+--- a/crates/ui-egui/src/i18n/ko.tsv
++++ b/crates/ui-egui/src/i18n/ko.tsv
+@@ -2424,3 +2424,19 @@ count	occurrences	회
+ 	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	서버가 예상대로 응답하지 않았습니다. 설정을 확인하거나 그대로 계속하세요. MailCraft가 계속 연결을 시도합니다.
+ 	Add anyway	그래도 추가
+ 	Save anyway	그래도 저장
++	Translate	번역
++	Translating…	번역 중…
++	Translated from {language}	번역한 언어: {language}
++	Hide translation	번역 숨기기
++	Original message	원본 메시지
++	This message is already in your language.	이 메시지는 이미 사용자의 언어로 되어 있습니다.
++	The language of this message isn't clear enough to translate it.	이 메시지의 언어가 분명하지 않아 번역할 수 없습니다.
++	This Mac can't translate from {language}.	이 Mac에서는 다음 언어를 번역할 수 없습니다: {language}.
++	Download {language} first, in System Settings › General › Language & Region › Translation Languages.	먼저 다음 언어를 다운로드하세요: {language} (시스템 설정 › 일반 › 언어 및 지역 › 번역 언어).
++	This message couldn't be translated.	이 메시지를 번역하지 못했습니다.
++	Dictate	받아쓰기
++	Listening… Press Enter to finish.	듣는 중… 끝내려면 Enter 키를 누르세요.
++	MailCraft may not use the microphone. Allow it in System Settings › Privacy & Security › Microphone.	MailCraft가 마이크를 사용할 수 없습니다. 시스템 설정 › 개인정보 보호 및 보안 › 마이크에서 허용하세요.
++	This Mac can't take dictation in this language yet. Turn on Dictation for it in System Settings › Keyboard.	이 Mac에서는 아직 이 언어로 받아쓰기를 할 수 없습니다. 시스템 설정 › 키보드에서 이 언어의 받아쓰기를 켜세요.
++	Dictation stopped because of an error. Try again.	오류로 인해 받아쓰기가 중지되었습니다. 다시 시도하세요.
++	Emoji	이모지
+diff --git a/crates/ui-egui/src/i18n/nl.tsv b/crates/ui-egui/src/i18n/nl.tsv
+index b1d2514..c575221 100644
+--- a/crates/ui-egui/src/i18n/nl.tsv
++++ b/crates/ui-egui/src/i18n/nl.tsv
+@@ -2420,3 +2420,19 @@ count	occurrences	keer
+ 	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	Een server antwoordde niet zoals verwacht. Controleer de instellingen, of ga toch door: MailCraft blijft proberen verbinding te maken.
+ 	Add anyway	Toch toevoegen
+ 	Save anyway	Toch opslaan
++	Translate	Vertalen
++	Translating…	Bezig met vertalen…
++	Translated from {language}	Vertaald uit: {language}
++	Hide translation	Vertaling verbergen
++	Original message	Oorspronkelijk bericht
++	This message is already in your language.	Dit bericht is al in uw taal.
++	The language of this message isn't clear enough to translate it.	De taal van dit bericht is niet duidelijk genoeg om het te vertalen.
++	This Mac can't translate from {language}.	Deze Mac kan niet uit deze taal vertalen: {language}.
++	Download {language} first, in System Settings › General › Language & Region › Translation Languages.	Download eerst deze taal: {language}, in Systeeminstellingen › Algemeen › Taal en regio › Vertaaltalen.
++	This message couldn't be translated.	Dit bericht kon niet worden vertaald.
++	Dictate	Dicteren
++	Listening… Press Enter to finish.	Luistert… Druk op Enter om te stoppen.
++	MailCraft may not use the microphone. Allow it in System Settings › Privacy & Security › Microphone.	MailCraft mag de microfoon niet gebruiken. Sta dit toe in Systeeminstellingen › Privacy en beveiliging › Microfoon.
++	This Mac can't take dictation in this language yet. Turn on Dictation for it in System Settings › Keyboard.	Deze Mac kan in deze taal nog geen dictaat opnemen. Schakel Dicteren ervoor in via Systeeminstellingen › Toetsenbord.
++	Dictation stopped because of an error. Try again.	Het dicteren is gestopt door een fout. Probeer het opnieuw.
++	Emoji	Emoji
+diff --git a/crates/ui-egui/src/i18n/pl.tsv b/crates/ui-egui/src/i18n/pl.tsv
+index 5e27352..b651806 100644
+--- a/crates/ui-egui/src/i18n/pl.tsv
++++ b/crates/ui-egui/src/i18n/pl.tsv
+@@ -2438,3 +2438,19 @@ count	occurrences	wystąpieniach
+ 	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	Serwer nie odpowiedział zgodnie z oczekiwaniami. Sprawdź ustawienia lub kontynuuj mimo to: MailCraft będzie dalej próbować się połączyć.
+ 	Add anyway	Dodaj mimo to
+ 	Save anyway	Zapisz mimo to
++	Translate	Przetłumacz
++	Translating…	Tłumaczenie…
++	Translated from {language}	Przetłumaczono z języka: {language}
++	Hide translation	Ukryj tłumaczenie
++	Original message	Oryginalna wiadomość
++	This message is already in your language.	Ta wiadomość jest już w Twoim języku.
++	The language of this message isn't clear enough to translate it.	Język tej wiadomości nie jest na tyle wyraźny, aby ją przetłumaczyć.
++	This Mac can't translate from {language}.	Ten Mac nie może tłumaczyć z języka: {language}.
++	Download {language} first, in System Settings › General › Language & Region › Translation Languages.	Najpierw pobierz język: {language}, w Ustawienia systemowe › Ogólne › Język i region › Języki tłumaczenia.
++	This message couldn't be translated.	Nie udało się przetłumaczyć tej wiadomości.
++	Dictate	Dyktuj
++	Listening… Press Enter to finish.	Słuchanie… Naciśnij Enter, aby zakończyć.
++	MailCraft may not use the microphone. Allow it in System Settings › Privacy & Security › Microphone.	MailCraft nie może używać mikrofonu. Zezwól na to w Ustawieniach systemowych › Prywatność i ochrona › Mikrofon.
++	This Mac can't take dictation in this language yet. Turn on Dictation for it in System Settings › Keyboard.	Ten Mac nie obsługuje jeszcze dyktowania w tym języku. Włącz dla niego Dyktowanie w Ustawieniach systemowych › Klawiatura.
++	Dictation stopped because of an error. Try again.	Dyktowanie zostało przerwane z powodu błędu. Spróbuj ponownie.
++	Emoji	Emoji
+diff --git a/crates/ui-egui/src/i18n/pt-br.tsv b/crates/ui-egui/src/i18n/pt-br.tsv
+index 50b4266..65a5363 100644
+--- a/crates/ui-egui/src/i18n/pt-br.tsv
++++ b/crates/ui-egui/src/i18n/pt-br.tsv
+@@ -2425,3 +2425,19 @@ count	occurrences	ocorrências
+ 	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	Um servidor não respondeu como esperado. Verifique as configurações ou continue mesmo assim: o MailCraft continua tentando se conectar.
+ 	Add anyway	Adicionar mesmo assim
+ 	Save anyway	Salvar mesmo assim
++	Translate	Traduzir
++	Translating…	Traduzindo…
++	Translated from {language}	Traduzido de: {language}
++	Hide translation	Ocultar tradução
++	Original message	Mensagem original
++	This message is already in your language.	Esta mensagem já está no seu idioma.
++	The language of this message isn't clear enough to translate it.	O idioma desta mensagem não está claro o bastante para traduzi-la.
++	This Mac can't translate from {language}.	Este Mac não pode traduzir deste idioma: {language}.
++	Download {language} first, in System Settings › General › Language & Region › Translation Languages.	Baixe primeiro este idioma: {language}, em Ajustes do Sistema › Geral › Idioma e Região › Idiomas de Tradução.
++	This message couldn't be translated.	Não foi possível traduzir esta mensagem.
++	Dictate	Ditar
++	Listening… Press Enter to finish.	Ouvindo… Pressione Enter para terminar.
++	MailCraft may not use the microphone. Allow it in System Settings › Privacy & Security › Microphone.	O MailCraft não pode usar o microfone. Permita em Ajustes do Sistema › Privacidade e Segurança › Microfone.
++	This Mac can't take dictation in this language yet. Turn on Dictation for it in System Settings › Keyboard.	Este Mac ainda não aceita ditado neste idioma. Ative o Ditado para ele em Ajustes do Sistema › Teclado.
++	Dictation stopped because of an error. Try again.	O ditado parou por causa de um erro. Tente novamente.
++	Emoji	Emoji
+diff --git a/crates/ui-egui/src/i18n/ro.tsv b/crates/ui-egui/src/i18n/ro.tsv
+index f31022e..6d04cf4 100644
+--- a/crates/ui-egui/src/i18n/ro.tsv
++++ b/crates/ui-egui/src/i18n/ro.tsv
+@@ -2424,3 +2424,19 @@ count	occurrences	apariții
+ 	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	Un server nu a răspuns cum era de așteptat. Verificați setările sau continuați oricum: MailCraft încearcă în continuare să se conecteze.
+ 	Add anyway	Adăugați oricum
+ 	Save anyway	Salvați oricum
++	Translate	Traduceți
++	Translating…	Se traduce…
++	Translated from {language}	Tradus din: {language}
++	Hide translation	Ascundeți traducerea
++	Original message	Mesajul original
++	This message is already in your language.	Acest mesaj este deja în limba dvs.
++	The language of this message isn't clear enough to translate it.	Limba acestui mesaj nu este destul de clară pentru a-l traduce.
++	This Mac can't translate from {language}.	Acest Mac nu poate traduce din această limbă: {language}.
++	Download {language} first, in System Settings › General › Language & Region › Translation Languages.	Descărcați mai întâi această limbă: {language}, în Configurări sistem › General › Limbă și regiune › Limbi de traducere.
++	This message couldn't be translated.	Acest mesaj nu a putut fi tradus.
++	Dictate	Dictează
++	Listening… Press Enter to finish.	Se ascultă… Apăsați Enter pentru a termina.
++	MailCraft may not use the microphone. Allow it in System Settings › Privacy & Security › Microphone.	MailCraft nu poate folosi microfonul. Permiteți accesul în Configurări sistem › Intimitate și securitate › Microfon.
++	This Mac can't take dictation in this language yet. Turn on Dictation for it in System Settings › Keyboard.	Acest Mac nu acceptă încă dictarea în această limbă. Activați Dictare pentru ea în Configurări sistem › Tastatură.
++	Dictation stopped because of an error. Try again.	Dictarea s-a oprit din cauza unei erori. Încercați din nou.
++	Emoji	Emoji
+diff --git a/crates/ui-egui/src/i18n/ru.tsv b/crates/ui-egui/src/i18n/ru.tsv
+index feefe84..04234df 100644
+--- a/crates/ui-egui/src/i18n/ru.tsv
++++ b/crates/ui-egui/src/i18n/ru.tsv
+@@ -2438,3 +2438,19 @@ count	occurrences	повторений
+ 	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	Сервер ответил не так, как ожидалось. Проверьте параметры или продолжите всё равно: MailCraft будет и дальше пытаться подключиться.
+ 	Add anyway	Всё равно добавить
+ 	Save anyway	Всё равно сохранить
++	Translate	Перевести
++	Translating…	Перевод…
++	Translated from {language}	Переведено с языка: {language}
++	Hide translation	Скрыть перевод
++	Original message	Исходное сообщение
++	This message is already in your language.	Это сообщение уже на вашем языке.
++	The language of this message isn't clear enough to translate it.	Язык этого сообщения недостаточно ясен, чтобы его перевести.
++	This Mac can't translate from {language}.	Этот Mac не может переводить с языка: {language}.
++	Download {language} first, in System Settings › General › Language & Region › Translation Languages.	Сначала загрузите язык: {language}, в разделе «Системные настройки» › «Основные» › «Язык и регион» › «Языки перевода».
++	This message couldn't be translated.	Не удалось перевести это сообщение.
++	Dictate	Диктовать
++	Listening… Press Enter to finish.	Идёт прослушивание… Нажмите Enter, чтобы закончить.
++	MailCraft may not use the microphone. Allow it in System Settings › Privacy & Security › Microphone.	У MailCraft нет доступа к микрофону. Разрешите его в Системных настройках › Конфиденциальность и безопасность › Микрофон.
++	This Mac can't take dictation in this language yet. Turn on Dictation for it in System Settings › Keyboard.	Этот Mac пока не поддерживает диктовку на этом языке. Включите для него Диктовку в Системных настройках › Клавиатура.
++	Dictation stopped because of an error. Try again.	Диктовка остановлена из-за ошибки. Повторите попытку.
++	Emoji	Эмодзи
+diff --git a/crates/ui-egui/src/i18n/sk.tsv b/crates/ui-egui/src/i18n/sk.tsv
+index f1180eb..661598b 100644
+--- a/crates/ui-egui/src/i18n/sk.tsv
++++ b/crates/ui-egui/src/i18n/sk.tsv
+@@ -2439,3 +2439,19 @@ count	occurrences	opakovaní
+ 	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	Server neodpovedal podľa očakávania. Skontrolujte nastavenia alebo aj tak pokračujte: MailCraft sa bude ďalej pokúšať pripojiť.
+ 	Add anyway	Aj tak pridať
+ 	Save anyway	Aj tak uložiť
++	Translate	Preložiť
++	Translating…	Prekladá sa…
++	Translated from {language}	Preložené z jazyka: {language}
++	Hide translation	Skryť preklad
++	Original message	Pôvodná správa
++	This message is already in your language.	Táto správa je už vo vašom jazyku.
++	The language of this message isn't clear enough to translate it.	Jazyk tejto správy nie je dosť jasný na to, aby sa dala preložiť.
++	This Mac can't translate from {language}.	Tento Mac nevie prekladať z jazyka: {language}.
++	Download {language} first, in System Settings › General › Language & Region › Translation Languages.	Najprv stiahnite jazyk: {language}, v časti Systémové nastavenia › Všeobecné › Jazyk a región › Jazyky prekladu.
++	This message couldn't be translated.	Túto správu sa nepodarilo preložiť.
++	Dictate	Diktovať
++	Listening… Press Enter to finish.	Počúva sa… Stlačením klávesu Enter skončíte.
++	MailCraft may not use the microphone. Allow it in System Settings › Privacy & Security › Microphone.	MailCraft nemôže používať mikrofón. Povoľte to v Systémových nastaveniach › Súkromie a bezpečnosť › Mikrofón.
++	This Mac can't take dictation in this language yet. Turn on Dictation for it in System Settings › Keyboard.	Tento Mac zatiaľ nepodporuje diktovanie v tomto jazyku. Zapnite preň Diktovanie v Systémových nastaveniach › Klávesnica.
++	Dictation stopped because of an error. Try again.	Diktovanie sa zastavilo pre chybu. Skúste to znova.
++	Emoji	Emoji
+diff --git a/crates/ui-egui/src/i18n/tr.tsv b/crates/ui-egui/src/i18n/tr.tsv
+index b236c87..d56df7b 100644
+--- a/crates/ui-egui/src/i18n/tr.tsv
++++ b/crates/ui-egui/src/i18n/tr.tsv
+@@ -2425,3 +2425,19 @@ count	occurrences	kez
+ 	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	Bir sunucu beklendiği gibi yanıt vermedi. Ayarları denetleyin ya da yine de devam edin: MailCraft bağlanmayı denemeyi sürdürür.
+ 	Add anyway	Yine de ekle
+ 	Save anyway	Yine de kaydet
++	Translate	Çevir
++	Translating…	Çevriliyor…
++	Translated from {language}	{language} dilinden çevrildi
++	Hide translation	Çeviriyi gizle
++	Original message	Orijinal ileti
++	This message is already in your language.	Bu ileti zaten sizin dilinizde.
++	The language of this message isn't clear enough to translate it.	Bu iletinin dili çevrilecek kadar belirgin değil.
++	This Mac can't translate from {language}.	Bu Mac {language} dilinden çeviremiyor.
++	Download {language} first, in System Settings › General › Language & Region › Translation Languages.	Önce {language} dilini indirin: Sistem Ayarları › Genel › Dil ve Bölge › Çeviri Dilleri.
++	This message couldn't be translated.	Bu ileti çevrilemedi.
++	Dictate	Dikte et
++	Listening… Press Enter to finish.	Dinleniyor… Bitirmek için Enter'a basın.
++	MailCraft may not use the microphone. Allow it in System Settings › Privacy & Security › Microphone.	MailCraft'ın mikrofonu kullanma izni yok. Sistem Ayarları › Gizlilik ve Güvenlik › Mikrofon bölümünden izin verin.
++	This Mac can't take dictation in this language yet. Turn on Dictation for it in System Settings › Keyboard.	Bu Mac henüz bu dilde dikte alamıyor. Sistem Ayarları › Klavye bölümünden bu dil için Dikte'yi açın.
++	Dictation stopped because of an error. Try again.	Dikte bir hata nedeniyle durdu. Yeniden deneyin.
++	Emoji	Emoji
+diff --git a/crates/ui-egui/src/i18n/zh-hans.tsv b/crates/ui-egui/src/i18n/zh-hans.tsv
+index 3713c48..db7e5f8 100644
+--- a/crates/ui-egui/src/i18n/zh-hans.tsv
++++ b/crates/ui-egui/src/i18n/zh-hans.tsv
+@@ -2430,3 +2430,19 @@ count	occurrences	次
+ 	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	某个服务器没有按预期应答。请检查设置，或仍然继续：MailCraft 会继续尝试连接。
+ 	Add anyway	仍然添加
+ 	Save anyway	仍然保存
++	Translate	翻译
++	Translating…	正在翻译…
++	Translated from {language}	翻译自：{language}
++	Hide translation	隐藏翻译
++	Original message	原始邮件
++	This message is already in your language.	此邮件已经是您的语言。
++	The language of this message isn't clear enough to translate it.	此邮件的语言不够明确，无法翻译。
++	This Mac can't translate from {language}.	此 Mac 无法翻译以下语言：{language}。
++	Download {language} first, in System Settings › General › Language & Region › Translation Languages.	请先下载以下语言：{language}（系统设置 › 通用 › 语言与地区 › 翻译语言）。
++	This message couldn't be translated.	无法翻译此邮件。
++	Dictate	听写
++	Listening… Press Enter to finish.	正在聆听… 按 Enter 键结束。
++	MailCraft may not use the microphone. Allow it in System Settings › Privacy & Security › Microphone.	MailCraft 无权使用麦克风。请在“系统设置 › 隐私与安全性 › 麦克风”中允许。
++	This Mac can't take dictation in this language yet. Turn on Dictation for it in System Settings › Keyboard.	此 Mac 尚不支持该语言的听写。请在“系统设置 › 键盘”中为其打开听写。
++	Dictation stopped because of an error. Try again.	听写因错误而停止。请重试。
++	Emoji	表情符号
+diff --git a/crates/ui-egui/src/i18n/zh-hant.tsv b/crates/ui-egui/src/i18n/zh-hant.tsv
+index 0504a41..cd4ca49 100644
+--- a/crates/ui-egui/src/i18n/zh-hant.tsv
++++ b/crates/ui-egui/src/i18n/zh-hant.tsv
+@@ -2433,3 +2433,19 @@ count	occurrences	次
+ 	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	某個伺服器沒有按預期回應。請檢查設定，或仍然繼續：MailCraft 會繼續嘗試連線。
+ 	Add anyway	仍然新增
+ 	Save anyway	仍然儲存
++	Translate	翻譯
++	Translating…	正在翻譯…
++	Translated from {language}	翻譯自：{language}
++	Hide translation	隱藏翻譯
++	Original message	原始郵件
++	This message is already in your language.	此郵件已經是您的語言。
++	The language of this message isn't clear enough to translate it.	此郵件的語言不夠明確，無法翻譯。
++	This Mac can't translate from {language}.	此 Mac 無法翻譯以下語言：{language}。
++	Download {language} first, in System Settings › General › Language & Region › Translation Languages.	請先下載以下語言：{language}（系統設定 › 一般 › 語言與地區 › 翻譯語言）。
++	This message couldn't be translated.	無法翻譯此郵件。
++	Dictate	聽寫
++	Listening… Press Enter to finish.	正在聆聽… 按 Enter 鍵結束。
++	MailCraft may not use the microphone. Allow it in System Settings › Privacy & Security › Microphone.	MailCraft 無權使用麥克風。請在「系統設定 › 隱私權與安全性 › 麥克風」中允許。
++	This Mac can't take dictation in this language yet. Turn on Dictation for it in System Settings › Keyboard.	這部 Mac 尚不支援此語言的聽寫。請在「系統設定 › 鍵盤」中為其開啟聽寫。
++	Dictation stopped because of an error. Try again.	聽寫因錯誤而停止。請再試一次。
++	Emoji	表情符號
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index d0edaee..b9c288a 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -87,7 +87,10 @@ pub(crate) fn lock<T>(m: &std::sync::Mutex<T>) -> std::sync::MutexGuard<'_, T> {
+     m.lock().unwrap_or_else(std::sync::PoisonError::into_inner)
+ }
+ use icons::Icon;
+-pub use services::{Backend, InstallAsks, KeptOnClose, Lane, NullBackend, NullServices, Picked, Printed, Services, UpdateOutcome, UpdateState, Work};
++pub use services::{
++    Backend, Heard, InstallAsks, KeptOnClose, Lane, Listening, NullBackend, NullServices, Picked, Printed, Services, Translated, UpdateOutcome,
++    UpdateState, Work,
++};
+ use theme::Tokens;
+ 
+ /// How the app reads HTML from the clipboard, set once at start (the clipboard is the
+diff --git a/crates/ui-egui/src/look/icons.rs b/crates/ui-egui/src/look/icons.rs
+index b924c7f..a7523ef 100644
+--- a/crates/ui-egui/src/look/icons.rs
++++ b/crates/ui-egui/src/look/icons.rs
+@@ -60,6 +60,8 @@ pub enum Icon {
+     Template,
+     PersonAdd,
+     Download,
++    /// Dictating a message.
++    Microphone,
+     /// Work going on in the background (the Activity button): a pulse, as a heart monitor's line.
+     Activity,
+     ChevronRight,
+@@ -408,6 +410,15 @@ pub fn paint(p: &Painter, rect: Rect, icon: Icon, color: Color32) {
+         Icon::Activity => {
+             pen.line(&[(1.5, 8.5), (4.5, 8.5), (6.5, 3.5), (9.5, 13.0), (11.5, 8.5), (14.5, 8.5)]);
+         }
++        Icon::Microphone => {
++            pen.line(&[(6.0, 4.0), (6.0, 7.5)]);
++            pen.line(&[(10.0, 4.0), (10.0, 7.5)]);
++            pen.arc(8.0, 4.0, 2.0, PI, 2.0 * PI);
++            pen.arc(8.0, 7.5, 2.0, 0.0, PI);
++            pen.arc(8.0, 7.5, 4.5, 0.0, PI);
++            pen.line(&[(8.0, 12.0), (8.0, 14.5)]);
++            pen.line(&[(5.5, 14.5), (10.5, 14.5)]);
++        }
+         Icon::Download => {
+             pen.line(&[(8.0, 1.5), (8.0, 10.5)]);
+             pen.line(&[(4.5, 7.0), (8.0, 10.5), (11.5, 7.0)]);
+diff --git a/crates/ui-egui/src/reading.rs b/crates/ui-egui/src/reading.rs
+index 9005b11..e6f353d 100644
+--- a/crates/ui-egui/src/reading.rs
++++ b/crates/ui-egui/src/reading.rs
+@@ -32,6 +32,7 @@ mod reactions;
+ mod security;
+ mod signature_card;
+ pub(crate) mod text_selection;
++pub(crate) mod translate;
+ mod videos;
+ #[cfg(test)]
+ pub(crate) use attachments::Shown;
+@@ -57,7 +58,7 @@ pub(crate) use compose::recipients as compose_chips;
+ #[cfg(test)]
+ pub(crate) use compose::send_block_text;
+ use compose::*;
+-pub(crate) use compose::{ComposeAlert, Suggested, dragged};
++pub(crate) use compose::{ComposeAlert, Dictation, Suggested, dragged};
+ pub(crate) use frame_lru::FrameLru;
+ pub(crate) use long_text::LongText;
+ #[cfg(test)]
+@@ -320,6 +321,7 @@ fn message_text(s: &Session, st: &mut UiState, ui: &mut Ui, o: &Open<'_>, format
+     if p.had_html {
+         html_bar(s, &t, ui, &r.key, p, formatted, acts);
+     }
++    translate::bar(st, ui, &r.key, p, formatted, acts);
+     // A mailing list's way out (issue #272): a link, opened as a message's links are (a web page
+     // in the browser, a mail address a new message), all of it on hover and copied from its menu.
+     if let Some(u) = &p.unsubscribe {
+@@ -374,6 +376,8 @@ fn message_text(s: &Session, st: &mut UiState, ui: &mut Ui, o: &Open<'_>, format
+ fn message_body(s: &Session, st: &mut UiState, ui: &mut Ui, o: &Open<'_>, formatted: bool, acts: &mut Vec<Action>) {
+     let t = st.tokens;
+     let (r, p) = (o.r, o.p);
++    // Its translation, when there's one, over it: the message itself stays under it.
++    translate::above(s, st, ui, &r.key, acts);
+     // The text is selected as one, whatever it's drawn as (`text_selection`).
+     text_selection::begin(st, ui, ui.scope_id().with(("message-text", r.key.to_id())), o.in_window);
+     // A search on: what it found marked (issue #173), the text drawn as formatted lines.
+diff --git a/crates/ui-egui/src/reading/compose.rs b/crates/ui-egui/src/reading/compose.rs
+index a751b1c..323d568 100644
+--- a/crates/ui-egui/src/reading/compose.rs
++++ b/crates/ui-egui/src/reading/compose.rs
+@@ -10,7 +10,9 @@ use super::*;
+ mod addresses;
+ mod alert;
+ mod chips;
++mod dictate;
+ pub(crate) mod dragged;
++mod emoji;
+ mod options;
+ pub(crate) mod recipients;
+ mod tables;
+@@ -19,6 +21,7 @@ mod tests;
+ 
+ pub(crate) use addresses::Suggested;
+ pub use alert::ComposeAlert;
++pub(crate) use dictate::Dictation;
+ #[cfg(test)]
+ pub(crate) use options::parse_local;
+ pub(crate) use tables::TableCards;
+@@ -26,6 +29,9 @@ pub(crate) use tables::TableCards;
+ /// Height of an attachment chip.
+ pub(super) const CHIP_H: f32 = 42.0;
+ 
++/// The room at the text's right its corner's buttons take.
++const CORNER: f32 = 40.0;
++
+ /// Width of the labels and label buttons left of the message's fields, at least ([`label_w`]).
+ const LABEL_W: f32 = 76.0;
+ 
+@@ -115,6 +121,8 @@ struct Form {
+     /// The people suggested for the recipient box being typed in.
+     suggestions: Vec<Contact>,
+     clock: dates::Clock,
++    /// Whether it's being dictated; `None` where nothing can be.
++    dictating: Option<bool>,
+     /// Delay Delivery holds mail in the Outbox, which only a server account's sends from.
+     can_delay: bool,
+     /// Whether it can be signed and encrypted, by certificate or OpenPGP key (issue #6).
+@@ -139,6 +147,7 @@ fn form(s: &mut Session, st: &mut UiState, in_window: bool) -> Form {
+     let accounts = addresses::from_choices(s);
+     let suggestions = addresses::suggestions(s, st);
+     let clock = s.clock;
++    let dictating = s.compose.as_ref().filter(|_| st.can_dictate).map(|c| st.dictation.on(c.id));
+     let can_delay = s.compose.as_ref().and_then(|c| s.account(&c.account)).is_some_and(|a| !a.is_local());
+     // Sign and Encrypt, for an account with a certificate or an OpenPGP key; which of the two,
+     // when it has both; whether everyone in it can receive it encrypted (issue #6).
+@@ -158,7 +167,22 @@ fn form(s: &mut Session, st: &mut UiState, in_window: bool) -> Form {
+         .unwrap_or_default();
+     let groups = s.recipient_group_sizes();
+     let templates = s.templates();
+-    Form { in_window, accounts, suggestions, clock, can_delay, has_cert, has_pgp, blocked, blocked_text, reach, signatures, templates, groups }
++    Form {
++        in_window,
++        accounts,
++        suggestions,
++        clock,
++        dictating,
++        can_delay,
++        has_cert,
++        has_pgp,
++        blocked,
++        blocked_text,
++        reach,
++        signatures,
++        templates,
++        groups,
++    }
+ }
+ 
+ /// The message being written, in a window of its own. Whether Esc was pressed to close it
+@@ -219,6 +243,14 @@ pub(super) fn compose(s: &mut Session, st: &mut UiState, ui: &mut Ui, acts: &mut
+     // The people suggested for an @mention being typed (issue #313).
+     rich_edit::refresh_mentions(&mut ed, s);
+     let c = &mut taken;
++    // Enter ends a dictation and no more: what was said is written, with no line broken after it.
++    // Not in another box (a person being chosen in To).
++    let writing = ui.memory(|m| m.focused()).is_none_or(|on| on == rich_edit::body_id(c));
++    if st.dictation.on(c.id) && st.dialog.is_none() && writing && ui.input_mut(|i| consume_exact(i, egui::Modifiers::NONE, egui::Key::Enter)) {
++        st.dictation.stop(c.id);
++    }
++    st.dictation.write(ui.ctx(), &mut ed, c);
++    ed.dictating = st.can_dictate.then(|| st.dictation.on(c.id));
+     let mut quote_eds = std::mem::take(&mut st.quote_editors);
+     // The block of the quoted original with the cursor, while there is one: the ribbon works on it.
+     let quote_cell = st.quote_focus.filter(|(id, _)| *id == c.id && c.quote.is_some()).map(|(_, n)| n);
+@@ -275,22 +307,34 @@ pub(super) fn compose(s: &mut Session, st: &mut UiState, ui: &mut Ui, acts: &mut
+                 let sep = ui.available_rect_before_wrap();
+                 ui.painter().line_segment([sep.left_top(), sep.right_top()], egui::Stroke::new(1.0, t.border));
+                 ui.add_space(8.0);
+-                paste_picture(ui, c, acts);
+-                egui::ScrollArea::vertical().auto_shrink(false).id_salt("compose-body").show(ui, |ui| {
+-                    // Replies start above the quoted text.
+-                    // A signature written as HTML code is drawn laid out, where its text stands.
+-                    super::signature_card::place(st, ui, c, &mut ed);
+-                    // So are the tables pasted in (issue #268).
+-                    tables::place(st, c, &mut ed);
+-                    ed.tables = true;
+-                    rich_edit::body(ui, &t, &mut ed, c, focus_body.then_some(0), acts);
+-                    super::signature_card::show(s, st, ui, c, &mut ed, acts);
+-                    tables::show(s, st, ui, c, &mut ed, acts);
+-                    if ui.memory(|m| m.has_focus(rich_edit::body_id(c))) {
+-                        st.quote_focus = None;
+-                    }
+-                    // The original, as it came, under the text: changed where it stands.
+-                    super::quote::show(s, st, ui, c, &mut quote_eds, acts);
++                // The microphone and the emoji in the text's corner, beside the text and not over it.
++                let mut room = ui.available_rect_before_wrap();
++                let mut corner = room;
++                if f.dictating.is_some() {
++                    dictate::corner(st, ui, c.id, corner, acts);
++                    corner.min.y += 36.0;
++                }
++                emoji::corner(ui, &t, &mut ed, c, corner);
++                room.max.x -= CORNER;
++                ui.scope_builder(egui::UiBuilder::new().max_rect(room), |ui| {
++                    dictate::trouble(st, ui, c.id);
++                    paste_picture(ui, c, acts);
++                    egui::ScrollArea::vertical().auto_shrink(false).id_salt("compose-body").show(ui, |ui| {
++                        // Replies start above the quoted text.
++                        // A signature written as HTML code is drawn laid out, where its text stands.
++                        super::signature_card::place(st, ui, c, &mut ed);
++                        // So are the tables pasted in (issue #268).
++                        tables::place(st, c, &mut ed);
++                        ed.tables = true;
++                        rich_edit::body(ui, &t, &mut ed, c, focus_body.then_some(0), acts);
++                        super::signature_card::show(s, st, ui, c, &mut ed, acts);
++                        tables::show(s, st, ui, c, &mut ed, acts);
++                        if ui.memory(|m| m.has_focus(rich_edit::body_id(c))) {
++                            st.quote_focus = None;
++                        }
++                        // The original, as it came, under the text: changed where it stands.
++                        super::quote::show(s, st, ui, c, &mut quote_eds, acts);
++                    });
+                 });
+             });
+         });
+diff --git a/crates/ui-egui/src/reading/compose/dictate.rs b/crates/ui-egui/src/reading/compose/dictate.rs
+new file mode 100644
+index 0000000..1545f09
+--- /dev/null
++++ b/crates/ui-egui/src/reading/compose/dictate.rs
+@@ -0,0 +1,153 @@
++//! Dictating the message being written: a microphone in the text's corner, and what's said
++//! written at the cursor as it's understood. The listening is the platform's
++//! ([`crate::Services::dictate`]), on this computer.
++
++use std::collections::HashSet;
++use std::sync::mpsc::{Receiver, Sender, TryRecvError};
++use std::time::Duration;
++
++use mailcraft_engine::Compose;
++
++use super::*;
++use crate::{Heard, Listening};
++
++/// How often what was said is looked for.
++const LOOK: Duration = Duration::from_millis(100);
++
++struct Now {
++    /// The message dictated into.
++    id: u64,
++    heard: Receiver<Heard>,
++    /// Gone once it's been stopped: the last words are still on their way.
++    stop: Option<Sender<()>>,
++    ready: bool,
++    /// Just started: the text is given the keyboard, so where it'll be written is seen.
++    fresh: bool,
++    /// What's being said, as written in the message so far.
++    spoken: rich_edit::Spoken,
++}
++
++/// The dictation going on, one at a time, or why the last one couldn't.
++#[derive(Default)]
++pub(crate) struct Dictation {
++    now: Option<Now>,
++    why: Option<(u64, Heard)>,
++}
++
++impl Dictation {
++    pub(crate) fn start(&mut self, id: u64, Listening { heard, stop }: Listening) {
++        self.why = None;
++        self.now = Some(Now { id, heard, stop: Some(stop), ready: false, fresh: true, spoken: Default::default() });
++    }
++
++    /// Stop the dictation into message `id`; false when there's none (one into another message
++    /// ends as the next starts).
++    pub(crate) fn stop(&mut self, id: u64) -> bool {
++        match self.now.as_mut().filter(|now| now.id == id) {
++            Some(now) => {
++                now.stop = None;
++                true
++            }
++            None => false,
++        }
++    }
++
++    /// Whether message `id` is being listened for.
++    pub(crate) fn on(&self, id: u64) -> bool {
++        self.now.as_ref().is_some_and(|now| now.id == id && now.stop.is_some())
++    }
++
++    /// Forget the dictation into a message no longer written (`live`: those that are).
++    pub(crate) fn keep(&mut self, live: &HashSet<u64>) {
++        if self.now.as_ref().is_some_and(|now| !live.contains(&now.id)) {
++            self.now = None;
++        }
++        if self.why.as_ref().is_some_and(|(id, _)| !live.contains(id)) {
++            self.why = None;
++        }
++    }
++
++    /// Write what has been said into `c`, when it's the message dictated into.
++    pub(super) fn write(&mut self, ctx: &egui::Context, ed: &mut rich_edit::Editor, c: &mut Compose) {
++        // On its way to the server, its text stays as it is.
++        if c.sending && self.now.as_ref().is_some_and(|now| now.id == c.id) {
++            self.now = None;
++        }
++        let Some(now) = self.now.as_mut().filter(|now| now.id == c.id) else { return };
++        if std::mem::take(&mut now.fresh) && ed.refocus.is_none() {
++            ed.refocus = Some(ed.sel.clone());
++        }
++        let ended = loop {
++            match now.heard.try_recv() {
++                Ok(Heard::Ready) => now.ready = true,
++                Ok(Heard::Soon(text)) => now.spoken.write(ctx, ed, c, &text, false),
++                Ok(Heard::Said(text)) => now.spoken.write(ctx, ed, c, &text, true),
++                Ok(why) => {
++                    self.why = Some((c.id, why));
++                    break true;
++                }
++                Err(TryRecvError::Disconnected) => break true,
++                Err(TryRecvError::Empty) => break false,
++            }
++        };
++        if ended {
++            self.now = None;
++        } else {
++            ctx.request_repaint_after(LOOK);
++        }
++    }
++}
++
++/// How long the microphone takes to fade and come back while it listens, in seconds.
++const PULSE: f64 = 1.4;
++
++/// The microphone, in the top right corner of the text's `room`. It alone shows how a dictation
++/// goes, so the text and its cursor stay where they are: it pulses while it listens, and a line
++/// goes round it while the last words are written.
++pub(super) fn corner(st: &UiState, ui: &mut Ui, id: u64, room: Rect, acts: &mut Vec<Action>) {
++    let t = st.tokens;
++    let now = st.dictation.now.as_ref().filter(|now| now.id == id);
++    let on = now.is_some_and(|now| now.stop.is_some());
++    let rect = Rect::from_min_size(egui::pos2(room.max.x - 32.0, room.min.y), vec2(32.0, 32.0));
++    let resp = ui.interact(rect, egui::Id::unique(("dictate", id)), egui::Sense::click());
++    widgets::named(ui, &resp, tl!("Dictate"), true, Some(on));
++    let mut ink = if resp.hovered() { t.text } else { t.dim };
++    if let Some(now) = now {
++        let time = ui.input(|i| i.time);
++        let moving = crate::motion::enabled(ui.ctx());
++        if on {
++            ink = t.accent;
++            // Not before the microphone is on: it's when to start talking.
++            let k = if now.ready && moving { (0.5 + 0.5 * (time / PULSE * std::f64::consts::TAU).cos()) as f32 } else { 1.0 };
++            ui.painter().circle_filled(rect.center(), 12.0 + 4.0 * k, t.accent.gamma_multiply(0.12 + 0.28 * k));
++            ink = ink.gamma_multiply(0.35 + 0.65 * k);
++        } else {
++            let from = if moving { (time * 4.0).rem_euclid(std::f64::consts::TAU) as f32 } else { 0.0 };
++            let round = (0..=20u8).map(|i| rect.center() + 14.0 * egui::Vec2::angled(from + f32::from(i) * 0.2)).collect();
++            ui.painter().add(egui::Shape::line(round, egui::Stroke::new(2.0, t.accent)));
++        }
++        if moving {
++            ui.ctx().request_repaint_after(Duration::from_millis(33));
++        }
++    } else if resp.hovered() {
++        ui.painter().rect_filled(rect, f32::from(crate::sizes::CONTROL_RADIUS), t.hover);
++    }
++    crate::icons::paint(ui.painter(), crate::icons::centered(rect, 20.0), Icon::Microphone, ink);
++    let tip = if on { tl!("Listening… Press Enter to finish.") } else { tl!("Dictate") };
++    if resp.on_hover_text(tip).clicked() {
++        acts.push(Action::Dictate(id));
++    }
++}
++
++/// Over the text: why it couldn't be dictated.
++pub(super) fn trouble(st: &UiState, ui: &mut Ui, id: u64) {
++    let t = st.tokens;
++    let Some((_, why)) = st.dictation.why.as_ref().filter(|(of, _)| *of == id) else { return };
++    let words = match why {
++        Heard::NotAllowed => tl!("MailCraft may not use the microphone. Allow it in System Settings › Privacy & Security › Microphone."),
++        Heard::Missing => tl!("This Mac can't take dictation in this language yet. Turn on Dictation for it in System Settings › Keyboard."),
++        _ => tl!("Dictation stopped because of an error. Try again."),
++    };
++    ui.add(egui::Label::new(RichText::new(words).color(t.danger)).wrap());
++    ui.add_space(6.0);
++}
+diff --git a/crates/ui-egui/src/reading/compose/emoji.rs b/crates/ui-egui/src/reading/compose/emoji.rs
+new file mode 100644
+index 0000000..96ecbff
+--- /dev/null
++++ b/crates/ui-egui/src/reading/compose/emoji.rs
+@@ -0,0 +1,63 @@
++//! Emoji for the message being written: a button under the microphone in the text's corner, and
++//! those used most in mail to choose from, put in at the cursor.
++
++use mailcraft_engine::Compose;
++
++use super::*;
++
++/// How many in a row.
++const ROW: usize = 8;
++/// A choice's side, and its emoji's size (a picture, not one of the type ramp's sizes).
++const CELL: f32 = 34.0;
++const SIZE: f32 = 22.0;
++
++/// The choices, by what they're of.
++const CHOICES: [&[&str]; 6] = [
++    &[
++        "😀", "😃", "😄", "😁", "😆", "😅", "😂", "🤣", "😊", "🙂", "😉", "😇", "😍", "🥰", "😘", "😋", "😎", "🤓", "🤔", "🤗", "🤩", "🥳", "😏",
++        "😐", "🙄", "😴", "😌", "😔", "😢", "😭", "😮", "😱", "😳", "😬", "😡", "🤯", "😷", "🤒", "🤝", "🫡",
++    ],
++    &["👍", "👎", "👌", "✌️", "🤞", "👏", "🙌", "🙏", "💪", "👋", "👉", "👈", "👆", "👇", "✋", "🤙"],
++    &["❤️", "🧡", "💛", "💚", "💙", "💜", "🖤", "🤍", "💔", "💕", "💯", "✨", "⭐", "🔥", "🎉", "🎊"],
++    &["🎂", "🎁", "🎈", "🏆", "🌹", "🌸", "🌻", "🍀", "☀️", "🌙", "🌈", "❄️", "☕", "🍵", "🍰", "🍕"],
++    &["✅", "❌", "❗", "❓", "⚠️", "💡", "📌", "📎", "📅", "⏰", "📞", "📧", "📦", "🚚", "💰", "💳"],
++    &["📈", "📉", "📊", "📝", "📁", "💻", "📱", "🖨️", "🔑", "🔒", "🏠", "🏢", "✈️", "🚗", "🚀", "🇹🇷"],
++];
++
++/// The button, and its choices while they're open. One chosen goes in at the cursor, in place of
++/// the selection, and the text has the keyboard back.
++pub(super) fn corner(ui: &mut Ui, t: &Tokens, ed: &mut rich_edit::Editor, c: &mut Compose, room: Rect) {
++    let rect = Rect::from_min_size(egui::pos2(room.max.x - 32.0, room.min.y), vec2(32.0, 32.0));
++    let button = ui.scope_builder(egui::UiBuilder::new().max_rect(rect), |ui| widgets::icon_action(ui, Icon::Smile, "Emoji", t)).inner;
++    egui::Popup::menu(&button).show(|ui| {
++        egui::ScrollArea::vertical().max_height(320.0).show(ui, |ui| {
++            ui.spacing_mut().item_spacing = vec2(0.0, 0.0);
++            for (i, group) in CHOICES.iter().enumerate() {
++                if i > 0 {
++                    ui.add_space(8.0);
++                }
++                for row in group.chunks(ROW) {
++                    ui.horizontal(|ui| {
++                        for emoji in row {
++                            if choice(ui, t, emoji) {
++                                rich_edit::apply(ed, c, rich_edit::Op::Insert((*emoji).to_string()));
++                                ed.refocus = Some(ed.sel.clone());
++                                ui.close();
++                            }
++                        }
++                    });
++                }
++            }
++        });
++    });
++}
++
++fn choice(ui: &mut Ui, t: &Tokens, emoji: &str) -> bool {
++    let (rect, resp) = ui.allocate_exact_size(vec2(CELL, CELL), egui::Sense::click());
++    widgets::named(ui, &resp, emoji, true, None);
++    if resp.hovered() {
++        ui.painter().rect_filled(rect, f32::from(crate::sizes::CONTROL_RADIUS), t.hover);
++    }
++    ui.painter().text(rect.center(), egui::Align2::CENTER_CENTER, emoji, theme::regular(SIZE), t.text);
++    resp.clicked()
++}
+diff --git a/crates/ui-egui/src/reading/translate.rs b/crates/ui-egui/src/reading/translate.rs
+new file mode 100644
+index 0000000..2ea54f9
+--- /dev/null
++++ b/crates/ui-egui/src/reading/translate.rs
+@@ -0,0 +1,335 @@
++//! The open message translated on this computer: a button over the text, the translation above
++//! the message and the message itself under it, as it was. Nothing of it is kept in the message,
++//! its file or on the server; the translator is the platform's ([`crate::Services::translate`]).
++
++use std::collections::HashMap;
++use std::sync::mpsc::{Receiver, TryRecvError};
++use std::time::Duration;
++
++use super::*;
++use crate::Translated;
++
++/// The messages whose translations are kept; past it they're forgotten.
++const KEPT: usize = 64;
++/// A line of plain text this long was wrapped by its sender's program, not ended by its writer.
++const WRAPPED: usize = 55;
++/// How often a translation on its way is looked for.
++const LOOK: Duration = Duration::from_millis(100);
++
++/// A paragraph of a plain message: what it's quoted with (`> `) and its text.
++#[derive(Clone, Debug, Default, PartialEq, Eq)]
++pub struct Paragraph {
++    pub quote: String,
++    pub text: String,
++}
++
++/// What of a message is translated, and how its translation is drawn.
++#[derive(Clone, Debug)]
++pub enum Source {
++    /// A plain message, or one read as plain text.
++    Plain(Vec<Paragraph>),
++    /// A formatted one, its lines translated in their places: its columns, headings, colours and
++    /// pictures stay.
++    Formatted(Box<mime::Parsed>),
++}
++
++impl Source {
++    pub(crate) fn of(p: &mime::Parsed, formatted: bool) -> Source {
++        if !formatted {
++            return Source::Plain(paragraphs(&p.text));
++        }
++        // The pictures with no place in the text are shown after the message itself alone.
++        Source::Formatted(Box::new(mime::Parsed { images: Vec::new(), ..p.clone() }))
++    }
++
++    /// The texts to translate, in order.
++    pub(crate) fn texts(&mut self) -> Vec<String> {
++        match self {
++            Source::Plain(all) => all.iter().map(|p| p.text.clone()).collect(),
++            Source::Formatted(p) => {
++                let mut out = Vec::new();
++                each_line(p, &mut |line| out.push(words_of(line).trim().to_string()));
++                out
++            }
++        }
++    }
++
++    /// The message with `texts` in the places of its own ([`Source::texts`]).
++    pub(crate) fn fill(&mut self, texts: Vec<String>) {
++        let mut texts = texts.into_iter();
++        match self {
++            Source::Plain(all) => all.iter_mut().zip(texts).for_each(|(p, text)| p.text = text),
++            Source::Formatted(p) => {
++                let mut all = String::new();
++                each_line(p, &mut |line| {
++                    let text = texts.next().unwrap_or_default();
++                    all.push_str(&text);
++                    all.push('\n');
++                    say_in(line, text);
++                });
++                p.text = all;
++            }
++        }
++    }
++}
++
++/// Every line of a formatted message as it's drawn: its columns', else the flowing text's.
++fn each_line(p: &mut mime::Parsed, f: &mut dyn FnMut(&mut Vec<mime::Span>)) {
++    if p.layout.is_empty() {
++        p.rich.iter_mut().for_each(f);
++    } else {
++        in_blocks(&mut p.layout, f, 0);
++    }
++}
++
++fn in_blocks(blocks: &mut [mime::layout::Block], f: &mut dyn FnMut(&mut Vec<mime::Span>), depth: usize) {
++    if depth > MAX_NESTED {
++        return;
++    }
++    for b in blocks {
++        match b {
++            mime::layout::Block::Text(lines) => lines.iter_mut().for_each(&mut *f),
++            mime::layout::Block::Table(t) => {
++                for cell in t.rows.iter_mut().flatten() {
++                    in_blocks(&mut cell.blocks, f, depth.saturating_add(1));
++                    for o in &mut cell.overlays {
++                        in_blocks(&mut o.blocks, f, depth.saturating_add(1));
++                    }
++                }
++            }
++        }
++    }
++}
++
++/// A line's words, its pictures' descriptions left out.
++fn words_of(line: &[mime::Span]) -> String {
++    line.iter().filter(|s| s.image.is_none()).map(|s| s.text.as_str()).collect()
++}
++
++/// `line` saying `text`: its pictures stay, and its words take the look all of them had (a word
++/// in bold in the middle of a sentence is somewhere else in the translation).
++fn say_in(line: &mut Vec<mime::Span>, text: String) {
++    if text.is_empty() {
++        return;
++    }
++    let said: Vec<&mime::Span> = line.iter().filter(|s| s.image.is_none() && !s.text.trim().is_empty()).collect();
++    let Some(first) = said.first() else { return };
++    let mut one = mime::Span { text, ..(*first).clone() };
++    one.bold = said.iter().all(|s| s.bold);
++    one.italic = said.iter().all(|s| s.italic);
++    one.strike = said.iter().all(|s| s.strike);
++    one.code = said.iter().all(|s| s.code);
++    if said.iter().any(|s| s.link != first.link) {
++        // Its links are in the message under it.
++        one.link = None;
++    }
++    if said.iter().any(|s| s.color != first.color || s.background != first.background) {
++        (one.color, one.background) = (None, None);
++    }
++    let mut one = Some(one);
++    *line = std::mem::take(line).into_iter().filter_map(|s| if s.image.is_some() { Some(s) } else { one.take() }).collect();
++}
++
++/// Where a message's translation is.
++enum State {
++    Working(Receiver<Translated>),
++    /// Here, in the language named.
++    Done(String),
++    /// None, and why.
++    None(Translated),
++}
++
++struct One {
++    /// The message, then its translation ([`Source::fill`]).
++    source: Source,
++    state: State,
++    shown: bool,
++}
++
++/// The translations asked for, by message.
++#[derive(Default)]
++pub struct Translations(HashMap<MessageKey, One>);
++
++impl Translations {
++    /// Message `key` is being translated; what comes of it arrives through `from`.
++    pub(crate) fn start(&mut self, key: MessageKey, source: Source, from: Receiver<Translated>) {
++        if self.0.len() >= KEPT {
++            self.0.clear();
++        }
++        self.0.insert(key, One { source, state: State::Working(from), shown: true });
++    }
++
++    /// Show the translation there already is of `key` again: false when there's none.
++    pub(crate) fn show_again(&mut self, key: &MessageKey) -> bool {
++        match self.0.get_mut(key) {
++            Some(one) if matches!(one.state, State::Working(_) | State::Done(_)) => {
++                one.shown = true;
++                true
++            }
++            _ => false,
++        }
++    }
++
++    /// Takes in what has come for `key`; whether it's still on its way.
++    fn look(&mut self, key: &MessageKey) -> bool {
++        let Some(one) = self.0.get_mut(key) else { return false };
++        let State::Working(from) = &one.state else { return false };
++        match from.try_recv() {
++            Ok(Translated::Done { language, texts }) => {
++                one.source.fill(texts);
++                one.state = State::Done(language);
++            }
++            Ok(none) => one.state = State::None(none),
++            Err(TryRecvError::Disconnected) => one.state = State::None(Translated::Failed),
++            Err(TryRecvError::Empty) => return true,
++        }
++        false
++    }
++
++    fn hide(&mut self, key: &MessageKey) {
++        if let Some(one) = self.0.get_mut(key) {
++            one.shown = false;
++        }
++    }
++
++    /// Takes the translation of `key` to draw it (put back with [`Translations::put`]).
++    fn take(&mut self, key: &MessageKey) -> Option<One> {
++        let there = self.0.get(key).is_some_and(|one| one.shown && matches!(one.state, State::Done(_)));
++        if there { self.0.remove(key) } else { None }
++    }
++
++    fn put(&mut self, key: &MessageKey, one: One) {
++        self.0.insert(key.clone(), one);
++    }
++}
++
++/// What stands before the words of a quoted line (`> > `), and the words.
++fn unquoted(line: &str) -> (&str, &str) {
++    let words = line.trim_start_matches(['>', ' ']);
++    let at = line.len().saturating_sub(words.len());
++    let (quote, rest) = line.split_at_checked(at).unwrap_or(("", line));
++    if quote.contains('>') { (quote, rest) } else { ("", line) }
++}
++
++/// Whether a line starts an item of a list, so it's no more of the line before it.
++fn starts_item(line: &str) -> bool {
++    let l = line.trim_start();
++    let digits = l.chars().take_while(char::is_ascii_digit).count();
++    l.starts_with(['-', '*', '•', '–', '—', '·']) || (digits > 0 && l.chars().nth(digits).is_some_and(|c| matches!(c, '.' | ')')))
++}
++
++/// A plain message's text in paragraphs, put together where its sender's program wrapped them
++/// (half a sentence translates badly).
++pub(crate) fn paragraphs(text: &str) -> Vec<Paragraph> {
++    let mut out: Vec<Paragraph> = Vec::new();
++    let mut wrapped = false;
++    for line in text.lines() {
++        let (quote, words) = unquoted(line);
++        let long = words.trim_end().chars().count() >= WRAPPED;
++        if let Some(last) = out.last_mut()
++            && wrapped
++            && last.quote == quote
++            && !words.trim().is_empty()
++            && !starts_item(words)
++        {
++            last.text.push(' ');
++            last.text.push_str(words.trim());
++        } else {
++            out.push(Paragraph { quote: quote.to_string(), text: words.trim_end().to_string() });
++        }
++        wrapped = long;
++    }
++    out
++}
++
++/// Over the text: the button that translates it, or how its translation went.
++pub(super) fn bar(st: &mut UiState, ui: &mut Ui, key: &MessageKey, p: &mime::Parsed, formatted: bool, acts: &mut Vec<Action>) {
++    if !st.can_translate || p.text.trim().is_empty() {
++        return;
++    }
++    let t = st.tokens;
++    let working = st.translations.look(key);
++    if working {
++        ui.ctx().request_repaint_after(LOOK);
++    }
++    let said = |ui: &mut Ui, words: &str| {
++        ui.label(RichText::new(words).color(t.dim).small());
++    };
++    let mut hide = false;
++    let mut ask = false;
++    ui.horizontal_wrapped(|ui| {
++        let one = st.translations.0.get(key).filter(|one| one.shown);
++        match one.map(|one| &one.state) {
++            None => ask = widgets::secondary(ui, tl!("Translate")).clicked(),
++            Some(State::Working(_)) => {
++                ui.spinner();
++                said(ui, tl!("Translating…"));
++            }
++            Some(State::Done(language)) => {
++                said(ui, &tf!("Translated from {language}", language = language));
++                hide = ui.link(RichText::new(tl!("Hide translation")).small()).clicked();
++            }
++            Some(State::None(Translated::Same)) => said(ui, tl!("This message is already in your language.")),
++            Some(State::None(Translated::Unknown)) => said(ui, tl!("The language of this message isn't clear enough to translate it.")),
++            Some(State::None(Translated::Unsupported { language })) => {
++                said(ui, &tf!("This Mac can't translate from {language}.", language = language))
++            }
++            Some(State::None(Translated::Missing { language })) => {
++                said(
++                    ui,
++                    &tf!("Download {language} first, in System Settings › General › Language & Region › Translation Languages.", language = language),
++                );
++                ask = ui.link(RichText::new(tl!("Try again")).small()).clicked();
++            }
++            Some(State::None(Translated::Failed | Translated::Done { .. })) => {
++                said(ui, tl!("This message couldn't be translated."));
++                ask = ui.link(RichText::new(tl!("Try again")).small()).clicked();
++            }
++        }
++    });
++    ui.add_space(6.0);
++    if hide {
++        st.translations.hide(key);
++    }
++    if ask {
++        acts.push(Action::Translate(key.clone(), Source::of(p, formatted)));
++    }
++}
++
++/// The translation, over the message's own text, and the line that says the message starts. It's
++/// a text of its own for selecting and copying.
++pub(super) fn above(s: &Session, st: &mut UiState, ui: &mut Ui, key: &MessageKey, acts: &mut Vec<Action>) {
++    let Some(one) = st.translations.take(key) else { return };
++    let t = st.tokens;
++    ui.push_id("translation", |ui| {
++        text_selection::begin(st, ui, ui.scope_id().with(("translated-text", key.to_id())), false);
++        let whole = match &one.source {
++            Source::Formatted(p) => {
++                rich_body(s, st, ui, key, p, acts);
++                long_text::many_lines(p).then_some(p.text.as_str())
++            }
++            Source::Plain(all) => {
++                for p in all {
++                    if p.text.trim().is_empty() {
++                        ui.add_space(8.0);
++                        text_selection::blank(st);
++                        continue;
++                    }
++                    let color = if p.quote.is_empty() { t.text } else { t.dim };
++                    let line = RichText::new(format!("{}{}", p.quote, p.text)).font(theme::regular(crate::sizes::BODY)).color(color);
++                    text_selection::line(st);
++                    text_selection::run(st, ui, line, None);
++                }
++                None
++            }
++        };
++        text_selection::finish(st, ui, whole);
++    });
++    st.translations.put(key, one);
++    ui.add_space(16.0);
++    let line = ui.available_rect_before_wrap();
++    ui.painter().line_segment([line.left_top(), line.right_top()], egui::Stroke::new(1.0, t.border));
++    ui.add_space(8.0);
++    ui.label(RichText::new(tl!("Original message")).color(t.dim).small());
++    ui.add_space(8.0);
++}
+diff --git a/crates/ui-egui/src/rich_edit.rs b/crates/ui-egui/src/rich_edit.rs
+index e3684ca..5c5d44a 100644
+--- a/crates/ui-egui/src/rich_edit.rs
++++ b/crates/ui-egui/src/rich_edit.rs
+@@ -21,6 +21,7 @@ use crate::theme::{self, Tokens};
+ use crate::{Action, Dialog};
+ 
+ mod carets;
++mod dictated;
+ mod layout;
+ mod links;
+ mod mention;
+@@ -33,6 +34,7 @@ mod tracked;
+ mod undo;
+ mod word_select;
+ 
++pub(crate) use dictated::Spoken;
+ use layout::*;
+ pub(crate) use layout::{Card, CardFor};
+ pub(crate) use links::link_dialog;
+@@ -115,6 +117,9 @@ pub(crate) struct Editor {
+     /// Tables pasted stay tables (issue #268): in a message's own text, not a signature's nor a
+     /// block of a reply's original, which keep their text.
+     pub(crate) tables: bool,
++    /// Whether the text is being dictated, set for each frame by who draws it; `None` where it
++    /// can't be (no dictation here, a signature, a block of a reply's original).
++    pub(crate) dictating: Option<bool>,
+     /// Where each card's room was in the text, this frame.
+     pub(crate) card_rects: Vec<(CardFor, Rect)>,
+     /// The text as laid out last.
+@@ -144,6 +149,7 @@ impl Editor {
+             min_height: None,
+             cards: Vec::new(),
+             tables: false,
++            dictating: None,
+             card_rects: Vec::new(),
+             laid: Laid::default(),
+             spelling: spelling::Marks::default(),
+@@ -265,12 +271,17 @@ fn line_at(text: &str, at: usize) -> (usize, usize, bool) {
+ /// Put `text` in place of the characters in `range`, with style `style`.
+ fn replace(ed: &mut Editor, c: &mut Compose, range: Range<usize>, text: &str, style: Style) {
+     ed.remember(c, range.end);
++    put(ed, c, range, text, &style);
++}
++
++/// [`replace`], in the undo step there is already.
++fn put(ed: &mut Editor, c: &mut Compose, range: Range<usize>, text: &str, style: &Style) {
+     let old = c.body.clone();
+     let byte = |at: usize| old.char_indices().nth(at).map_or(old.len(), |(b, _)| b);
+     let (a, b) = (byte(range.start), byte(range.end.max(range.start)));
+     c.body.replace_range(a..b, text);
+     let n = text.chars().count();
+-    c.styles.edit_at(&old, &c.body, &style, Some(range.start + n));
++    c.styles.edit_at(&old, &c.body, style, Some(range.start + n));
+     ed.sel = range.start + n..range.start + n;
+ }
+ 
+@@ -609,7 +620,7 @@ pub(crate) fn body(ui: &mut Ui, t: &Tokens, ed: &mut Editor, c: &mut Compose, st
+ }
+ 
+ /// The right-click menu on the text, as Outlook's: a misspelled word's suggestions, Ignore all
+-/// and Add to dictionary; Cut, Copy, Paste and Select all; the link (insert, edit, open,
++/// and Add to dictionary; Cut, Copy, Paste, Dictate and Select all; the link (insert, edit, open,
+ /// remove); and clearing the formatting.
+ fn text_menu(resp: &egui::Response, ed: &mut Editor, c: &mut Compose, acts: &mut Vec<Action>) {
+     let n = c.body.chars().count();
+@@ -651,6 +662,13 @@ fn text_menu(resp: &egui::Response, ed: &mut Editor, c: &mut Compose, acts: &mut
+                 acts.push(Action::PasteFiles);
+             }
+         }
++        // From where the right-click put the cursor.
++        if let Some(on) = ed.dictating
++            && item(ui, "Dictate", "", !on && !c.sending)
++        {
++            acts.push(Action::Dictate(c.id));
++            ed.refocus = Some(sel.clone());
++        }
+         ui.separator();
+         if item(ui, "Select all", "Ctrl+A", n > 0) {
+             ed.refocus = Some(0..n);
+diff --git a/crates/ui-egui/src/rich_edit/dictated.rs b/crates/ui-egui/src/rich_edit/dictated.rs
+new file mode 100644
+index 0000000..2155ece
+--- /dev/null
++++ b/crates/ui-egui/src/rich_edit/dictated.rs
+@@ -0,0 +1,102 @@
++//! What's dictated, written where the cursor is as it's said: the words may still change, so their
++//! place is kept and written over until they won't. Typing goes on around them; a change made
++//! in them is the writer's and stays.
++
++use super::*;
++
++/// What's being said, as written in the text so far.
++#[derive(Default)]
++pub(crate) struct Spoken {
++    place: Option<Place>,
++    /// So many of its words are the writer's now: what follows them is written.
++    taken: usize,
++}
++
++struct Place {
++    /// Where it stands, in characters, and how many.
++    at: usize,
++    len: usize,
++    /// How many words were said when it was written.
++    words: usize,
++    style: Style,
++    /// The whole text then, to tell what was typed since.
++    body: String,
++}
++
++impl Spoken {
++    /// Write `said`, all of it so far, in place of what was written of it before; `last`: it
++    /// won't change any more, and what comes next is written at the cursor. One step to undo.
++    /// The keyboard stays where it is, and the cursor too, unless it's at the end of the words.
++    pub(crate) fn write(&mut self, ctx: &egui::Context, ed: &mut Editor, c: &mut Compose, said: &str, last: bool) {
++        self.follow(c);
++        let words = said.split_whitespace().count();
++        let text = after_words(said, self.taken).trim_matches(' ');
++        if !text.is_empty() {
++            self.put(ctx, ed, c, text, words);
++        }
++        if last {
++            *self = Spoken::default();
++        }
++    }
++
++    /// Finds its place again after what was typed since; gives it up once it's been typed in.
++    fn follow(&mut self, c: &Compose) {
++        let Some(p) = self.place.as_mut().filter(|p| p.body != c.body) else { return };
++        let (was, now) = (p.body.chars().count(), c.body.chars().count());
++        let same = p.body.chars().zip(c.body.chars()).take_while(|(a, b)| a == b).count();
++        let most = was.min(now).saturating_sub(same);
++        let after = p.body.chars().rev().zip(c.body.chars().rev()).take(most).take_while(|(a, b)| a == b).count();
++        if same >= p.at.saturating_add(p.len) {
++            // After it.
++        } else if was.saturating_sub(after) <= p.at {
++            p.at = p.at.saturating_add(now).saturating_sub(was);
++        } else {
++            self.taken = p.words;
++            self.place = None;
++        }
++    }
++
++    fn put(&mut self, ctx: &egui::Context, ed: &mut Editor, c: &mut Compose, text: &str, words: usize) {
++        let id = body_id(c);
++        c.styles.fit(&c.body);
++        let n = c.body.chars().count();
++        let sel = selection(ctx, id, n).unwrap_or_else(|| ed.sel.start.min(n)..ed.sel.end.min(n));
++        let (range, style) = match self.place.take() {
++            Some(p) => (p.at..p.at.saturating_add(p.len).min(n), p.style),
++            None => {
++                ed.remember(c, sel.end);
++                (sel.clone(), ed.typing.clone().unwrap_or_else(|| typing_style(&c.body, &c.styles, sel.start)))
++            }
++        };
++        // A space before it where the text has none.
++        let before = range.start.checked_sub(1).and_then(|i| c.body.chars().nth(i));
++        let apart = before.is_some_and(|b| !b.is_whitespace()) && !text.starts_with(['.', ',', '!', '?', ';', ':', '\n']);
++        let text = if apart { format!(" {text}") } else { text.to_string() };
++        let len = text.chars().count();
++        if !chars_in(&c.body, range.clone()).eq(text.chars()) {
++            put(ed, c, range.clone(), &text, &style);
++        }
++        // The cursor keeps its place in the text around it.
++        let end = range.start.saturating_add(len);
++        let moved = |at: usize| {
++            if at >= range.end { end.saturating_add(at.saturating_sub(range.end)) } else { at.min(end) }
++        };
++        ed.sel = if sel == range { end..end } else { moved(sel.start)..moved(sel.end) };
++        // Asked for before it was written (the keyboard given back to the text).
++        if ed.refocus.is_some() {
++            ed.refocus = Some(ed.sel.clone());
++        }
++        set_selection(ctx, id, ed.sel.clone());
++        self.place = Some(Place { at: range.start, len, words, style, body: c.body.clone() });
++    }
++}
++
++/// What follows the first `n` words of `said`.
++fn after_words(said: &str, n: usize) -> &str {
++    let mut rest = said;
++    for _ in 0..n {
++        rest = rest.trim_start();
++        rest = rest.find(char::is_whitespace).and_then(|at| rest.get(at..)).unwrap_or_default();
++    }
++    rest
++}
+diff --git a/crates/ui-egui/src/services.rs b/crates/ui-egui/src/services.rs
+index cff70ff..02c4c90 100644
+--- a/crates/ui-egui/src/services.rs
++++ b/crates/ui-egui/src/services.rs
+@@ -159,6 +159,53 @@ pub enum KeptOnClose {
+     Minimized,
+ }
+ 
++/// What came of translating a message ([`Services::translate`]); `language`: the one it was
++/// found to be in, by its name.
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub enum Translated {
++    /// A translation for each text given, in their order.
++    Done {
++        language: String,
++        texts: Vec<String>,
++    },
++    /// It's in the language it would be translated to.
++    Same,
++    /// Its language couldn't be told.
++    Unknown,
++    /// The system has no translation from it.
++    Unsupported {
++        language: String,
++    },
++    /// The system has one, not downloaded yet.
++    Missing {
++        language: String,
++    },
++    Failed,
++}
++
++/// What comes of listening to someone dictate ([`Services::dictate`]); the channel closing is the
++/// end of it.
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub enum Heard {
++    /// The microphone is on.
++    Ready,
++    /// What's being said, as it's understood so far: the next replaces it.
++    Soon(String),
++    /// Words that won't change any more.
++    Said(String),
++    /// MailCraft may not use the microphone.
++    NotAllowed,
++    /// The system doesn't take dictation in this language, or hasn't its files yet.
++    Missing,
++    Failed,
++}
++
++/// Someone being listened to. Dropping `stop` ends it: what was said last still arrives.
++pub struct Listening {
++    pub heard: std::sync::mpsc::Receiver<Heard>,
++    pub stop: std::sync::mpsc::Sender<()>,
++}
++
+ /// Platform services the UI needs.
+ pub trait Services: Sendable {
+     /// Unix seconds and the local UTC offset in seconds.
+@@ -416,6 +463,24 @@ pub trait Services: Sendable {
+     fn take_picked(&mut self) -> Vec<(Picked, String, Vec<u8>)> {
+         Vec::new()
+     }
++    /// Whether this computer translates messages itself (nothing of them leaves it).
++    fn can_translate(&self) -> bool {
++        false
++    }
++    /// Translate `texts`, one message's, on another thread; the language they're in is found out.
++    /// `None` where [`Services::can_translate`] is false.
++    fn translate(&mut self, _texts: Vec<String>) -> Option<std::sync::mpsc::Receiver<Translated>> {
++        None
++    }
++    /// Whether this computer writes down what's dictated itself (no sound leaves it).
++    fn can_dictate(&self) -> bool {
++        false
++    }
++    /// Listen to the microphone and write down what's said in `language` (its code, `tr`), on
++    /// other threads. `None` where [`Services::can_dictate`] is false.
++    fn dictate(&mut self, _language: &str) -> Option<Listening> {
++        None
++    }
+     /// Whether the desktop prefers dark, where the window system doesn't say (Linux and the BSDs
+     /// read it from the desktop portal); `None` when not known.
+     fn system_dark(&self) -> Option<bool> {
+diff --git a/crates/ui-egui/src/tests/reading.rs b/crates/ui-egui/src/tests/reading.rs
+index ce7da7f..b770c3d 100644
+--- a/crates/ui-egui/src/tests/reading.rs
++++ b/crates/ui-egui/src/tests/reading.rs
+@@ -16,6 +16,7 @@ mod printing;
+ mod reactions;
+ mod read_wait;
+ mod search_marks;
++mod translate;
+ 
+ #[test]
+ fn renders_every_state_without_panicking() {
+diff --git a/crates/ui-egui/src/tests/reading/translate.rs b/crates/ui-egui/src/tests/reading/translate.rs
+new file mode 100644
+index 0000000..147dcfd
+--- /dev/null
++++ b/crates/ui-egui/src/tests/reading/translate.rs
+@@ -0,0 +1,168 @@
++//! A message translated over its own text (`reading/translate.rs`): asked for with a button,
++//! made elsewhere, shown above the message, which stays as it was.
++
++use std::sync::mpsc::{Receiver, Sender, channel};
++use std::sync::{Arc, Mutex};
++
++use super::*;
++use crate::reading::translate::{Paragraph, Source, paragraphs};
++use crate::{Services, Translated};
++
++const SCREEN: egui::Vec2 = egui::vec2(1280.0, 2000.0);
++
++/// A translator whose answers the test gives.
++#[derive(Clone, Default)]
++struct Asked(Arc<Mutex<Vec<(Vec<String>, Sender<Translated>)>>>);
++
++struct Translator(Asked);
++
++impl Services for Translator {
++    fn clock(&self) -> (i64, i32) {
++        (NOW, 0)
++    }
++    fn pick_files(&mut self) -> Vec<std::path::PathBuf> {
++        Vec::new()
++    }
++    fn save_path(&mut self, _: &str) -> Option<std::path::PathBuf> {
++        None
++    }
++    fn open_path(&mut self, _: &std::path::Path) -> Result<(), String> {
++        Err("not available".into())
++    }
++    fn can_translate(&self) -> bool {
++        true
++    }
++    fn translate(&mut self, texts: Vec<String>) -> Option<Receiver<Translated>> {
++        let (tell, told) = channel();
++        self.0.0.lock().unwrap().push((texts, tell));
++        Some(told)
++    }
++}
++
++fn names(ctx: &egui::Context, a: &mut MailApp) -> Vec<String> {
++    named(ctx, a, SCREEN).iter().filter_map(|n| n.name().map(str::to_string)).collect()
++}
++
++fn press(ctx: &egui::Context, a: &mut MailApp, label: &str) {
++    let at = named(ctx, a, SCREEN).iter().filter(|n| n.name() == Some(label)).filter_map(Named::centre).next_back();
++    click(ctx, a, at.unwrap_or_else(|| panic!("no {label} to click")));
++}
++
++#[test]
++fn a_translation_is_shown_over_the_message_and_hidden_again() {
++    let _tall = windows::layout::Dressed::new(SCREEN, "");
++    let (mut a, _) = app("translate");
++    let asked = Asked::default();
++    a.services = Box::new(Translator(asked.clone()));
++    a.ui.can_translate = true;
++    let ctx = egui::Context::default();
++    ctx.enable_accesskit();
++    frame(&ctx, &mut a, vec![]);
++    let key = a.session.list.iter().find(|m| m.subject == "Open call: winter group show").map(|m| m.key.clone()).unwrap();
++    a.run("list.open", json!({"key": key.to_id()}));
++    for _ in 0..3 {
++        frame(&ctx, &mut a, vec![]);
++    }
++    press(&ctx, &mut a, "Translate");
++    assert!(names(&ctx, &mut a).iter().any(|n| n == "Translating…"));
++    let (texts, tell) = asked.0.lock().unwrap().pop().expect("the translator was asked");
++    assert!(texts.iter().any(|t| !t.is_empty()));
++    let turkish: Vec<String> = texts.iter().enumerate().map(|(i, t)| if t.is_empty() { String::new() } else { format!("çeviri {i}") }).collect();
++    tell.send(Translated::Done { language: "İngilizce".into(), texts: turkish }).unwrap();
++    frame(&ctx, &mut a, vec![]);
++    // Where each is on the screen, from the top.
++    let all: Vec<(String, f32)> = named(&ctx, &mut a, SCREEN).iter().filter_map(|n| Some((n.name()?.to_string(), n.centre()?.y))).collect();
++    let at = |what: &str| all.iter().find(|(n, _)| n.contains(what)).map(|(_, y)| *y).unwrap_or_else(|| panic!("no {what}: {all:?}"));
++    assert!(at("Translated from İngilizce") < at("çeviri 0"));
++    assert!(at("çeviri 0") < at("Original message"), "over the message");
++    let first = texts.iter().find(|t| t.chars().count() > 8).unwrap();
++    let word = first.split_whitespace().max_by_key(|w| w.len()).unwrap();
++    let original = all.iter().any(|(n, y)| *y > at("Original message") && n.contains(word));
++    assert!(original, "the message itself is still there, under it: {word}");
++
++    // Hidden, and shown again without asking again.
++    press(&ctx, &mut a, "Hide translation");
++    assert!(!names(&ctx, &mut a).iter().any(|n| n == "Original message"));
++    press(&ctx, &mut a, "Translate");
++    assert!(names(&ctx, &mut a).iter().any(|n| n == "Original message"));
++    assert!(asked.0.lock().unwrap().is_empty(), "the translation there was is kept");
++}
++
++#[test]
++fn a_translation_that_fails_is_said_and_can_be_tried_again() {
++    let _tall = windows::layout::Dressed::new(SCREEN, "");
++    let (mut a, _) = app("translate-fails");
++    let asked = Asked::default();
++    a.services = Box::new(Translator(asked.clone()));
++    a.ui.can_translate = true;
++    let ctx = egui::Context::default();
++    ctx.enable_accesskit();
++    let key = a.session.list.first().map(|m| m.key.clone()).unwrap();
++    a.run("list.open", json!({"key": key.to_id()}));
++    for _ in 0..3 {
++        frame(&ctx, &mut a, vec![]);
++    }
++    press(&ctx, &mut a, "Translate");
++    // The translator went without a word.
++    drop(asked.0.lock().unwrap().pop());
++    frame(&ctx, &mut a, vec![]);
++    assert!(names(&ctx, &mut a).iter().any(|n| n == "This message couldn't be translated."));
++    press(&ctx, &mut a, "Try again");
++    assert_eq!(asked.0.lock().unwrap().len(), 1, "asked again");
++}
++
++/// Where nothing translates (other systems, the browser) there's no button.
++#[test]
++fn no_button_where_nothing_translates() {
++    let _tall = windows::layout::Dressed::new(SCREEN, "");
++    let (mut a, _) = app("translate-none");
++    let ctx = egui::Context::default();
++    ctx.enable_accesskit();
++    let key = a.session.list.first().map(|m| m.key.clone()).unwrap();
++    a.run("list.open", json!({"key": key.to_id()}));
++    for _ in 0..3 {
++        frame(&ctx, &mut a, vec![]);
++    }
++    assert!(!names(&ctx, &mut a).iter().any(|n| n == "Translate"));
++}
++
++#[test]
++fn wrapped_lines_are_put_together_and_lists_and_quotes_kept() {
++    let text = "Hello,\n\nthe meeting about the winter show has moved from Tuesday to\nThursday at three.\n\n- the first thing to bring with you to the gallery on that day\n- two\n\n> I can't come on Tuesday, as I said to you last week already, so\n> please move it.\nFine.";
++    let got: Vec<(String, String)> = paragraphs(text).into_iter().map(|Paragraph { quote, text }| (quote, text)).collect();
++    let want = [
++        ("", "Hello,"),
++        ("", ""),
++        ("", "the meeting about the winter show has moved from Tuesday to Thursday at three."),
++        ("", ""),
++        ("", "- the first thing to bring with you to the gallery on that day"),
++        ("", "- two"),
++        ("", ""),
++        ("> ", "I can't come on Tuesday, as I said to you last week already, so please move it."),
++        ("", "Fine."),
++    ];
++    assert_eq!(got, want.map(|(q, t)| (q.to_string(), t.to_string())));
++}
++
++/// A formatted message's translation goes in the places of its lines: columns, headings and
++/// pictures stay, and none of the lines its text draws tables with are in it.
++#[test]
++fn a_formatted_message_is_translated_in_its_own_layout() {
++    use mailcraft_engine::mime;
++    let html = "<html><body><h1>Open <i>call</i></h1><table border=1><tr><td><p>Dear artists,</p><img src=\"cid:a\" alt=\"A banner\"></td>\
++                <td><a href=\"https://gallery.example/\">Read more</a></td></tr></table></body></html>";
++    let raw = format!("From: a@b.example\r\nSubject: s\r\nContent-Type: text/html; charset=utf-8\r\n\r\n{html}\r\n");
++    let p = mime::parse(raw.as_bytes()).unwrap();
++    assert!(!p.layout.is_empty(), "laid out with a table");
++    let mut source = Source::of(&p, true);
++    let texts = source.texts();
++    let said: Vec<&str> = texts.iter().map(String::as_str).filter(|t| !t.is_empty()).collect();
++    assert_eq!(said, ["Open call", "Dear artists,", "Read more"]);
++    source.fill(texts.iter().map(|t| if t.is_empty() { String::new() } else { format!("<{t}>") }).collect());
++    let Source::Formatted(done) = &source else { panic!("formatted") };
++    let drawn = format!("{:?}", done.layout);
++    for t in ["<Open call>", "<Dear artists,>", "<Read more>", "cid:a", "https://gallery.example/", "heading: 1"] {
++        assert!(drawn.contains(t), "{t}: {drawn}");
++    }
++    assert_eq!(p.layout.len(), done.layout.len());
++}
+diff --git a/crates/ui-egui/src/tests/writing.rs b/crates/ui-egui/src/tests/writing.rs
+index a230cea..f4f86f9 100644
+--- a/crates/ui-egui/src/tests/writing.rs
++++ b/crates/ui-egui/src/tests/writing.rs
+@@ -5,6 +5,8 @@ use super::*;
+ 
+ mod check_names;
+ mod chips;
++mod dictate;
++mod emoji;
+ mod files;
+ mod fonts;
+ mod form;
+diff --git a/crates/ui-egui/src/tests/writing/dictate.rs b/crates/ui-egui/src/tests/writing/dictate.rs
+new file mode 100644
+index 0000000..c235049
+--- /dev/null
++++ b/crates/ui-egui/src/tests/writing/dictate.rs
+@@ -0,0 +1,250 @@
++//! Dictating the message being written (`reading/compose/dictate.rs`).
++
++use std::sync::mpsc::{Receiver, Sender, TryRecvError, channel};
++use std::sync::{Arc, Mutex};
++
++use super::*;
++use crate::{Heard, Listening, Services};
++
++/// Who's listening: what the test says is heard, and whether it was stopped.
++type Asked = Arc<Mutex<Vec<(String, Sender<Heard>, Receiver<()>)>>>;
++
++struct Ear(Asked);
++
++impl Services for Ear {
++    fn clock(&self) -> (i64, i32) {
++        (NOW, 0)
++    }
++    fn pick_files(&mut self) -> Vec<std::path::PathBuf> {
++        Vec::new()
++    }
++    fn save_path(&mut self, _: &str) -> Option<std::path::PathBuf> {
++        None
++    }
++    fn open_path(&mut self, _: &std::path::Path) -> Result<(), String> {
++        Err("not available".into())
++    }
++    fn can_dictate(&self) -> bool {
++        true
++    }
++    fn dictate(&mut self, language: &str) -> Option<Listening> {
++        let ((tell, heard), (stop, stopped)) = (channel(), channel());
++        self.0.lock().unwrap().push((language.to_string(), tell, stopped));
++        Some(Listening { heard, stop })
++    }
++}
++
++const SCREEN: egui::Vec2 = egui::vec2(1280.0, 800.0);
++
++fn shows(ctx: &egui::Context, a: &mut MailApp, what: &str) -> bool {
++    named(ctx, a, SCREEN).iter().any(|n| n.name().is_some_and(|n| n.contains(what)))
++}
++
++fn press(ctx: &egui::Context, a: &mut MailApp) {
++    let at = named(ctx, a, SCREEN).iter().filter(|n| n.name() == Some("Dictate")).filter_map(Named::centre).next_back();
++    click(ctx, a, at.expect("the button"));
++}
++
++fn writing(name: &str) -> (egui::Context, MailApp, Asked) {
++    let (mut a, _) = app(name);
++    let asked = Asked::default();
++    a.services = Box::new(Ear(asked.clone()));
++    a.ui.can_dictate = true;
++    a.session.prefs.new_mail_window = false;
++    let ctx = egui::Context::default();
++    ctx.enable_accesskit();
++    frame(&ctx, &mut a, vec![]);
++    a.run("mail.new", json!({}));
++    a.run("compose.update", json!({"to": "ann@x.example", "subject": "Plan", "body": ""}));
++    frame(&ctx, &mut a, vec![]);
++    (ctx, a, asked)
++}
++
++#[test]
++fn what_is_dictated_is_written_at_the_cursor() {
++    let _wide = windows::layout::Dressed::new(SCREEN, "");
++    let (ctx, mut a, asked) = writing("dictate");
++    let body = |a: &MailApp| a.session.compose.as_ref().unwrap().body.clone();
++    let id = crate::rich_edit::body_id(a.session.compose.as_ref().unwrap());
++    // The form settled first.
++    for _ in 0..3 {
++        frame(&ctx, &mut a, vec![]);
++    }
++    let place = ctx.read_response(id).expect("the text").rect;
++    press(&ctx, &mut a);
++    let (language, tell, stopped) = asked.lock().unwrap().pop().expect("listening");
++    assert_eq!(language, "en");
++    tell.send(Heard::Ready).unwrap();
++    frame(&ctx, &mut a, vec![]);
++    let lit = |ctx: &egui::Context, a: &mut MailApp| named(ctx, a, SCREEN).iter().any(|n| n.name() == Some("Dictate") && n.selected);
++    assert!(lit(&ctx, &mut a));
++    // Written as it's said, over what was understood before.
++    tell.send(Heard::Soon("the meeting".into())).unwrap();
++    frame(&ctx, &mut a, vec![]);
++    assert_eq!(body(&a), "the meeting");
++    tell.send(Heard::Soon("The meeting has".into())).unwrap();
++    frame(&ctx, &mut a, vec![]);
++    assert_eq!(body(&a), "The meeting has");
++    assert_eq!(ctx.read_response(id).unwrap().rect, place, "nothing moved for it");
++    tell.send(Heard::Said("The meeting has moved".into())).unwrap();
++    tell.send(Heard::Said("to Thursday".into())).unwrap();
++    tell.send(Heard::Said(", at three.".into())).unwrap();
++    frame(&ctx, &mut a, vec![]);
++    assert_eq!(body(&a), "The meeting has moved to Thursday, at three.");
++    assert_eq!(stopped.try_recv(), Err(TryRecvError::Empty), "still listening");
++
++    // Stopped: the last words still arrive.
++    press(&ctx, &mut a);
++    assert_eq!(stopped.try_recv(), Err(TryRecvError::Disconnected), "told to stop");
++    tell.send(Heard::Said("Thanks".into())).unwrap();
++    drop(tell);
++    frame(&ctx, &mut a, vec![]);
++    assert!(body(&a).ends_with("at three. Thanks"), "{}", body(&a));
++    assert!(!lit(&ctx, &mut a));
++    press(&ctx, &mut a);
++    assert_eq!(asked.lock().unwrap().len(), 1, "and again");
++}
++
++#[test]
++fn a_dictation_ends_with_its_message_and_says_why_it_couldnt() {
++    let _wide = windows::layout::Dressed::new(SCREEN, "");
++    let (ctx, mut a, asked) = writing("dictate-ends");
++    press(&ctx, &mut a);
++    let (_, tell, _stopped) = asked.lock().unwrap().pop().unwrap();
++    tell.send(Heard::NotAllowed).unwrap();
++    frame(&ctx, &mut a, vec![]);
++    assert!(shows(&ctx, &mut a, "may not use the microphone"));
++    press(&ctx, &mut a);
++    let (_, _tell, stopped) = asked.lock().unwrap().pop().unwrap();
++    assert!(!shows(&ctx, &mut a, "may not use the microphone"));
++    a.run("compose.discard", json!({}));
++    frame(&ctx, &mut a, vec![]);
++    frame(&ctx, &mut a, vec![]);
++    assert_eq!(stopped.try_recv(), Err(TryRecvError::Disconnected), "nobody is listened to once it's gone");
++}
++
++#[test]
++fn no_button_where_nothing_listens() {
++    let _wide = windows::layout::Dressed::new(SCREEN, "");
++    let (ctx, mut a, _) = writing("dictate-none");
++    a.ui.can_dictate = false;
++    frame(&ctx, &mut a, vec![]);
++    assert!(!shows(&ctx, &mut a, "Dictate"));
++}
++
++/// Enter ends it, breaking no line, and the words still come where the cursor is.
++#[test]
++fn enter_ends_a_dictation_and_the_words_are_written() {
++    let _wide = windows::layout::Dressed::new(SCREEN, "");
++    let (ctx, mut a, asked) = writing("dictate-enter");
++    let body = |a: &MailApp| a.session.compose.as_ref().unwrap().body.clone();
++    press(&ctx, &mut a);
++    for _ in 0..3 {
++        frame(&ctx, &mut a, vec![]);
++    }
++    let id = crate::rich_edit::body_id(a.session.compose.as_ref().unwrap());
++    assert!(ctx.memory(|m| m.has_focus(id)), "the cursor is where it'll be written");
++    let (_, tell, stopped) = asked.lock().unwrap().pop().unwrap();
++    tell.send(Heard::Soon("merhaba".into())).unwrap();
++    frame(&ctx, &mut a, vec![]);
++    frame(&ctx, &mut a, vec![key(Key::Enter, Modifiers::NONE)]);
++    assert_eq!(stopped.try_recv(), Err(TryRecvError::Disconnected), "told to stop");
++    assert_eq!(body(&a), "merhaba");
++    tell.send(Heard::Said("Merhaba.".into())).unwrap();
++    drop(tell);
++    frame(&ctx, &mut a, vec![]);
++    assert_eq!(body(&a), "Merhaba.");
++    // Over: Enter is Enter again, after what was written.
++    frame(&ctx, &mut a, vec![]);
++    frame(&ctx, &mut a, vec![key(Key::Enter, Modifiers::NONE)]);
++    assert_eq!(body(&a), "Merhaba.\n");
++}
++
++/// From the text's right-click menu, at the place that was clicked.
++#[test]
++fn the_right_click_menu_dictates_from_there() {
++    let _wide = windows::layout::Dressed::new(SCREEN, "");
++    let (ctx, mut a, asked) = writing("dictate-menu");
++    a.run("compose.update", json!({"body": "First line\n\nLast line"}));
++    frame(&ctx, &mut a, vec![]);
++    let id = crate::rich_edit::body_id(a.session.compose.as_ref().unwrap());
++    let text = ctx.read_response(id).expect("the text").rect;
++    // The end of its first line.
++    let at = egui::pos2(text.left() + 300.0, text.top() + 8.0);
++    click_at(&ctx, &mut a, at, egui::PointerButton::Secondary, Modifiers::NONE);
++    frame(&ctx, &mut a, vec![]);
++    let item =
++        named(&ctx, &mut a, SCREEN).iter().filter(|n| n.name().is_some_and(|n| n.trim() == "Dictate")).filter_map(Named::centre).find(|p| p.y > at.y);
++    click(&ctx, &mut a, item.expect("in the menu"));
++    let (_, tell, _stopped) = asked.lock().unwrap().pop().expect("listening");
++    tell.send(Heard::Said("goes on".into())).unwrap();
++    for _ in 0..3 {
++        frame(&ctx, &mut a, vec![]);
++    }
++    assert_eq!(a.session.compose.as_ref().unwrap().body, "First line goes on\n\nLast line");
++}
++
++/// Typing goes on around the words being said, and what's changed in them stays the writer's.
++#[test]
++fn typing_goes_on_while_words_are_written() {
++    let _wide = windows::layout::Dressed::new(SCREEN, "");
++    let (ctx, mut a, asked) = writing("dictate-typing");
++    a.run("compose.update", json!({"body": "Hi. Bye."}));
++    frame(&ctx, &mut a, vec![]);
++    let body = |a: &MailApp| a.session.compose.as_ref().unwrap().body.clone();
++    let id = crate::rich_edit::body_id(a.session.compose.as_ref().unwrap());
++    let put_cursor = |a: &mut MailApp, at: usize| a.ui.editor.as_mut().unwrap().refocus = Some(at..at);
++    put_cursor(&mut a, 3);
++    for _ in 0..2 {
++        frame(&ctx, &mut a, vec![]);
++    }
++    a.act(crate::Action::Dictate(a.session.compose.as_ref().unwrap().id));
++    let (_, tell, _stopped) = asked.lock().unwrap().pop().unwrap();
++    let say = |a: &mut MailApp, heard: Heard| {
++        tell.send(heard).unwrap();
++        for _ in 0..2 {
++            frame(&ctx, a, vec![]);
++        }
++    };
++    say(&mut a, Heard::Soon("we meet".into()));
++    assert_eq!(body(&a), "Hi. we meet Bye.");
++    // Typed before it: it's found again.
++    put_cursor(&mut a, 0);
++    frame(&ctx, &mut a, vec![]);
++    frame(&ctx, &mut a, vec![Event::Text("Oh, ".into())]);
++    say(&mut a, Heard::Soon("We meet on Friday".into()));
++    assert_eq!(body(&a), "Oh, Hi. We meet on Friday Bye.");
++    assert_eq!(a.ui.editor.as_ref().unwrap().sel, 4..4, "the cursor stays where it's typing");
++    // Changed in the middle: kept, and only what's said after it is written, at the cursor.
++    put_cursor(&mut a, 15);
++    frame(&ctx, &mut a, vec![]);
++    frame(&ctx, &mut a, vec![Event::Text("!".into())]);
++    assert_eq!(body(&a), "Oh, Hi. We meet! on Friday Bye.");
++    put_cursor(&mut a, 26);
++    frame(&ctx, &mut a, vec![]);
++    say(&mut a, Heard::Soon("We meet on Friday at three".into()));
++    assert_eq!(body(&a), "Oh, Hi. We meet! on Friday at three Bye.");
++    say(&mut a, Heard::Said("We meet on Friday at four.".into()));
++    assert_eq!(body(&a), "Oh, Hi. We meet! on Friday at four. Bye.");
++    assert!(ctx.memory(|m| m.has_focus(id)));
++}
++
++/// All that was said at once is one step to undo.
++#[test]
++fn a_dictation_is_undone_in_one_step() {
++    let _wide = windows::layout::Dressed::new(SCREEN, "");
++    let (ctx, mut a, asked) = writing("dictate-undo");
++    press(&ctx, &mut a);
++    let (_, tell, _stopped) = asked.lock().unwrap().pop().unwrap();
++    for text in ["one", "one two", "One two three"] {
++        tell.send(Heard::Soon(text.into())).unwrap();
++        frame(&ctx, &mut a, vec![]);
++    }
++    tell.send(Heard::Said("One, two, three.".into())).unwrap();
++    for _ in 0..3 {
++        frame(&ctx, &mut a, vec![]);
++    }
++    assert_eq!(a.session.compose.as_ref().unwrap().body, "One, two, three.");
++    frame(&ctx, &mut a, vec![key(Key::Z, Modifiers::COMMAND)]);
++    assert_eq!(a.session.compose.as_ref().unwrap().body, "");
++}
+diff --git a/crates/ui-egui/src/tests/writing/emoji.rs b/crates/ui-egui/src/tests/writing/emoji.rs
+new file mode 100644
+index 0000000..1960b64
+--- /dev/null
++++ b/crates/ui-egui/src/tests/writing/emoji.rs
+@@ -0,0 +1,33 @@
++//! Emoji chosen for the message being written (`reading/compose/emoji.rs`).
++
++use super::*;
++
++#[test]
++fn an_emoji_chosen_goes_in_at_the_cursor() {
++    let _wide = windows::layout::Dressed::new(egui::vec2(1280.0, 800.0), "");
++    let (mut a, _) = app("emoji");
++    a.session.prefs.new_mail_window = false;
++    let ctx = egui::Context::default();
++    ctx.enable_accesskit();
++    frame(&ctx, &mut a, vec![]);
++    a.run("mail.new", json!({}));
++    a.run("compose.update", json!({"to": "ann@x.example", "subject": "Plan", "body": "Thanks!"}));
++    frame(&ctx, &mut a, vec![]);
++    a.ui.editor.as_mut().unwrap().refocus = Some(6..6);
++    for _ in 0..3 {
++        frame(&ctx, &mut a, vec![]);
++    }
++    let body = |a: &MailApp| a.session.compose.as_ref().unwrap().body.clone();
++    for (emoji, then) in [("😊", "Thanks😊!"), ("❤️", "Thanks😊❤️!")] {
++        click_named(&ctx, &mut a, "Emoji");
++        frame(&ctx, &mut a, vec![]);
++        click_named(&ctx, &mut a, emoji);
++        for _ in 0..3 {
++            frame(&ctx, &mut a, vec![]);
++        }
++        assert_eq!(body(&a), then);
++    }
++    // Typing goes on after it.
++    frame(&ctx, &mut a, vec![Event::Text(" Ann".into())]);
++    assert_eq!(body(&a), "Thanks😊❤️ Ann!");
++}
