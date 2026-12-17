@@ -28,6 +28,8 @@ env:
   CRAFT_FONTS_REF: b076417b5880bd4154bd22f00695b1d28c6bea83
   # Yoksa ses motoru derleyen makinenin işlemcisine göre derlenir, başka bilgisayarda çöker.
   GGML_NATIVE: "OFF"
+  # Güncellemeler ve Hakkında sayfası asıl projeye değil buraya bakar.
+  MAILCRAFT_REPO: hzkucuk/mailcraft-ceviri
 
 jobs:
   derle:
@@ -160,22 +162,45 @@ jobs:
         env:
           CRAFT_FONTS_DIR: ${{ github.workspace }}/craft-fonts
           CRAFT_FONTS_REQUIRED: "1"
-          # Güncellemeler ve Hakkında sayfası asıl projeye değil buraya bakar.
-          MAILCRAFT_REPO: hzkucuk/mailcraft-ceviri
         run: |
           export RUSTFLAGS="${CRT:-}"
-          cargo build --release --locked -p mailcraft --target ${{ matrix.hedef }}
+          cargo build --release --locked -p mailcraft -p mailcraft-cli --target ${{ matrix.hedef }}
       - name: Topla
         run: |
-          D="cikti/MailCraft-Ceviri-${{ inputs.mailcraft }}-${{ matrix.ad }}"
-          mkdir -p "$D"
-          cp "kaynak/target/${{ matrix.hedef }}/release/mailcraft${{ matrix.uzanti }}" "$D/"
+          mkdir -p dosyalar
+          for p in mailcraft mailcraft-cli; do cp "kaynak/target/${{ matrix.hedef }}/release/$p${{ matrix.uzanti }}" dosyalar/; done
           for y in mailcraft-ceviri mailcraft-dikte mailcraft-modeller; do
-            cp "yerel/target/${{ matrix.hedef }}/release/$y${{ matrix.uzanti }}" "$D/"
+            cp "yerel/target/${{ matrix.hedef }}/release/$y${{ matrix.uzanti }}" dosyalar/
           done
-          cp README.md LICENSE-MIT LICENSE-APACHE kaynak/ATTRIBUTION.md "$D/"
-          if [ "$RUNNER_OS" = Windows ]; then cp kaynak/packaging/windows/portable.txt "$D/"; fi
-          ls -la "$D"
+          cp README.md LICENSE-MIT LICENSE-APACHE UCUNCU-TARAF.md kaynak/ATTRIBUTION.md dosyalar/
+          ls -la dosyalar
+      - name: Windows kurulum dosyası
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          dotnet tool install --global wix --version 5.0.2
+          $env:Path += ";$env:USERPROFILE\.dotnet\tools"
+          $islemci = if ('${{ matrix.hedef }}' -like 'aarch64*') { 'arm64' } else { 'x64' }
+          ./paket/windows/paketle.ps1 -Surum '${{ inputs.mailcraft }}' -Islemci $islemci -Klasor dosyalar -Cikti cikti -Depo $env:MAILCRAFT_REPO
+          ./paket/windows/dene.ps1 -Msi (Get-ChildItem cikti/*.msi).FullName
+      - name: Linux paketleri
+        if: runner.os == 'Linux'
+        run: |
+          curl -fsSL -o nfpm.deb https://github.com/goreleaser/nfpm/releases/download/v2.47.0/nfpm_2.47.0_amd64.deb
+          sudo apt-get install -y --no-install-recommends ./nfpm.deb zsync desktop-file-utils appstream
+          paket/linux/paketle.sh "${{ inputs.mailcraft }}" dosyalar cikti "$MAILCRAFT_REPO"
+      - name: Linux'ta kur ve aç
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get install -y xvfb xdotool imagemagick language-pack-tr fonts-noto-color-emoji ./cikti/*.deb
+          ldd /usr/bin/mailcraft-dikte /usr/bin/mailcraft-ceviri | tee ldd.txt; ! grep -q 'not found' ldd.txt
+          paket/linux/dene.sh cikti resimler
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: runner.os == 'Linux' && !cancelled()
+        with:
+          name: linux-resimler
+          path: resimler/*
+          if-no-files-found: warn
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ matrix.ad }}

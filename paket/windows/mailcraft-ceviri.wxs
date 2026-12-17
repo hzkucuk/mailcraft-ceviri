@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  MailCraft Çeviri'nin Windows kurulumu (WiX v5). MailCraft'ın kendi paketinden uyarlandı
+  (packaging/windows/mailcraft.wxs, Zinadin Zidan ve MailCraft'a katkıda bulunanlar,
+  MIT OR Apache-2.0). Paketi paketle.ps1 yapar.
+
+  Kimliği, klasörü ve kayıt anahtarları MailCraft'ınkinden ayrıdır: ikisi yan yana kurulabilir,
+  birini kaldırmak ötekini bozmaz. Ortak tek kayıt `mailcraft:` bağlantılarıdır (bildirimlere
+  tıklamak için; adı programın içinde yazılı).
+
+  UpgradeCode sabittir, değiştirilmez: yeni sürüm eskisinin yerine onunla geçer.
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package
+      Name="MailCraft Çeviri"
+      Manufacturer="MailCraft Çeviri (resmî olmayan sürüm)"
+      Version="$(var.Version)"
+      UpgradeCode="0DD1EBB6-4666-407B-9BE7-76A0576F71B8"
+      Scope="perMachine"
+      Compressed="yes"
+      Language="1055"
+      Codepage="1254">
+    <SummaryInformation Description="MailCraft Çeviri" Manufacturer="MailCraft Çeviri (resmî olmayan sürüm)" Codepage="1254" />
+    <!-- Same-version upgrades let successive pre-releases of one X.Y.Z replace each other
+         (MSI versions are numeric, so 1.2.3-rc.1 and 1.2.3-rc.2 are both 1.2.3). -->
+    <MajorUpgrade AllowSameVersionUpgrades="yes"
+        DowngradeErrorMessage="Bu bilgisayarda MailCraft Çeviri'nin daha yeni bir sürümü kurulu." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <!-- Windows 10 or later: the Rust standard library has needed it since 1.78 (on Windows 7 and
+         8 the app fails at launch: "The procedure entry point ProcessPrng could not be located in
+         bcryptprimitives.dll"), and MailCraft draws with DirectX 12. The installer says so rather
+         than installing an app that can't start. `CurrentMajorVersionNumber` exists only from
+         Windows 10 on, in the 32- and 64-bit registry views alike; MSI's own VersionNT has
+         reported both 603 and 1000 there (as PhotoCraft found). `Installed` keeps repair and
+         uninstall working on any Windows. -->
+    <Property Id="WINDOWS10ORLATER" Secure="yes">
+      <RegistrySearch Id="WindowsMajorVersion" Root="HKLM" Key="SOFTWARE\Microsoft\Windows NT\CurrentVersion"
+          Name="CurrentMajorVersionNumber" Type="raw" />
+    </Property>
+    <Launch Condition="Installed OR WINDOWS10ORLATER" Message="MailCraft Çeviri için Windows 10 ya da 11 gerekir." />
+    <!-- The package writes HKLM and installs into Program Files: a per-user install
+         (`msiexec /i … ALLUSERS=""`) is refused before anything is written; maintenance of the
+         installed product goes on (as Craft Anything's installer does). -->
+    <Launch Condition="Installed OR ALLUSERS = 1"
+        Message="MailCraft Çeviri bu bilgisayardaki herkes için kurulur: kurulumu yönetici olarak, ALLUSERS ayarını değiştirmeden çalıştırın." />
+
+    <Icon Id="MailcraftIcon.ico" SourceFile="$(var.IconPath)" />
+    <Property Id="ARPPRODUCTICON" Value="MailcraftIcon.ico" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/$(var.Repo)" />
+    <Property Id="ARPURLUPDATEINFO" Value="https://github.com/$(var.Repo)/releases" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/$(var.Repo)/issues" />
+
+    <StandardDirectory Id="ProgramFiles6432Folder">
+      <Directory Id="INSTALLFOLDER" Name="MailCraft Ceviri" />
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+    <StandardDirectory Id="SendToFolder" />
+
+    <Feature Id="Main" Title="MailCraft Çeviri" Level="1">
+      <ComponentGroupRef Id="MailcraftFiles" />
+    </Feature>
+
+    <!-- The setup window (setup-ui.wxs), naming the version in full: Version above is numeric,
+         so it drops a pre-release's tag. -->
+    <UIRef Id="MailcraftSetup" />
+    <Property Id="MailcraftVersion" Value="$(var.DisplayVersion)" />
+  </Package>
+
+  <Fragment>
+    <ComponentGroup Id="MailcraftFiles" Directory="INSTALLFOLDER">
+      <Component Id="MailcraftApp" Guid="64E2355C-C871-48B2-82F0-70FE7082D23E">
+        <File Id="MailcraftExe" Source="$(var.BinDir)\mailcraft.exe" KeyPath="yes">
+          <!-- No Icon here: the shortcut shows the icon embedded in mailcraft.exe (build.rs). An
+               MSI Icon is cached under %APPDATA%\Microsoft\Installer\{ProductCode}\, and every
+               update is a major upgrade with a new ProductCode that deletes the old folder; a
+               taskbar pin is a copy of this shortcut the update never touches, so it pointed at the
+               deleted file and lost its icon (DeckCraft found this). Not advertised, so it targets
+               the exe, whose path survives updates. The Icon above stays for ARPPRODUCTICON. -->
+          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="MailCraft Çeviri"
+              Description="E-posta: çeviri ve dikteyle" WorkingDirectory="INSTALLFOLDER" Advertise="no">
+            <!-- The app id MailCraft's notifications are shown under (apps/mailcraft/src/platform/toast.rs). -->
+            <ShortcutProperty Key="System.AppUserModel.ID" Value="io.github.zidan44.MailCraft" />
+          </Shortcut>
+        </File>
+      </Component>
+
+      <!-- Lets Windows offer MailCraft as a mail program. Nothing here makes it the default:
+           the Capabilities key puts it on the list in Settings > Apps > Default apps (under Email
+           and the .eml, .ics and .vcf types) for the user to choose, and each extension's
+           OpenWithProgids entry adds it to Explorer's "Open with" menu. A link or a file path is
+           passed as the one argument (apps/mailcraft/src/startup/args.rs). Uninstalling removes it all. -->
+      <Component Id="MailcraftDefaultApp" Guid="FB600F2C-4D70-4C10-93DC-6049795024B2">
+        <RegistryKey Root="HKLM" Key="Software\RegisteredApplications">
+          <RegistryValue Name="MailCraft Çeviri" Type="string" Value="Software\MailCraftCeviri\Capabilities" KeyPath="yes" />
+        </RegistryKey>
+        <RegistryKey Root="HKLM" Key="Software\MailCraftCeviri\Capabilities">
+          <RegistryValue Name="ApplicationName" Type="string" Value="MailCraft Çeviri" />
+          <RegistryValue Name="ApplicationDescription" Type="string" Value="IMAP ve SMTP hesapları için e-posta programı; çeviri ve dikte bu bilgisayarda yapılır." />
+          <RegistryValue Name="ApplicationIcon" Type="string" Value="&quot;[#MailcraftExe]&quot;,0" />
+          <RegistryKey Key="URLAssociations">
+            <RegistryValue Name="mailto" Type="string" Value="MailCraftCeviri.mailto" />
+          </RegistryKey>
+          <RegistryKey Key="FileAssociations">
+            <RegistryValue Name=".eml" Type="string" Value="MailCraftCeviri.eml" />
+            <RegistryValue Name=".msg" Type="string" Value="MailCraftCeviri.msg" />
+            <RegistryValue Name=".ics" Type="string" Value="MailCraftCeviri.ics" />
+            <RegistryValue Name=".vcf" Type="string" Value="MailCraftCeviri.vcf" />
+          </RegistryKey>
+        </RegistryKey>
+
+        <!-- mailto: links -->
+        <RegistryKey Root="HKLM" Key="Software\Classes\MailCraftCeviri.mailto">
+          <RegistryValue Type="string" Value="URL:mailto (MailCraft Çeviri)" />
+          <RegistryValue Name="URL Protocol" Type="string" Value="" />
+          <RegistryValue Name="FriendlyTypeName" Type="string" Value="E-posta bağlantısı (MailCraft Çeviri)" />
+          <RegistryKey Key="DefaultIcon">
+            <RegistryValue Type="string" Value="&quot;[#MailcraftExe]&quot;,0" />
+          </RegistryKey>
+          <RegistryKey Key="shell\open\command">
+            <RegistryValue Type="string" Value="&quot;[#MailcraftExe]&quot; --open &quot;%1&quot;" />
+          </RegistryKey>
+        </RegistryKey>
+
+        <!-- mailcraft: links, which MailCraft's notifications carry: one clicked in the notification
+             centre starts MailCraft with it, which hands it to the MailCraft running (#273,
+             apps/mailcraft/src/platform/toast/link.rs). -->
+        <RegistryKey Root="HKLM" Key="Software\Classes\mailcraft">
+          <RegistryValue Type="string" Value="URL:MailCraft" />
+          <RegistryValue Name="URL Protocol" Type="string" Value="" />
+          <RegistryKey Key="DefaultIcon">
+            <RegistryValue Type="string" Value="&quot;[#MailcraftExe]&quot;,0" />
+          </RegistryKey>
+          <RegistryKey Key="shell\open\command">
+            <RegistryValue Type="string" Value="&quot;[#MailcraftExe]&quot; --open &quot;%1&quot;" />
+          </RegistryKey>
+        </RegistryKey>
+
+        <!-- .eml -->
+        <RegistryKey Root="HKLM" Key="Software\Classes\MailCraftCeviri.eml">
+          <RegistryValue Type="string" Value="Kayıtlı e-posta iletisi" />
+          <RegistryKey Key="DefaultIcon">
+            <RegistryValue Type="string" Value="&quot;[#MailcraftExe]&quot;,0" />
+          </RegistryKey>
+          <RegistryKey Key="shell\open\command">
+            <RegistryValue Type="string" Value="&quot;[#MailcraftExe]&quot; --open &quot;%1&quot;" />
+          </RegistryKey>
+        </RegistryKey>
+        <RegistryKey Root="HKLM" Key="Software\Classes\.eml\OpenWithProgids">
+          <RegistryValue Name="MailCraftCeviri.eml" Type="string" Value="" />
+        </RegistryKey>
+
+        <!-- .msg (Outlook's saved message): offered under Open with, never taken from Outlook. -->
+        <RegistryKey Root="HKLM" Key="Software\Classes\MailCraftCeviri.msg">
+          <RegistryValue Type="string" Value="Outlook ileti dosyası" />
+          <RegistryKey Key="DefaultIcon">
+            <RegistryValue Type="string" Value="&quot;[#MailcraftExe]&quot;,0" />
+          </RegistryKey>
+          <RegistryKey Key="shell\open\command">
+            <RegistryValue Type="string" Value="&quot;[#MailcraftExe]&quot; --open &quot;%1&quot;" />
+          </RegistryKey>
+        </RegistryKey>
+        <RegistryKey Root="HKLM" Key="Software\Classes\.msg\OpenWithProgids">
+          <RegistryValue Name="MailCraftCeviri.msg" Type="string" Value="" />
+        </RegistryKey>
+
+        <!-- .ics -->
+        <RegistryKey Root="HKLM" Key="Software\Classes\MailCraftCeviri.ics">
+          <RegistryValue Type="string" Value="iCalendar etkinlikleri" />
+          <RegistryKey Key="DefaultIcon">
+            <RegistryValue Type="string" Value="&quot;[#MailcraftExe]&quot;,0" />
+          </RegistryKey>
+          <RegistryKey Key="shell\open\command">
+            <RegistryValue Type="string" Value="&quot;[#MailcraftExe]&quot; --open &quot;%1&quot;" />
+          </RegistryKey>
+        </RegistryKey>
+        <RegistryKey Root="HKLM" Key="Software\Classes\.ics\OpenWithProgids">
+          <RegistryValue Name="MailCraftCeviri.ics" Type="string" Value="" />
+        </RegistryKey>
+
+        <!-- .vcf -->
+        <RegistryKey Root="HKLM" Key="Software\Classes\MailCraftCeviri.vcf">
+          <RegistryValue Type="string" Value="vCard kişileri" />
+          <RegistryKey Key="DefaultIcon">
+            <RegistryValue Type="string" Value="&quot;[#MailcraftExe]&quot;,0" />
+          </RegistryKey>
+          <RegistryKey Key="shell\open\command">
+            <RegistryValue Type="string" Value="&quot;[#MailcraftExe]&quot; --open &quot;%1&quot;" />
+          </RegistryKey>
+        </RegistryKey>
+        <RegistryKey Root="HKLM" Key="Software\Classes\.vcf\OpenWithProgids">
+          <RegistryValue Name="MailCraftCeviri.vcf" Type="string" Value="" />
+        </RegistryKey>
+      </Component>
+
+      <!-- Send to > MailCraft in Explorer's menu for files (issue #96): a new message with them
+           attached. Explorer starts the shortcut's target with its argument and then the files'
+           paths, all of them in one start; MailCraft reads everything after that argument as a
+           file and nothing else (apps/mailcraft/src/startup/args.rs). Windows has a Send to
+           folder for each user and none for all of them, so this is the one of whoever installs
+           or updates MailCraft, and the component's key is in that user's registry. -->
+      <Component Id="MailcraftSendTo" Directory="SendToFolder" Guid="6E856F8D-9610-4E6E-BEFC-045F7002F0CE">
+        <Shortcut Id="SendToShortcut" Name="MailCraft Çeviri" Description="MailCraft Çeviri ile yeni bir iletiye ekle"
+            Target="[#MailcraftExe]" Arguments="--attach" WorkingDirectory="INSTALLFOLDER" Advertise="no" />
+        <RegistryValue Root="HKCU" Key="Software\MailCraftCeviri" Name="SendTo" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+
+      <Component Id="MailcraftCli">
+        <File Id="MailcraftCliExe" Source="$(var.BinDir)\mailcraft-cli.exe" KeyPath="yes" />
+      </Component>
+
+      <!-- Çeviriyi, dikteyi ve model indirmeyi yapan yardımcılar: program onları yanında arar. -->
+      <Component Id="Ceviri"><File Source="$(var.BinDir)\mailcraft-ceviri.exe" KeyPath="yes" /></Component>
+      <Component Id="Dikte"><File Source="$(var.BinDir)\mailcraft-dikte.exe" KeyPath="yes" /></Component>
+      <Component Id="Modeller"><File Source="$(var.BinDir)\mailcraft-modeller.exe" KeyPath="yes" /></Component>
+      <Component Id="Atif"><File Source="$(var.BinDir)\ATTRIBUTION.md" KeyPath="yes" /></Component>
+      <Component Id="UcuncuTaraf"><File Source="$(var.BinDir)\UCUNCU-TARAF.md" KeyPath="yes" /></Component>
+      <Component Id="LisansMit"><File Source="$(var.BinDir)\LICENSE-MIT" KeyPath="yes" /></Component>
+      <Component Id="LisansApache"><File Source="$(var.BinDir)\LICENSE-APACHE" KeyPath="yes" /></Component>
+    </ComponentGroup>
+  </Fragment>
+</Wix>
