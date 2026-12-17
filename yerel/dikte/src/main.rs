@@ -19,8 +19,10 @@ mod ses;
 
 use std::io::{Read, Write};
 use std::path::Path;
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{RecvTimeoutError, channel};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use dinleyici::{Dinleyici, Soz};
 use serde_json::{Value, json};
@@ -39,6 +41,9 @@ pub enum Hata {
 
 /// Bir arada dinlenen en çok parça: her biri 10 milisaniye kadardır.
 const BIRARADA: usize = 50;
+
+/// Susulsa da mikrofondan ses akar: bu kadar hiç gelmezse aygıt durmuştur.
+const SESSIZ_AYGIT: Duration = Duration::from_secs(10);
 
 fn yaz(v: &Value) {
     let mut cikis = std::io::stdout().lock();
@@ -79,12 +84,18 @@ fn calis(dil: &str, dosya: Option<&Path>, canli: bool) -> Result<(), Hata> {
         dinleyici.bitir(&mut |s| soyle(s));
         return Ok(());
     }
-    let mikrofon = ses::mikrofon(gonder)?;
+    let koptu = Arc::new(AtomicBool::new(false));
+    let mikrofon = ses::mikrofon(gonder, koptu.clone())?;
     yaz(&json!({ "ready": true }));
     let dur = kapaninca();
     // Mikrofon açıldı: modeller yüklenirken söylenenler `al`da bekler, yüklenince yazılır.
     let mut dinleyici = hazirla()?;
+    let mut ses_geldi = Instant::now();
     loop {
+        if koptu.load(Ordering::SeqCst) || ses_geldi.elapsed() > SESSIZ_AYGIT {
+            koptu.store(true, Ordering::SeqCst);
+            break;
+        }
         if !matches!(dur.try_recv(), Err(std::sync::mpsc::TryRecvError::Empty)) || dinleyici.unutuldu() {
             break;
         }
@@ -93,6 +104,7 @@ fn calis(dil: &str, dosya: Option<&Path>, canli: bool) -> Result<(), Hata> {
                 // Geride kalındıysa bekleyenler bir arada dinlenir.
                 p.extend(al.try_iter().take(BIRARADA).flatten());
                 dinleyici.duy(&p, &mut |s| soyle(s));
+                ses_geldi = Instant::now();
             }
             Err(RecvTimeoutError::Timeout) => dinleyici.duy(&[], &mut |s| soyle(s)),
             Err(RecvTimeoutError::Disconnected) => break,
@@ -104,7 +116,8 @@ fn calis(dil: &str, dosya: Option<&Path>, canli: bool) -> Result<(), Hata> {
         dinleyici.duy(p, &mut |s| soyle(s));
     }
     dinleyici.bitir(&mut |s| soyle(s));
-    Ok(())
+    // O ana kadar söylenen yazıldı; mikrofonun koptuğu da söylenir.
+    if koptu.load(Ordering::SeqCst) { Err(Hata::Baska) } else { Ok(()) }
 }
 
 /// stdin kapanınca haber veren kanal: MailCraft durdurmuş ya da kapanmıştır.

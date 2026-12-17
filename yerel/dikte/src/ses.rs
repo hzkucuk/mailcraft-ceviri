@@ -1,6 +1,8 @@
 //! Ses: mikrofondan ya da (denemede) bir WAV dosyasından, tek kanal ve 16 kHz.
 
 use std::path::Path;
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::Sender;
 
 use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
@@ -9,17 +11,18 @@ use sherpa_onnx::LinearResampler;
 
 use crate::{HIZ, Hata};
 
-/// Varsayılan mikrofonu açar; duyulan `gonder`e gider, dönen değer bırakılınca durur.
-pub fn mikrofon(gonder: Sender<Vec<f32>>) -> Result<cpal::Stream, Hata> {
+/// Varsayılan mikrofonu açar; duyulan `gonder`e gider, dönen değer bırakılınca durur. Aygıt
+/// sonradan giderse `koptu` işaretlenir.
+pub fn mikrofon(gonder: Sender<Vec<f32>>, koptu: Arc<AtomicBool>) -> Result<cpal::Stream, Hata> {
     let aygit = cpal::default_host().default_input_device().ok_or(Hata::Baska)?;
     let ayar = aygit.default_input_config().map_err(|e| neden(&e))?;
     let akis = match ayar.sample_format() {
-        SampleFormat::I8 => ac::<i8>(&aygit, &ayar, gonder),
-        SampleFormat::U8 => ac::<u8>(&aygit, &ayar, gonder),
-        SampleFormat::I16 => ac::<i16>(&aygit, &ayar, gonder),
-        SampleFormat::U16 => ac::<u16>(&aygit, &ayar, gonder),
-        SampleFormat::I32 => ac::<i32>(&aygit, &ayar, gonder),
-        SampleFormat::F32 => ac::<f32>(&aygit, &ayar, gonder),
+        SampleFormat::I8 => ac::<i8>(&aygit, &ayar, gonder, koptu),
+        SampleFormat::U8 => ac::<u8>(&aygit, &ayar, gonder, koptu),
+        SampleFormat::I16 => ac::<i16>(&aygit, &ayar, gonder, koptu),
+        SampleFormat::U16 => ac::<u16>(&aygit, &ayar, gonder, koptu),
+        SampleFormat::I32 => ac::<i32>(&aygit, &ayar, gonder, koptu),
+        SampleFormat::F32 => ac::<f32>(&aygit, &ayar, gonder, koptu),
         _ => Err(Hata::Baska),
     }?;
     akis.play().map_err(|e| neden(&e))?;
@@ -34,7 +37,12 @@ fn neden(e: &cpal::Error) -> Hata {
     }
 }
 
-fn ac<T>(aygit: &cpal::Device, ayar: &cpal::SupportedStreamConfig, gonder: Sender<Vec<f32>>) -> Result<cpal::Stream, Hata>
+fn ac<T>(
+    aygit: &cpal::Device,
+    ayar: &cpal::SupportedStreamConfig,
+    gonder: Sender<Vec<f32>>,
+    koptu: Arc<AtomicBool>,
+) -> Result<cpal::Stream, Hata>
 where
     T: SizedSample,
     f32: FromSample<T>,
@@ -62,7 +70,12 @@ where
                     .collect();
                 let _ = ham.send(tek);
             },
-            |_| {},
+            move |e| {
+                // Bunlarda ses akmayı sürdürür.
+                if !matches!(e.kind(), ErrorKind::Xrun | ErrorKind::DeviceChanged | ErrorKind::RealtimeDenied) {
+                    koptu.store(true, Ordering::SeqCst);
+                }
+            },
             None,
         )
         .map_err(|e| neden(&e))
