@@ -107,8 +107,10 @@ chmod +x MailCraft-Ceviri-*-linux-x86_64.AppImage
 2 Adımlı Doğrulama'yı açın, sonra <https://myaccount.google.com/apppasswords> adresinde bir uygulama
 şifresi oluşturun. Parola yerine onu yazın.
 
-**Outlook.com, Hotmail, Live ve Microsoft 365:** Bu hesaplar MailCraft Çeviri'ye şimdilik
-eklenemiyor. Microsoft bunlar için tarayıcıdan oturum açılmasını istiyor, bu sürümde o yol yok.
+**Outlook.com, Hotmail, Live ve Microsoft 365:** Adresinizi yazın ve **Microsoft ile oturum aç**'a
+basın. Tarayıcıda Microsoft'un kendi sayfası açılır; parolanızı oraya yazın. İzin isteyen uygulamanın adı
+**MailCraft için Çeviri ve Dikte**'dir; kabul edip programa dönün. İş ya da okul hesabınızda yönetici onayı
+istenirse kurumunuzun izin vermesi gerekir. Bunun için 0.46.1 ya da daha yenisi gerekir.
 
 Parolanız bilgisayarınızın kendi parola kasasında tutulur ve yalnızca posta sunucunuza gönderilir.
 

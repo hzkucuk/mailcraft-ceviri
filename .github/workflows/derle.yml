@@ -67,6 +67,9 @@ jobs:
           # craft-i18n'in sabitlendiği yer değiştiyse derleme eski sözlükle sürmesin.
           diff <(tr -d '[:space:]' < craft-i18n.rev) <(tr -d '[:space:]' < ../craft-i18n.rev)
           echo "MAILCRAFT_UPDATE_PUBKEY=$(tail -n 1 ../paket/guncelleme.pub | tr -d '[:space:]')" >>"$GITHUB_ENV"
+          echo "MAILCRAFT_MICROSOFT_CLIENT_ID=$(tr -d '[:space:]' <../paket/microsoft-uygulama.txt)" >>"$GITHUB_ENV"
+          # Bizim sürümümüz, yamanın verdiği: MailCraft'ınkiyle aynı ya da ondan yeni (0.46.1 gibi).
+          echo "SURUMUMUZ=$(awk '/^\[/{p=($0=="[workspace.package]")} p&&$1=="version"{gsub(/[" ]/,"",$3);print $3;exit}' Cargo.toml)" >>"$GITHUB_ENV"
       - name: Rust
         run: |
           if ! command -v rustup >/dev/null; then
@@ -184,14 +187,14 @@ jobs:
           dotnet tool install --global wix --version 5.0.2
           $env:Path += ";$env:USERPROFILE\.dotnet\tools"
           $islemci = if ('${{ matrix.hedef }}' -like 'aarch64*') { 'arm64' } else { 'x64' }
-          ./paket/windows/paketle.ps1 -Surum '${{ inputs.mailcraft }}' -Islemci $islemci -Klasor dosyalar -Cikti cikti -Depo $env:MAILCRAFT_REPO
+          ./paket/windows/paketle.ps1 -Surum $env:SURUMUMUZ -Islemci $islemci -Klasor dosyalar -Cikti cikti -Depo $env:MAILCRAFT_REPO
           ./paket/windows/dene.ps1 -Msi (Get-ChildItem cikti/*.msi).FullName
       - name: Linux paketleri
         if: runner.os == 'Linux'
         run: |
           curl -fsSL -o nfpm.deb https://github.com/goreleaser/nfpm/releases/download/v2.47.0/nfpm_2.47.0_amd64.deb
           sudo apt-get install -y --no-install-recommends ./nfpm.deb zsync desktop-file-utils appstream
-          paket/linux/paketle.sh "${{ inputs.mailcraft }}" dosyalar cikti "$MAILCRAFT_REPO"
+          paket/linux/paketle.sh "$SURUMUMUZ" dosyalar cikti "$MAILCRAFT_REPO"
       - name: Linux'ta kur ve aç
         if: runner.os == 'Linux'
         run: |

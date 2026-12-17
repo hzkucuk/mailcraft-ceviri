@@ -83,3 +83,5 @@ MailCraft Çeviri'yi kapat, `yedek/MailCraft.app`'i Uygulamalar'a geri taşı. �
 - Açık anahtar `paket/guncelleme.pub`. Gizlisi yalnız geliştiricinin bilgisayarında (`~/.mailcraft-ceviri/guncelleme.key`), depoya ve GitHub'a konmaz; minisign 2 ile `-G -E -W` (Ed25519; programın okuduğu biçim).
 - Yayımlama: GitHub'da "Derle", Mac'te `./derle.sh` ve `paket/mac/paketle.sh`, sonra `./yayinla.sh <sürüm> <klasör> <not.md>`.
 - Word/Excel'den dosya gönderme (0.46'nın Windows DLL'i) bizim kurulumda yok.
+- 0.46.1 (17 Aralık 2026): Microsoft ile giriş. Uygulama numarası `paket/microsoft-uygulama.txt` (gizli değil), kaydı geliştiricinin kendi Microsoft hesabında: "MailCraft için Çeviri ve Dikte", gizli anahtarı yok. Dönüş adresleri `http://localhost`, `http://127.0.0.1`, `http://127.0.0.1/`.
+- Bizim sürüm numaramız yamanın içindeki `Cargo.toml`'dadır; yamanın adı dayandığı MailCraft sürümüdür.
