@@ -13,6 +13,8 @@ if lsof -t "$APP/Contents/MacOS/MailCraft" >/dev/null 2>&1; then
 fi
 SURUM="$(awk '/^\[/{p=($0=="[workspace.package]")} p&&$1=="version"{gsub(/[" ]/,"",$3);print $3;exit}' "$SRC/Cargo.toml")"
 
+# Güncellemeler ve Hakkında sayfası asıl projeye değil buraya bakar.
+export MAILCRAFT_REPO=hzkucuk/mailcraft-ceviri
 (cd "$SRC" && cargo build --release --locked -p mailcraft)
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
