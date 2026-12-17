@@ -1,0 +1,43 @@
+# Derlenmiş Windows ve Linux dosyalarını taslak sürüme koyar: GitHub'dan GitHub'a, dakikalar sürer.
+# yayinla.sh başlatır. İmza burada atılmaz; dosyalar, taslaktaki imzalı listeye uymazsa durur.
+name: Sürüme yükle
+
+on:
+  workflow_dispatch:
+    inputs:
+      etiket:
+        description: "Taslak sürümün etiketi (v0.46.0 gibi)"
+        type: string
+        required: true
+      derleme:
+        description: "Dosyaların alınacağı Derle çalışmasının numarası"
+        type: string
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: yayinla-${{ inputs.etiket }}
+
+jobs:
+  yukle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      ETIKET: ${{ inputs.etiket }}
+      DERLEME: ${{ inputs.derleme }}
+    steps:
+      - run: |
+          set -euo pipefail
+          [[ "$ETIKET" =~ ^v[0-9.]+$ && "$DERLEME" =~ ^[0-9]+$ ]]
+          mkdir dosyalar && cd dosyalar
+          gh release download "$ETIKET" -p SHA256SUMS.txt
+          for ad in windows-x64 windows-arm64 linux-x86_64; do gh run download "$DERLEME" -n "$ad" -D .; done
+          sha256sum --check --ignore-missing --strict SHA256SUMS.txt
+          # Listede olmayan dosya yüklenmez.
+          for d in MailCraft-Ceviri-*; do grep -qF "  $d" SHA256SUMS.txt; done
+          gh release upload "$ETIKET" MailCraft-Ceviri-* --clobber
