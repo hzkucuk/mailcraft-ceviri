@@ -1,3 +1,5 @@
+<img src="resimler/simge.svg" width="72" alt="MailCraft Çeviri'nin simgesi: turuncu konuşma balonunda Ç harfi">
+
 # MailCraft Çeviri nasıl kullanılır?
 
 MailCraft Çeviri bir e-posta programıdır. Yabancı dildeki postayı Türkçeye çevirir, söylediğinizi

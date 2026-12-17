@@ -90,4 +90,4 @@ MailCraft Çeviri'yi kapat, `yedek/MailCraft.app`'i Uygulamalar'a geri taşı. �
 - Son sürüm: v0.46.1 (Windows x64 ve ARM, Mac, Linux). Yalnız bir sorun çıkarsa ya da kullanıcı isterse dokunulur.
 - Denendi: 0.46.0'dan 0.46.1'e kendiliğinden güncelleme (Mac; Windows ARM, taşınabilir kopya), Windows'ta hazır ses kaydıyla dikte, Mac'te Hotmail girişi.
 - Denenmedi: Windows'ta gerçek mikrofonla dikte; `.msi` ve Linux paketlerinin kendiliğinden güncellenmesi; x64 Windows sürümü gerçek bilgisayarda.
-- Yapılmadı: eklemelerimiz için küçük simge.
+- Eklemelerimizin simgesi: `belge/resimler/simge.svg` (README ve belgede). Programın Hakkında sayfasında yok; sonraki sürüm çıkarsa eklenebilir.

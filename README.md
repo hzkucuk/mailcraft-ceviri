@@ -1,3 +1,5 @@
+<img src="belge/resimler/simge.svg" width="72" alt="MailCraft Çeviri'nin simgesi: turuncu konuşma balonunda Ç harfi">
+
 # MailCraft Çeviri
 
 [MailCraft](https://github.com/ZIDAN44/mailcraft) için üç ekleme: postayı yerinde Türkçeye
@@ -7,7 +9,7 @@ hiçbir yere gönderilmez.
 ## MailCraft kimin?
 
 MailCraft, **Zinadin Zidan ve MailCraft'a katkıda bulunanların** projesidir. Posta programının
-kendisi, adı ve simgesi onlara aittir.
+kendisi, adı ve simgesi onlara aittir. Yukarıdaki turuncu simge yalnız bizim eklemelerimizindir.
 
 Bu depo MailCraft'ın resmî sürümü değildir, onlar tarafından hazırlanmaz ve desteklenmez. Burada
 yalnızca bizim eklemelerimiz durur; asıl projeye bir değişiklik gönderilmez. Bu sürümde gördüğünüz
