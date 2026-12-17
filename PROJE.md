@@ -27,8 +27,8 @@ MailCraft'ta açık olan postayı yerinde Türkçeye çevirme: "Çevir" denince 
 
 ## Yapılan (15 Aralık 2026)
 
-- `cikti/MailCraft Çeviri.app`: "Çevir" düğmeli 0.45.0 kopyası. Çeviri yalnızca ekranda; posta, veri dosyası ve sunucu değişmez.
-- `kaynak/`: MailCraft 0.45.0 kaynağı + değişiklik (dal: `yerinde-ceviri`, yalnız yerelde; depoya girmez). `yama/cevir-0.45.0.patch`: aynı değişiklik yama olarak.
+- `cikti/MailCraft Çeviri.app`: "Çevir" düğmeli kopya. Çeviri yalnızca ekranda; posta, veri dosyası ve sunucu değişmez.
+- `kaynak/`: MailCraft 0.46.0 kaynağı + değişiklik (dal: `ceviri-0.46`, yalnız yerelde; depoya girmez). `yama/cevir-0.46.0.patch`: aynı değişiklik yama olarak.
 - `cevirici/main.swift`: dili algılayıp Türkçeye çeviren küçük yardımcı (uygulamanın içine konur).
 - `derle.sh`: hepsini derleyip uygulamayı `cikti/` içine koyar.
 - Örnek posta kutusunda düz posta ve tablolu HTML bülten denendi. Gerçek hesaplarla denenmedi.
@@ -51,8 +51,8 @@ MailCraft'ta açık olan postayı yerinde Türkçeye çevirme: "Çevir" denince 
 `kaynak/`, `cikti/` ve `yedek/` depoda yok. Kaynağı getirip yamayı uygula:
 
 ```bash
-git clone --branch v0.45.0 https://github.com/ZIDAN44/mailcraft.git kaynak
-(cd kaynak && git apply ../yama/cevir-0.45.0.patch)
+git clone --branch v0.46.0 https://github.com/ZIDAN44/mailcraft.git kaynak
+(cd kaynak && git apply ../yama/cevir-0.46.0.patch)
 ./derle.sh
 ```
 
@@ -75,3 +75,11 @@ MailCraft Çeviri'yi kapat, `yedek/MailCraft.app`'i Uygulamalar'a geri taşı. �
 - Çeviri seçimi (15 uydurma metin): Hy-MT3 Q8'de gün, tutar ve olumsuzluklar doğru çıktı; arada yazım kusuru görüldü ("araabilir"). Elenenler: Hy-MT2 ve Hy-MT3 Q4 (anlam hatası), TranslateGemma 4B (gün ve anlam hatası), Gemma 4 E2B (gün hatası, bir metinde döngü), Hy-MT3 7B (doğru ama 3–4 kat yavaş, 5,1 GB).
 - Dikte ölçümü (20 gerçek FLEURS kaydı): kelime hatası Nemotron'da %19, Whisper'da %12.
 - Henüz yapılmadı: Windows ve Linux'ta derleme ve deneme, gerçek mikrofonla deneme, kurulum paketleri, otomatik güncelleme, resimli belge.
+
+## 0.46.0 ve otomatik güncelleme (17 Aralık 2026, kullanıcı istedi)
+
+- MailCraft 0.46.0 beş güvenlik açığını kapatıyor; eklemeler onun üstüne taşındı. Renkli emoji artık MailCraft'ın kendisinde, bizim `color_emoji.rs` çıkarıldı.
+- Otomatik güncelleme MailCraft'ın kendi güncelleyicisiyle: `MAILCRAFT_REPO`, `MAILCRAFT_UPDATE_CHANNEL=stable` ve `MAILCRAFT_UPDATE_PUBKEY` ile derlenir, yalnız bizim anahtarımızla imzalanan sürümü kurar.
+- Açık anahtar `paket/guncelleme.pub`. Gizlisi yalnız geliştiricinin bilgisayarında (`~/.mailcraft-ceviri/guncelleme.key`), depoya ve GitHub'a konmaz; minisign 2 ile `-G -E -W` (Ed25519; programın okuduğu biçim).
+- Yayımlama: GitHub'da "Derle", Mac'te `./derle.sh` ve `paket/mac/paketle.sh`, sonra `./yayinla.sh <sürüm> <klasör> <not.md>`.
+- Word/Excel'den dosya gönderme (0.46'nın Windows DLL'i) bizim kurulumda yok.

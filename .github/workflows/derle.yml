@@ -8,7 +8,7 @@ on:
       mailcraft:
         description: "MailCraft sürümü (yama/cevir-<sürüm>.patch olmalı)"
         type: string
-        default: "0.45.0"
+        default: "0.46.0"
       modelle_dene:
         description: "Modelleri indirip gerçek bir çeviri ve dikte de dene (3 GB iner)"
         type: boolean
@@ -25,11 +25,13 @@ env:
   CARGO_TERM_COLOR: never
   CARGO_INCREMENTAL: 0
   # storytold/craft-fonts: MailCraft'ın release.yml'indekiyle aynı.
-  CRAFT_FONTS_REF: b076417b5880bd4154bd22f00695b1d28c6bea83
+  CRAFT_FONTS_REF: 16bbfc3d451fad51971ca3f2a28c1e69e279b67c
   # Yoksa ses motoru derleyen makinenin işlemcisine göre derlenir, başka bilgisayarda çöker.
   GGML_NATIVE: "OFF"
   # Güncellemeler ve Hakkında sayfası asıl projeye değil buraya bakar.
   MAILCRAFT_REPO: hzkucuk/mailcraft-ceviri
+  # Program yeni sürümü kendisi bulup kurar; yalnız bizim anahtarımızla imzalananı.
+  MAILCRAFT_UPDATE_CHANNEL: stable
 
 jobs:
   derle:
@@ -64,6 +66,7 @@ jobs:
           git apply "../yama/cevir-$SURUM.patch"
           # craft-i18n'in sabitlendiği yer değiştiyse derleme eski sözlükle sürmesin.
           diff <(tr -d '[:space:]' < craft-i18n.rev) <(tr -d '[:space:]' < ../craft-i18n.rev)
+          echo "MAILCRAFT_UPDATE_PUBKEY=$(tail -n 1 ../paket/guncelleme.pub | tr -d '[:space:]')" >>"$GITHUB_ENV"
       - name: Rust
         run: |
           if ! command -v rustup >/dev/null; then

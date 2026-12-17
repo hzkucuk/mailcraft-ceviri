@@ -15,6 +15,9 @@ SURUM="$(awk '/^\[/{p=($0=="[workspace.package]")} p&&$1=="version"{gsub(/[" ]/,
 
 # Güncellemeler ve Hakkında sayfası asıl projeye değil buraya bakar.
 export MAILCRAFT_REPO=hzkucuk/mailcraft-ceviri
+# Program yeni sürümü kendisi bulup kurar; yalnız bizim anahtarımızla imzalananı.
+export MAILCRAFT_UPDATE_CHANNEL=stable
+MAILCRAFT_UPDATE_PUBKEY="$(tail -n 1 "$KOK/paket/guncelleme.pub")"; export MAILCRAFT_UPDATE_PUBKEY
 (cd "$SRC" && cargo build --release --locked -p mailcraft)
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"

@@ -1,62 +1,5 @@
-diff --git a/Cargo.lock b/Cargo.lock
-index 0dacc3a..c797206 100644
---- a/Cargo.lock
-+++ b/Cargo.lock
-@@ -1339,6 +1339,18 @@ dependencies = [
-  "libc",
- ]
- 
-+[[package]]
-+name = "core-text"
-+version = "21.0.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "a593227b66cbd4007b2a050dfdd9e1d1318311409c8d600dc82ba1b15ca9c130"
-+dependencies = [
-+ "core-foundation 0.10.1",
-+ "core-graphics 0.24.0",
-+ "foreign-types",
-+ "libc",
-+]
-+
- [[package]]
- name = "core_detect"
- version = "1.0.0"
-@@ -4269,6 +4281,9 @@ dependencies = [
-  "blake2 0.11.0",
-  "chrono",
-  "clipboard-win",
-+ "core-foundation 0.10.1",
-+ "core-graphics 0.24.0",
-+ "core-text",
-  "craft-atomic",
-  "craft-control",
-  "craft-font-catalog",
-@@ -4958,7 +4973,7 @@ version = "0.7.6"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "680998035259dcfcafe653688bf2aa6d3e2dc05e98be6ab46afb089dc84f1df8"
- dependencies = [
-- "proc-macro-crate 2.0.2",
-+ "proc-macro-crate 3.5.0",
-  "proc-macro2",
-  "quote",
-  "syn 2.0.119",
-diff --git a/apps/mailcraft/Cargo.toml b/apps/mailcraft/Cargo.toml
-index 8375010..dadb69f 100644
---- a/apps/mailcraft/Cargo.toml
-+++ b/apps/mailcraft/Cargo.toml
-@@ -106,6 +106,10 @@ objc2 = { version = "0.6.4", default-features = false, features = ["std"] }
- objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std", "NSApplication", "NSResponder", "NSDockTile", "NSScreen", "objc2-core-foundation"] }
- objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSString", "NSArray", "NSEnumerator", "NSGeometry"] }
- muda = { version = "0.22", default-features = false }
-+# Emoji in colour, drawn by the system (`platform/color_emoji.rs`): safe wrappers over Core Text.
-+core-text = "21"
-+core-graphics = "0.24"
-+core-foundation = "0.10"
- # OpenGL, for a Mac whose graphics have no Metal (issue #373; `window/graphics.rs`): eframe's glow
- # renderer draws the window there. wgpu stays the renderer everywhere else.
- eframe = { workspace = true, features = ["glow"] }
 diff --git a/apps/mailcraft/src/desktop.rs b/apps/mailcraft/src/desktop.rs
-index bd269a4..5b1fbb3 100644
+index eccdabe..ca6100f 100644
 --- a/apps/mailcraft/src/desktop.rs
 +++ b/apps/mailcraft/src/desktop.rs
 @@ -6,13 +6,17 @@ use super::*;
@@ -77,7 +20,7 @@ index bd269a4..5b1fbb3 100644
  pub(crate) mod tray;
  pub(crate) mod ui_font;
  pub(super) mod video;
-@@ -330,6 +334,24 @@ impl Services for Desktop {
+@@ -339,6 +343,24 @@ impl Services for Desktop {
      fn tend_background(&mut self) {
          self.lanes.tend();
      }
@@ -553,15 +496,10 @@ index 0000000..657a236
 +    }
 +}
 diff --git a/apps/mailcraft/src/main.rs b/apps/mailcraft/src/main.rs
-index 2a9d767..d2fcb7d 100644
+index c791d09..0114d5f 100644
 --- a/apps/mailcraft/src/main.rs
 +++ b/apps/mailcraft/src/main.rs
-@@ -560,10 +560,14 @@ fn run(options: eframe::NativeOptions, started: Started) -> eframe::Result {
-             }
-             // The window's font (its Semibold too); PDFs embed the static faces they always have.
-             let ui_font = desktop::ui_font::ui_font();
-+            platform::color_emoji::install(&cc.egui_ctx);
-             mailcraft_ui_egui::theme::install_fonts(&cc.egui_ctx, &ui_font);
+@@ -564,6 +564,9 @@ fn run(options: eframe::NativeOptions, started: Started) -> eframe::Result {
              let (regular, bold) = system_fonts();
              // The computer's fonts, to write in (issue #166).
              mailcraft_ui_egui::mail_fonts::install(&cc.egui_ctx, std::sync::Arc::new(desktop::fonts::CatalogFonts::start()));
@@ -569,152 +507,21 @@ index 2a9d767..d2fcb7d 100644
 +                mailcraft_ui_egui::motion::set_drawn_by_processor(&cc.egui_ctx);
 +            }
              let gpu = cc.wgpu_render_state.as_ref().map(|rs| rs.device.clone());
+             let lost = cc.wgpu_render_state.as_ref().map(graphics::LostWatch::new);
              if let Some(server) = &instance {
-                 server.connect(&cc.egui_ctx);
-diff --git a/apps/mailcraft/src/platform.rs b/apps/mailcraft/src/platform.rs
-index a1bdddb..79f6b15 100644
---- a/apps/mailcraft/src/platform.rs
-+++ b/apps/mailcraft/src/platform.rs
-@@ -6,6 +6,7 @@
- pub(super) mod appearance;
- #[cfg(target_os = "macos")]
- pub(super) mod apple_events;
-+pub(super) mod color_emoji;
- #[cfg(any(target_os = "macos", test))]
- pub(super) mod notifications;
- pub(super) mod paper;
-diff --git a/apps/mailcraft/src/platform/color_emoji.rs b/apps/mailcraft/src/platform/color_emoji.rs
-new file mode 100644
-index 0000000..48c7363
---- /dev/null
-+++ b/apps/mailcraft/src/platform/color_emoji.rs
-@@ -0,0 +1,122 @@
-+//! Emoji in colour, with the system's own emoji font, as every other app shows them (the window's
-+//! fonts have black outlines of some alone): drawn by the system on macOS, from the font's file
-+//! elsewhere. Without one they stay as they were.
-+
-+/// Called before the window's fonts are installed.
-+#[cfg(not(target_os = "macos"))]
-+pub(crate) fn install(_ctx: &eframe::egui::Context) {
-+    #[cfg(windows)]
-+    let places = [crate::desktop::windows_fonts_dir().join("seguiemj.ttf")];
-+    // Debian and Ubuntu, Fedora (newer, older), Arch, openSUSE.
-+    #[cfg(not(windows))]
-+    let places = [
-+        "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf",
-+        "/usr/share/fonts/google-noto-color-emoji-fonts/Noto-COLRv1.ttf",
-+        "/usr/share/fonts/google-noto-emoji/NotoColorEmoji.ttf",
-+        "/usr/share/fonts/noto/NotoColorEmoji.ttf",
-+        "/usr/share/fonts/truetype/NotoColorEmoji.ttf",
-+    ]
-+    .map(std::path::PathBuf::from);
-+    if let Some((bytes, _)) = crate::desktop::fonts::first_readable(places.map(|p| (p, 0))) {
-+        mailcraft_ui_egui::theme::use_color_emoji(bytes);
-+    }
-+}
-+
-+#[cfg(target_os = "macos")]
-+pub(crate) fn install(ctx: &eframe::egui::Context) {
-+    use eframe::epaint::text::FontPriority;
-+    use eframe::epaint::text::GlyphRasterizer;
-+    let emoji = GlyphRasterizer::new("mailcraft::color_emoji", |asked| mac::draw(asked.cluster, asked.font_size_px));
-+    ctx.add_glyph_rasterizer(emoji.with_priority(FontPriority::Highest));
-+}
-+
-+#[cfg(target_os = "macos")]
-+mod mac {
-+    use core_foundation::attributed_string::CFMutableAttributedString;
-+    use core_foundation::base::{CFRange, TCFType};
-+    use core_foundation::string::CFString;
-+    use core_graphics::base::kCGImageAlphaPremultipliedLast;
-+    use core_graphics::color_space::CGColorSpace;
-+    use core_graphics::context::CGContext;
-+    use core_text::line::CTLine;
-+    use eframe::egui::{Color32, ColorImage, vec2};
-+    use eframe::epaint::text::{GlyphBitmap, RasterizedGlyph, has_emoji_presentation};
-+
-+    /// The largest an emoji is drawn, in pixels.
-+    const MOST: f32 = 200.0;
-+    /// Room around it: its edges are smoothed.
-+    const PAD: f64 = 1.0;
-+
-+    /// `cluster` (an emoji, a flag, a family of several) `size` pixels tall; `None` for what
-+    /// isn't an emoji, which the window's fonts draw.
-+    pub(super) fn draw(cluster: &str, size: f32) -> Option<RasterizedGlyph> {
-+        if !has_emoji_presentation(cluster) || !(1.0..=MOST).contains(&size) {
-+            return None;
-+        }
-+        let font = core_text::font::new_from_name("Apple Color Emoji", f64::from(size)).ok()?;
-+        let mut text = CFMutableAttributedString::new();
-+        text.replace_str(&CFString::new(cluster), CFRange::init(0, 0));
-+        let all = CFRange::init(0, text.char_len());
-+        // Core Text's name for a font (`kCTFontAttributeName`).
-+        text.set_attribute(all, CFString::from_static_string("NSFont").as_concrete_TypeRef(), &font);
-+        let line = CTLine::new_with_attributed_string(text.as_concrete_TypeRef());
-+        let bounds = line.get_typographic_bounds();
-+        let (w, h) = ((bounds.width + 2.0 * PAD).ceil(), (bounds.ascent.ceil() + bounds.descent.ceil() + 2.0 * PAD));
-+        if !(1.0..=4.0 * f64::from(MOST)).contains(&w) || !(1.0..=4.0 * f64::from(MOST)).contains(&h) {
-+            return None;
-+        }
-+        let (wide, tall) = (w as usize, h as usize);
-+        let mut on = CGContext::create_bitmap_context(
-+            None,
-+            wide,
-+            tall,
-+            8,
-+            wide.checked_mul(4)?,
-+            &CGColorSpace::create_device_rgb(),
-+            kCGImageAlphaPremultipliedLast,
-+        );
-+        // From the bottom up, the text's line at its descent.
-+        on.set_text_position(PAD, bounds.descent.ceil() + PAD);
-+        line.draw(&on);
-+        on.flush();
-+        let pixels: Vec<Color32> = on
-+            .data()
-+            .as_chunks::<4>()
-+            .0
-+            .iter()
-+            .take(wide.checked_mul(tall)?)
-+            .map(|[r, g, b, a]| Color32::from_rgba_premultiplied(*r, *g, *b, *a))
-+            .collect();
-+        // One the font hasn't: nothing drawn.
-+        if pixels.len() != wide.checked_mul(tall)? || pixels.iter().all(|p| p.a() == 0) {
-+            return None;
-+        }
-+        Some(RasterizedGlyph {
-+            bitmap: GlyphBitmap {
-+                image: ColorImage::new([wide, tall], pixels),
-+                offset_px: vec2(-PAD as f32, -(bounds.ascent.ceil() + PAD) as f32),
-+                is_color: true,
-+            },
-+            advance_px: bounds.width as f32,
-+        })
-+    }
-+
-+    #[cfg(test)]
-+    mod tests {
-+        use super::*;
-+
-+        #[test]
-+        fn emoji_are_drawn_in_colour_and_letters_left_to_the_fonts() {
-+            for emoji in ["😊", "❤\u{FE0F}", "👍🏽", "🇹🇷", "👨‍👩‍👧"] {
-+                let drawn = draw(emoji, 28.0).unwrap_or_else(|| panic!("{emoji}"));
-+                assert!(drawn.bitmap.is_color && (20.0..60.0).contains(&drawn.advance_px), "{emoji}: {}", drawn.advance_px);
-+                let coloured = drawn.bitmap.image.pixels.iter().any(|p| p.a() > 200 && p.r().abs_diff(p.b()) > 60);
-+                assert!(coloured, "{emoji}");
-+            }
-+            for text in ["a", "ş", "1", "…", ""] {
-+                assert!(draw(text, 28.0).is_none(), "{text}");
-+            }
-+            assert!(draw("😊", 0.0).is_none() && draw("😊", f32::NAN).is_none() && draw("😊", 5000.0).is_none());
-+        }
-+    }
-+}
 diff --git a/apps/mailcraft/src/self_update.rs b/apps/mailcraft/src/self_update.rs
-index d550245..a97ae3d 100644
+index d550245..b592478 100644
 --- a/apps/mailcraft/src/self_update.rs
 +++ b/apps/mailcraft/src/self_update.rs
+@@ -147,7 +147,7 @@ impl Kind {
+         match self {
+             Kind::Msi(_) => format!("-windows-{arch}.msi"),
+             Kind::Portable(_) => format!("-windows-{arch}-portable.zip"),
+-            Kind::MacApp(_) => "-macos-universal.dmg".into(),
++            Kind::MacApp(_) => updates::MAC_FILE.into(),
+             Kind::AppImage(_) => format!("-linux-{}.AppImage", unix_arch()),
+             Kind::Package(Package::Deb, _) => format!("-linux-{}.deb", unix_arch()),
+             Kind::Package(Package::Rpm, _) => format!("-linux-{}.rpm", unix_arch()),
 @@ -208,7 +208,10 @@ fn detect_at(exe: &Path, env: &dyn Fn(&str) -> Option<PathBuf>) -> Option<Kind>
          }
          // The MSI installs into Program Files\MailCraft (packaging/windows/mailcraft.wxs).
@@ -748,11 +555,34 @@ index 11d5944..268e757 100644
      };
      out.is_ok_and(|o| o.status.success() && (kind == Package::Rpm || String::from_utf8_lossy(&o.stdout).trim() == "installed"))
  }
+diff --git a/apps/mailcraft/src/self_update/install.rs b/apps/mailcraft/src/self_update/install.rs
+index 0219106..364bcb5 100644
+--- a/apps/mailcraft/src/self_update/install.rs
++++ b/apps/mailcraft/src/self_update/install.rs
+@@ -98,6 +98,9 @@ pub(super) fn portable_step(zip: &Path, dir: &Path) -> String {
+     )
+ }
+ 
++/// The app's name in the disk image a release has for a Mac.
++const IN_DMG: &str = if option_env!("MAILCRAFT_REPO").is_some() { "MailCraft Çeviri.app" } else { "MailCraft.app" };
++
+ /// The shell step copying `MailCraft.app` out of the DMG in place of `bundle`. Only a whole copy
+ /// takes its place (a failed or partial one, or one left by an earlier try, never does), and if
+ /// the new one can't be moved in, the old one goes back. A disk image the system is still busy
+@@ -109,7 +112,7 @@ pub(super) fn mac_step(dmg: &Path, bundle: &Path) -> String {
+     format!(
+         "rm -rf {b}.new; put=0; att() {{ for w in 1 2 4 8 16 32 0; do hdiutil attach -nobrowse -readonly -mountpoint \"$1\" {d} >/dev/null && return 0; \
+          [ $w -eq 0 ] && return 1; sleep $w; done; }}; m=$(mktemp -d) && att \"$m\" && \
+-         {{ ditto \"$m/MailCraft.app\" {b}.new; ok=$?; hdiutil detach \"$m\" >/dev/null 2>&1; \
++         {{ ditto \"$m/{IN_DMG}\" {b}.new; ok=$?; hdiutil detach \"$m\" >/dev/null 2>&1; \
+          [ $ok -eq 0 ] && rm -rf {b}.old && mv {b} {b}.old && {{ mv {b}.new {b} && put=1 || mv {b}.old {b}; }}; }}; \
+          rm -rf {b}.new {b}.old; [ $put -eq 1 ] && rm -f {d}"
+     )
 diff --git a/crates/net/src/updates.rs b/crates/net/src/updates.rs
-index c563c4a..2fd1e63 100644
+index c563c4a..c71816c 100644
 --- a/crates/net/src/updates.rs
 +++ b/crates/net/src/updates.rs
-@@ -21,8 +21,13 @@ mod download;
+@@ -21,8 +21,19 @@ mod download;
  pub mod signed;
  pub use download::{Progress, content_range, download_installer, file_name, part_path, sha256_file};
  
@@ -765,14 +595,48 @@ index c563c4a..2fd1e63 100644
 +    Some(repo) => repo,
 +    None => "ZIDAN44/mailcraft",
 +};
++
++/// How a release names its file for a Mac: MailCraft Çeviri's is for Apple silicon alone.
++pub const MAC_FILE: &str = match option_env!("MAILCRAFT_REPO") {
++    Some(_) => "-macos-arm64.dmg",
++    None => "-macos-universal.dmg",
++};
  
  /// Where releases are listed and their files come from: MailCraft's GitHub releases, or a copy of
  /// them served on this computer, for trying the updater out (debug builds only, see
+@@ -267,7 +278,7 @@ fn asset_suffix_for(portable: bool) -> Option<&'static str> {
+             (false, ..) => "-windows-x64.msi",
+         })
+     } else if cfg!(target_os = "macos") {
+-        Some("-macos-universal.dmg")
++        Some(MAC_FILE)
+     } else {
+         None
+     }
+diff --git a/crates/net/src/updates/signed.rs b/crates/net/src/updates/signed.rs
+index c6c3e87..a7050b5 100644
+--- a/crates/net/src/updates/signed.rs
++++ b/crates/net/src/updates/signed.rs
+@@ -28,7 +28,13 @@ use crate::{NetError, Result};
+ /// signed or that version won't install it (versions before it hold a download to its SHA-256
+ /// alone). Two may be listed while one key takes over from another. How the key was made and how
+ /// releases are signed with it: `docs/updates.md`.
+-pub const KEYS: &[&str] = &[
++/// A build of MailCraft with additions, published on a page of its own (`updates::REPO`), takes
++/// only what that page's own key signed: `MAILCRAFT_UPDATE_PUBKEY`, as it's built.
++pub const KEYS: &[&str] = match option_env!("MAILCRAFT_UPDATE_PUBKEY") {
++    Some(key) => &[key],
++    None => PROJECT_KEYS,
++};
++const PROJECT_KEYS: &[&str] = &[
+     // The project's key (made 2026-11-27); its secret half is the release workflow's
+     // `MAILCRAFT_UPDATE_KEY`.
+     "RWQ8EKag3Naj3gC0lqpZDefK16t00l/3VO185Ey2T3i/gvy8TRqbJnye",
 diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
-index ef44a5a..322c41c 100644
+index a4c8e53..5d10d67 100644
 --- a/crates/ui-egui/src/app.rs
 +++ b/crates/ui-egui/src/app.rs
-@@ -56,6 +56,9 @@ impl MailApp {
+@@ -57,6 +57,9 @@ impl MailApp {
      pub fn new(session: Session, backend: Box<dyn Backend>, mut services: Box<dyn Services>) -> MailApp {
          let seen = session.notices.len();
          let has_files = !services.downloads();
@@ -781,8 +645,8 @@ index ef44a5a..322c41c 100644
 +        let models = crate::reading::translate::models::Downloads::new(services.as_ref());
          let keeps_running = services.keeps_running();
          let at_sign_in = services.starts_at_sign_in();
-         let (data_folder, pending_move) = (services.data_folder(), services.pending_data_move());
-@@ -89,6 +92,9 @@ impl MailApp {
+         let mail_app = services.is_mail_app();
+@@ -91,6 +94,9 @@ impl MailApp {
              .collect();
          let ui = UiState {
              has_files,
@@ -791,12 +655,12 @@ index ef44a5a..322c41c 100644
 +            models,
              keeps_running,
              at_sign_in,
-             data_folder,
+             mail_app,
 diff --git a/crates/ui-egui/src/app/actions.rs b/crates/ui-egui/src/app/actions.rs
-index 9b9f5f4..f91efa4 100644
+index 326a497..19fbb42 100644
 --- a/crates/ui-egui/src/app/actions.rs
 +++ b/crates/ui-egui/src/app/actions.rs
-@@ -211,6 +211,12 @@ pub enum Action {
+@@ -224,6 +224,12 @@ pub enum Action {
      /// Show one message formatted (true) or as plain text, whatever the setting for all mail
      /// says (that stays as it is).
      ShowFormatted(MessageKey, bool),
@@ -809,9 +673,9 @@ index 9b9f5f4..f91efa4 100644
      /// Forget a move asked for.
      CancelDataMove,
  }
-@@ -381,6 +387,27 @@ impl MailApp {
-                 Err(e) => self.session.notice(tf!("Starting MailCraft at sign-in couldn't be changed: {error}", error = e), true),
-             },
+@@ -438,6 +444,27 @@ impl MailApp {
+                 self.ui.mail_app = self.services.is_mail_app();
+             }
              Action::ShowFormatted(key, on) => self.ui.shown_as.set(&key, on, self.session.prefs.show_html),
 +            Action::Translate(key, mut source) => {
 +                if !self.ui.translations.show_again(&key)
@@ -838,10 +702,10 @@ index 9b9f5f4..f91efa4 100644
                  if !self.session.org.language.as_ref().is_some_and(|g| g.locked) {
                      self.ui.language = l;
 diff --git a/crates/ui-egui/src/app/state.rs b/crates/ui-egui/src/app/state.rs
-index a5709b8..962e0b5 100644
+index 5ed67ee..51c6826 100644
 --- a/crates/ui-egui/src/app/state.rs
 +++ b/crates/ui-egui/src/app/state.rs
-@@ -147,6 +147,14 @@ pub struct UiState {
+@@ -152,6 +152,14 @@ pub struct UiState {
      pub(crate) attachment_shown: Option<reading::ShownAttachment>,
      /// The messages shown formatted or as plain text for themselves, not by the setting.
      pub(crate) shown_as: reading::body::ShownAs,
@@ -857,7 +721,7 @@ index a5709b8..962e0b5 100644
      /// is out, as a double-click only opens the file (a click's preview showed behind it).
      pub attachment_click: Option<(MessageKey, usize, f64)>,
 diff --git a/crates/ui-egui/src/app/windows.rs b/crates/ui-egui/src/app/windows.rs
-index 2fd6316..8229550 100644
+index 9d02986..604abd0 100644
 --- a/crates/ui-egui/src/app/windows.rs
 +++ b/crates/ui-egui/src/app/windows.rs
 @@ -34,6 +34,8 @@ impl MailApp {
@@ -870,13 +734,13 @@ index 2fd6316..8229550 100644
              self.ui.dialog_for = None;
          }
 diff --git a/crates/ui-egui/src/i18n/ar.tsv b/crates/ui-egui/src/i18n/ar.tsv
-index 19761c0..8fa7cab 100644
+index cfa3ccf..02b6076 100644
 --- a/crates/ui-egui/src/i18n/ar.tsv
 +++ b/crates/ui-egui/src/i18n/ar.tsv
-@@ -2429,3 +2429,27 @@ count	occurrences	مرات
- 	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	لم يُجب أحد الخوادم كما هو متوقع. تحقق من الإعدادات، أو تابع على أي حال: يواصل MailCraft محاولة الاتصال.
- 	Add anyway	إضافة على أي حال
- 	Save anyway	حفظ على أي حال
+@@ -2892,3 +2892,27 @@ count	occurrences	مرات
+ 	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	جلب بريده مفتاحًا آخر غير الذي استوردته، {fingerprint}: لا يُستخدم إلا بعد أن تؤكده.
+ 	Checking OpenPGP keys	جارٍ فحص مفاتيح OpenPGP
+ 	Importing your OpenPGP key	جارٍ استيراد مفتاح OpenPGP الخاص بك
 +	Translate	ترجمة
 +	Translating…	جارٍ الترجمة…
 +	Translated from {language}	مترجمة من: {language}
@@ -902,13 +766,13 @@ index 19761c0..8fa7cab 100644
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	هذا MailCraft Çeviri، وليس إصدارًا رسميًا من MailCraft: إنه MailCraft من Zinadin Zidan والمساهمين في MailCraft، مع إضافة الترجمة والإملاء والرموز التعبيرية. يُرجى الإبلاغ عن مشكلات هذه النسخة في صفحتها الخاصة.
 +	This copy's page	صفحة MailCraft Çeviri
 diff --git a/crates/ui-egui/src/i18n/de.tsv b/crates/ui-egui/src/i18n/de.tsv
-index 2d71625..1c6433e 100644
+index a3aecb8..e846cd6 100644
 --- a/crates/ui-egui/src/i18n/de.tsv
 +++ b/crates/ui-egui/src/i18n/de.tsv
-@@ -2425,3 +2425,27 @@ count	occurrences	Terminen
- 	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	Ein Server hat nicht wie erwartet geantwortet. Prüfen Sie die Einstellungen oder fahren Sie trotzdem fort: MailCraft versucht weiter, eine Verbindung herzustellen.
- 	Add anyway	Trotzdem hinzufügen
- 	Save anyway	Trotzdem speichern
+@@ -2888,3 +2888,27 @@ count	occurrences	Terminen
+ 	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	Seine Mail brachte einen anderen Schlüssel als den, den Sie importiert haben, {fingerprint}: Er wird erst verwendet, wenn Sie ihn bestätigen.
+ 	Checking OpenPGP keys	OpenPGP-Schlüssel werden geprüft
+ 	Importing your OpenPGP key	Ihr OpenPGP-Schlüssel wird importiert
 +	Translate	Übersetzen
 +	Translating…	Wird übersetzt…
 +	Translated from {language}	Übersetzt aus: {language}
@@ -934,13 +798,13 @@ index 2d71625..1c6433e 100644
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Das ist MailCraft Çeviri, keine offizielle MailCraft-Version: MailCraft von Zinadin Zidan und den MailCraft-Mitwirkenden, ergänzt um Übersetzung, Diktat und Emojis. Bitte melden Sie Probleme mit dieser Kopie auf ihrer eigenen Seite.
 +	This copy's page	Seite von MailCraft Çeviri
 diff --git a/crates/ui-egui/src/i18n/es.tsv b/crates/ui-egui/src/i18n/es.tsv
-index 169ea62..1c2d045 100644
+index 8715679..6869899 100644
 --- a/crates/ui-egui/src/i18n/es.tsv
 +++ b/crates/ui-egui/src/i18n/es.tsv
-@@ -2425,3 +2425,27 @@ count	occurrences	repeticiones
- 	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	Un servidor no respondió como se esperaba. Revise la configuración o continúe de todos modos: MailCraft seguirá intentando conectarse.
- 	Add anyway	Agregar de todos modos
- 	Save anyway	Guardar de todos modos
+@@ -2888,3 +2888,27 @@ count	occurrences	repeticiones
+ 	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	Su correo trajo otra clave distinta de la que importó, {fingerprint}: solo se usa cuando la confirme.
+ 	Checking OpenPGP keys	Comprobando claves OpenPGP
+ 	Importing your OpenPGP key	Importando su clave OpenPGP
 +	Translate	Traducir
 +	Translating…	Traduciendo…
 +	Translated from {language}	Traducido de: {language}
@@ -966,13 +830,13 @@ index 169ea62..1c2d045 100644
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Esto es MailCraft Çeviri, no una versión oficial de MailCraft: MailCraft, de Zinadin Zidan y los colaboradores de MailCraft, con traducción, dictado y emojis añadidos. Informe de los problemas de esta copia en su propia página.
 +	This copy's page	Página de MailCraft Çeviri
 diff --git a/crates/ui-egui/src/i18n/fr.tsv b/crates/ui-egui/src/i18n/fr.tsv
-index 2f73f34..a9c24c3 100644
+index a4616ea..78455c1 100644
 --- a/crates/ui-egui/src/i18n/fr.tsv
 +++ b/crates/ui-egui/src/i18n/fr.tsv
-@@ -2425,3 +2425,27 @@ count	occurrences	occurrences
- 	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	Un serveur n'a pas répondu comme prévu. Vérifiez les paramètres, ou continuez quand même : MailCraft continue d'essayer de se connecter.
- 	Add anyway	Ajouter quand même
- 	Save anyway	Enregistrer quand même
+@@ -2888,3 +2888,27 @@ count	occurrences	occurrences
+ 	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	Son courrier a apporté une autre clé que celle que vous avez importée, {fingerprint} : elle n'est utilisée qu'une fois que vous la confirmez.
+ 	Checking OpenPGP keys	Vérification des clés OpenPGP
+ 	Importing your OpenPGP key	Importation de votre clé OpenPGP
 +	Translate	Traduire
 +	Translating…	Traduction en cours…
 +	Translated from {language}	Traduit depuis : {language}
@@ -998,13 +862,13 @@ index 2f73f34..a9c24c3 100644
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Ceci est MailCraft Çeviri, et non une version officielle de MailCraft : MailCraft, de Zinadin Zidan et des contributeurs de MailCraft, avec la traduction, la dictée et les emojis en plus. Signalez les problèmes de cette copie sur sa propre page.
 +	This copy's page	Page de MailCraft Çeviri
 diff --git a/crates/ui-egui/src/i18n/he.tsv b/crates/ui-egui/src/i18n/he.tsv
-index 53d4f54..b014ccb 100644
+index 52dd92c..ec16c3a 100644
 --- a/crates/ui-egui/src/i18n/he.tsv
 +++ b/crates/ui-egui/src/i18n/he.tsv
-@@ -2420,3 +2420,27 @@ count	occurrences	פעמים
- 	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	שרת לא ענה כמצופה. בדקו את ההגדרות, או המשיכו בכל זאת: MailCraft ימשיך לנסות להתחבר.
- 	Add anyway	הוסף בכל זאת
- 	Save anyway	שמור בכל זאת
+@@ -2883,3 +2883,27 @@ count	occurrences	פעמים
+ 	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	הדואר שלהם הביא מפתח אחר מזה שייבאתם, {fingerprint}: הוא ישמש רק אחרי שתאשרו אותו.
+ 	Checking OpenPGP keys	בודק מפתחות OpenPGP
+ 	Importing your OpenPGP key	מייבא את מפתח ה-OpenPGP שלך
 +	Translate	תרגום
 +	Translating…	מתרגם…
 +	Translated from {language}	תורגם מ: {language}
@@ -1030,13 +894,13 @@ index 53d4f54..b014ccb 100644
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	זהו MailCraft Çeviri, ולא גרסה רשמית של MailCraft: ‏MailCraft מאת Zinadin Zidan ותורמי MailCraft, בתוספת תרגום, הכתבה ואמוג'י. נא לדווח על בעיות בעותק הזה בדף שלו.
 +	This copy's page	הדף של MailCraft Çeviri
 diff --git a/crates/ui-egui/src/i18n/hu.tsv b/crates/ui-egui/src/i18n/hu.tsv
-index 12a61c8..ea7e312 100644
+index af6ab7d..12e392e 100644
 --- a/crates/ui-egui/src/i18n/hu.tsv
 +++ b/crates/ui-egui/src/i18n/hu.tsv
-@@ -2425,3 +2425,27 @@ count	occurrences	előfordulás
- 	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	Egy kiszolgáló nem a várt módon válaszolt. Ellenőrizze a beállításokat, vagy folytassa mégis: a MailCraft tovább próbál kapcsolódni.
- 	Add anyway	Hozzáadás mégis
- 	Save anyway	Mentés mégis
+@@ -2888,3 +2888,27 @@ count	occurrences	előfordulás
+ 	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	A levele más kulcsot hozott, mint amit importált, {fingerprint}: csak akkor használja, ha megerősíti.
+ 	Checking OpenPGP keys	OpenPGP-kulcsok ellenőrzése
+ 	Importing your OpenPGP key	Az OpenPGP-kulcs importálása
 +	Translate	Fordítás
 +	Translating…	Fordítás folyamatban…
 +	Translated from {language}	Fordítás erről a nyelvről: {language}
@@ -1062,13 +926,13 @@ index 12a61c8..ea7e312 100644
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Ez a MailCraft Çeviri, nem hivatalos MailCraft-kiadás: Zinadin Zidan és a MailCraft közreműködőinek MailCraftja, fordítással, diktálással és emojikkal kiegészítve. A példány hibáit a saját oldalán jelentse.
 +	This copy's page	A MailCraft Çeviri oldala
 diff --git a/crates/ui-egui/src/i18n/it.tsv b/crates/ui-egui/src/i18n/it.tsv
-index 75ef4c7..8fb2fc1 100644
+index c389abe..3e566aa 100644
 --- a/crates/ui-egui/src/i18n/it.tsv
 +++ b/crates/ui-egui/src/i18n/it.tsv
-@@ -2424,3 +2424,27 @@ count	occurrences	ripetizioni
- 	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	Un server non ha risposto come previsto. Controlla le impostazioni o continua comunque: MailCraft continua a provare a connettersi.
- 	Add anyway	Aggiungi comunque
- 	Save anyway	Salva comunque
+@@ -2887,3 +2887,27 @@ count	occurrences	ripetizioni
+ 	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	La sua posta ha portato una chiave diversa da quella che hai importato, {fingerprint}: viene usata solo quando la confermi.
+ 	Checking OpenPGP keys	Verifica delle chiavi OpenPGP
+ 	Importing your OpenPGP key	Importazione della tua chiave OpenPGP
 +	Translate	Traduci
 +	Translating…	Traduzione in corso…
 +	Translated from {language}	Tradotto da: {language}
@@ -1094,13 +958,13 @@ index 75ef4c7..8fb2fc1 100644
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Questo è MailCraft Çeviri, non una versione ufficiale di MailCraft: MailCraft di Zinadin Zidan e dei collaboratori di MailCraft, con l'aggiunta di traduzione, dettatura ed emoji. Segnala i problemi di questa copia sulla sua pagina.
 +	This copy's page	Pagina di MailCraft Çeviri
 diff --git a/crates/ui-egui/src/i18n/ja.tsv b/crates/ui-egui/src/i18n/ja.tsv
-index 80608ac..2611877 100644
+index 2b59af8..d747fd3 100644
 --- a/crates/ui-egui/src/i18n/ja.tsv
 +++ b/crates/ui-egui/src/i18n/ja.tsv
-@@ -2421,3 +2421,27 @@ count	occurrences	回
- 	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	サーバーが想定どおりに応答しませんでした。設定を確認するか、このまま続行してください。MailCraft は接続を試み続けます。
- 	Add anyway	このまま追加
- 	Save anyway	このまま保存
+@@ -2884,3 +2884,27 @@ count	occurrences	回
+ 	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	このメールは、インポート済みの鍵とは別の鍵 {fingerprint} を届けました。確認するまで使われません。
+ 	Checking OpenPGP keys	OpenPGP 鍵を確認しています
+ 	Importing your OpenPGP key	OpenPGP 鍵をインポートしています
 +	Translate	翻訳
 +	Translating…	翻訳しています…
 +	Translated from {language}	翻訳元の言語: {language}
@@ -1126,13 +990,13 @@ index 80608ac..2611877 100644
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	これは MailCraft Çeviri で、MailCraft の公式リリースではありません。Zinadin Zidan と MailCraft の貢献者による MailCraft に、翻訳、音声入力、絵文字を追加したものです。このコピーの問題は専用ページで報告してください。
 +	This copy's page	MailCraft Çeviri のページ
 diff --git a/crates/ui-egui/src/i18n/ko.tsv b/crates/ui-egui/src/i18n/ko.tsv
-index 23d06f4..ebb4617 100644
+index 30f2e56..fffce27 100644
 --- a/crates/ui-egui/src/i18n/ko.tsv
 +++ b/crates/ui-egui/src/i18n/ko.tsv
-@@ -2424,3 +2424,27 @@ count	occurrences	회
- 	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	서버가 예상대로 응답하지 않았습니다. 설정을 확인하거나 그대로 계속하세요. MailCraft가 계속 연결을 시도합니다.
- 	Add anyway	그래도 추가
- 	Save anyway	그래도 저장
+@@ -2887,3 +2887,27 @@ count	occurrences	회
+ 	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	메일에 가져온 키와 다른 키 {fingerprint}가 함께 왔습니다. 확인해야만 사용됩니다.
+ 	Checking OpenPGP keys	OpenPGP 키 확인 중
+ 	Importing your OpenPGP key	OpenPGP 키 가져오는 중
 +	Translate	번역
 +	Translating…	번역 중…
 +	Translated from {language}	번역한 언어: {language}
@@ -1158,13 +1022,13 @@ index 23d06f4..ebb4617 100644
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	이 프로그램은 MailCraft Çeviri이며 MailCraft의 공식 릴리스가 아닙니다. Zinadin Zidan과 MailCraft 기여자들이 만든 MailCraft에 번역, 받아쓰기, 이모지를 추가한 것입니다. 이 사본의 문제는 전용 페이지에 알려 주세요.
 +	This copy's page	MailCraft Çeviri 페이지
 diff --git a/crates/ui-egui/src/i18n/nl.tsv b/crates/ui-egui/src/i18n/nl.tsv
-index b1d2514..943e3fc 100644
+index ac48ebd..71b85b8 100644
 --- a/crates/ui-egui/src/i18n/nl.tsv
 +++ b/crates/ui-egui/src/i18n/nl.tsv
-@@ -2420,3 +2420,27 @@ count	occurrences	keer
- 	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	Een server antwoordde niet zoals verwacht. Controleer de instellingen, of ga toch door: MailCraft blijft proberen verbinding te maken.
- 	Add anyway	Toch toevoegen
- 	Save anyway	Toch opslaan
+@@ -2883,3 +2883,27 @@ count	occurrences	keer
+ 	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	Hun mail bracht een andere sleutel dan die je hebt geïmporteerd, {fingerprint}: die wordt pas gebruikt als je hem bevestigt.
+ 	Checking OpenPGP keys	OpenPGP-sleutels controleren
+ 	Importing your OpenPGP key	Je OpenPGP-sleutel importeren
 +	Translate	Vertalen
 +	Translating…	Bezig met vertalen…
 +	Translated from {language}	Vertaald uit: {language}
@@ -1190,13 +1054,13 @@ index b1d2514..943e3fc 100644
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Dit is MailCraft Çeviri, geen officiële MailCraft-versie: MailCraft van Zinadin Zidan en de MailCraft-bijdragers, met vertalen, dicteren en emoji toegevoegd. Meld problemen met dit exemplaar op de eigen pagina ervan.
 +	This copy's page	Pagina van MailCraft Çeviri
 diff --git a/crates/ui-egui/src/i18n/pl.tsv b/crates/ui-egui/src/i18n/pl.tsv
-index 5e27352..cdf3f05 100644
+index 624a427..2ea21f0 100644
 --- a/crates/ui-egui/src/i18n/pl.tsv
 +++ b/crates/ui-egui/src/i18n/pl.tsv
-@@ -2438,3 +2438,27 @@ count	occurrences	wystąpieniach
- 	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	Serwer nie odpowiedział zgodnie z oczekiwaniami. Sprawdź ustawienia lub kontynuuj mimo to: MailCraft będzie dalej próbować się połączyć.
- 	Add anyway	Dodaj mimo to
- 	Save anyway	Zapisz mimo to
+@@ -2901,3 +2901,27 @@ count	occurrences	wystąpieniach
+ 	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	Ich poczta przyniosła inny klucz niż ten, który zaimportowano, {fingerprint}: zostanie użyty dopiero po potwierdzeniu.
+ 	Checking OpenPGP keys	Sprawdzanie kluczy OpenPGP
+ 	Importing your OpenPGP key	Importowanie Twojego klucza OpenPGP
 +	Translate	Przetłumacz
 +	Translating…	Tłumaczenie…
 +	Translated from {language}	Przetłumaczono z języka: {language}
@@ -1222,13 +1086,13 @@ index 5e27352..cdf3f05 100644
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	To jest MailCraft Çeviri, a nie oficjalne wydanie MailCraft: MailCraft autorstwa Zinadina Zidana i współtwórców MailCraft, z dodanym tłumaczeniem, dyktowaniem i emoji. Problemy z tą kopią zgłaszaj na jej własnej stronie.
 +	This copy's page	Strona MailCraft Çeviri
 diff --git a/crates/ui-egui/src/i18n/pt-br.tsv b/crates/ui-egui/src/i18n/pt-br.tsv
-index 50b4266..5152e5b 100644
+index 360711d..dfa1287 100644
 --- a/crates/ui-egui/src/i18n/pt-br.tsv
 +++ b/crates/ui-egui/src/i18n/pt-br.tsv
-@@ -2425,3 +2425,27 @@ count	occurrences	ocorrências
- 	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	Um servidor não respondeu como esperado. Verifique as configurações ou continue mesmo assim: o MailCraft continua tentando se conectar.
- 	Add anyway	Adicionar mesmo assim
- 	Save anyway	Salvar mesmo assim
+@@ -2888,3 +2888,27 @@ count	occurrences	ocorrências
+ 	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	O e-mail trouxe outra chave que não a que você importou, {fingerprint}: ela só é usada depois que você a confirmar.
+ 	Checking OpenPGP keys	Verificando chaves OpenPGP
+ 	Importing your OpenPGP key	Importando sua chave OpenPGP
 +	Translate	Traduzir
 +	Translating…	Traduzindo…
 +	Translated from {language}	Traduzido de: {language}
@@ -1254,13 +1118,13 @@ index 50b4266..5152e5b 100644
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Este é o MailCraft Çeviri, não uma versão oficial do MailCraft: o MailCraft de Zinadin Zidan e dos colaboradores do MailCraft, com tradução, ditado e emojis adicionados. Relate problemas desta cópia na página dela.
 +	This copy's page	Página do MailCraft Çeviri
 diff --git a/crates/ui-egui/src/i18n/ro.tsv b/crates/ui-egui/src/i18n/ro.tsv
-index f31022e..1778af8 100644
+index eefec96..181af27 100644
 --- a/crates/ui-egui/src/i18n/ro.tsv
 +++ b/crates/ui-egui/src/i18n/ro.tsv
-@@ -2424,3 +2424,27 @@ count	occurrences	apariții
- 	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	Un server nu a răspuns cum era de așteptat. Verificați setările sau continuați oricum: MailCraft încearcă în continuare să se conecteze.
- 	Add anyway	Adăugați oricum
- 	Save anyway	Salvați oricum
+@@ -2887,3 +2887,27 @@ count	occurrences	apariții
+ 	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	Mesajele lor au adus o altă cheie decât cea pe care ați importat-o, {fingerprint}: este folosită doar după ce o confirmați.
+ 	Checking OpenPGP keys	Se verifică cheile OpenPGP
+ 	Importing your OpenPGP key	Se importă cheia dvs. OpenPGP
 +	Translate	Traduceți
 +	Translating…	Se traduce…
 +	Translated from {language}	Tradus din: {language}
@@ -1286,13 +1150,13 @@ index f31022e..1778af8 100644
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Acesta este MailCraft Çeviri, nu o versiune oficială MailCraft: MailCraft de Zinadin Zidan și colaboratorii MailCraft, cu traducere, dictare și emoji adăugate. Raportați problemele acestei copii pe pagina ei.
 +	This copy's page	Pagina MailCraft Çeviri
 diff --git a/crates/ui-egui/src/i18n/ru.tsv b/crates/ui-egui/src/i18n/ru.tsv
-index feefe84..ae758a1 100644
+index 95fb2f5..87d3c6b 100644
 --- a/crates/ui-egui/src/i18n/ru.tsv
 +++ b/crates/ui-egui/src/i18n/ru.tsv
-@@ -2438,3 +2438,27 @@ count	occurrences	повторений
- 	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	Сервер ответил не так, как ожидалось. Проверьте параметры или продолжите всё равно: MailCraft будет и дальше пытаться подключиться.
- 	Add anyway	Всё равно добавить
- 	Save anyway	Всё равно сохранить
+@@ -2901,3 +2901,27 @@ count	occurrences	повторений
+ 	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	Его письма принесли другой ключ, не тот, что вы импортировали: {fingerprint}. Он будет использоваться только после подтверждения.
+ 	Checking OpenPGP keys	Проверка ключей OpenPGP
+ 	Importing your OpenPGP key	Импорт вашего ключа OpenPGP
 +	Translate	Перевести
 +	Translating…	Перевод…
 +	Translated from {language}	Переведено с языка: {language}
@@ -1318,13 +1182,13 @@ index feefe84..ae758a1 100644
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Это MailCraft Çeviri, а не официальный выпуск MailCraft: MailCraft от Zinadin Zidan и участников проекта MailCraft с добавленными переводом, диктовкой и эмодзи. О проблемах этой копии сообщайте на её собственной странице.
 +	This copy's page	Страница MailCraft Çeviri
 diff --git a/crates/ui-egui/src/i18n/sk.tsv b/crates/ui-egui/src/i18n/sk.tsv
-index f1180eb..2b25b0e 100644
+index 6416391..8f4e6da 100644
 --- a/crates/ui-egui/src/i18n/sk.tsv
 +++ b/crates/ui-egui/src/i18n/sk.tsv
-@@ -2439,3 +2439,27 @@ count	occurrences	opakovaní
- 	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	Server neodpovedal podľa očakávania. Skontrolujte nastavenia alebo aj tak pokračujte: MailCraft sa bude ďalej pokúšať pripojiť.
- 	Add anyway	Aj tak pridať
- 	Save anyway	Aj tak uložiť
+@@ -2902,3 +2902,27 @@ count	occurrences	opakovaní
+ 	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	Ich pošta priniesla iný kľúč než ten, ktorý ste importovali, {fingerprint}: použije sa, až keď ho potvrdíte.
+ 	Checking OpenPGP keys	Kontrolujú sa kľúče OpenPGP
+ 	Importing your OpenPGP key	Importuje sa váš kľúč OpenPGP
 +	Translate	Preložiť
 +	Translating…	Prekladá sa…
 +	Translated from {language}	Preložené z jazyka: {language}
@@ -1350,13 +1214,13 @@ index f1180eb..2b25b0e 100644
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Toto je MailCraft Çeviri, nie oficiálne vydanie MailCraft: MailCraft od Zinadina Zidana a prispievateľov MailCraft s pridaným prekladom, diktovaním a emoji. Problémy s touto kópiou nahláste na jej vlastnej stránke.
 +	This copy's page	Stránka MailCraft Çeviri
 diff --git a/crates/ui-egui/src/i18n/tr.tsv b/crates/ui-egui/src/i18n/tr.tsv
-index b236c87..2a9dd70 100644
+index efb232f..fe64414 100644
 --- a/crates/ui-egui/src/i18n/tr.tsv
 +++ b/crates/ui-egui/src/i18n/tr.tsv
-@@ -2425,3 +2425,27 @@ count	occurrences	kez
- 	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	Bir sunucu beklendiği gibi yanıt vermedi. Ayarları denetleyin ya da yine de devam edin: MailCraft bağlanmayı denemeyi sürdürür.
- 	Add anyway	Yine de ekle
- 	Save anyway	Yine de kaydet
+@@ -2888,3 +2888,27 @@ count	occurrences	kez
+ 	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	Postaları içe aktardığınızdan başka bir anahtar getirdi, {fingerprint}: yalnızca siz onayladıktan sonra kullanılır.
+ 	Checking OpenPGP keys	OpenPGP anahtarları denetleniyor
+ 	Importing your OpenPGP key	OpenPGP anahtarınız içe aktarılıyor
 +	Translate	Çevir
 +	Translating…	Çevriliyor…
 +	Translated from {language}	{language} dilinden çevrildi
@@ -1382,13 +1246,13 @@ index b236c87..2a9dd70 100644
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Bu, MailCraft Çeviri'dir; MailCraft'ın resmî sürümü değildir. MailCraft, Zinadin Zidan ve MailCraft'a katkıda bulunanların eseridir; bu kopyaya çeviri, dikte ve emoji eklenmiştir. Bu kopyadaki sorunları lütfen kendi sayfasında bildirin.
 +	This copy's page	MailCraft Çeviri'nin sayfası
 diff --git a/crates/ui-egui/src/i18n/zh-hans.tsv b/crates/ui-egui/src/i18n/zh-hans.tsv
-index 3713c48..2f2e59e 100644
+index 4f5651d..2fd11a8 100644
 --- a/crates/ui-egui/src/i18n/zh-hans.tsv
 +++ b/crates/ui-egui/src/i18n/zh-hans.tsv
-@@ -2430,3 +2430,27 @@ count	occurrences	次
- 	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	某个服务器没有按预期应答。请检查设置，或仍然继续：MailCraft 会继续尝试连接。
- 	Add anyway	仍然添加
- 	Save anyway	仍然保存
+@@ -2893,3 +2893,27 @@ count	occurrences	次
+ 	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	其邮件带来了与你导入的不同的另一个密钥 {fingerprint}：只有在你确认后才会使用。
+ 	Checking OpenPGP keys	正在检查 OpenPGP 密钥
+ 	Importing your OpenPGP key	正在导入你的 OpenPGP 密钥
 +	Translate	翻译
 +	Translating…	正在翻译…
 +	Translated from {language}	翻译自：{language}
@@ -1414,13 +1278,13 @@ index 3713c48..2f2e59e 100644
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	这是 MailCraft Çeviri，不是 MailCraft 的官方版本：它是 Zinadin Zidan 和 MailCraft 贡献者开发的 MailCraft，另加了翻译、听写和表情符号。此副本的问题请在它自己的页面上报告。
 +	This copy's page	MailCraft Çeviri 的页面
 diff --git a/crates/ui-egui/src/i18n/zh-hant.tsv b/crates/ui-egui/src/i18n/zh-hant.tsv
-index 0504a41..78412bb 100644
+index 72fc02d..d40b28f 100644
 --- a/crates/ui-egui/src/i18n/zh-hant.tsv
 +++ b/crates/ui-egui/src/i18n/zh-hant.tsv
-@@ -2433,3 +2433,27 @@ count	occurrences	次
- 	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	某個伺服器沒有按預期回應。請檢查設定，或仍然繼續：MailCraft 會繼續嘗試連線。
- 	Add anyway	仍然新增
- 	Save anyway	仍然儲存
+@@ -2896,3 +2896,27 @@ count	occurrences	次
+ 	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	其郵件帶來了與你匯入的不同的另一個金鑰 {fingerprint}：只有在你確認後才會使用。
+ 	Checking OpenPGP keys	正在檢查 OpenPGP 金鑰
+ 	Importing your OpenPGP key	正在匯入你的 OpenPGP 金鑰
 +	Translate	翻譯
 +	Translating…	正在翻譯…
 +	Translated from {language}	翻譯自：{language}
@@ -1446,7 +1310,7 @@ index 0504a41..78412bb 100644
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	這是 MailCraft Çeviri，不是 MailCraft 的官方版本：它是 Zinadin Zidan 和 MailCraft 貢獻者開發的 MailCraft，另外加上翻譯、聽寫和表情符號。此副本的問題請在它自己的頁面上回報。
 +	This copy's page	MailCraft Çeviri 的頁面
 diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
-index d0edaee..9d0efbf 100644
+index 177ebbf..f2b1e55 100644
 --- a/crates/ui-egui/src/lib.rs
 +++ b/crates/ui-egui/src/lib.rs
 @@ -87,7 +87,10 @@ pub(crate) fn lock<T>(m: &std::sync::Mutex<T>) -> std::sync::MutexGuard<'_, T> {
@@ -1515,77 +1379,11 @@ index 8d5c970..48bdc5e 100644
  /// Turn motion on or off: egui's own (panels sliding, windows fading, smooth scrolling) too.
  pub fn set_enabled(ctx: &Context, on: bool) {
      if enabled(ctx) == on && ctx.global_style().animation_time == if on { NORMAL } else { 0.0 } {
-diff --git a/crates/ui-egui/src/look/theme.rs b/crates/ui-egui/src/look/theme.rs
-index 0fcb5c4..711c98f 100644
---- a/crates/ui-egui/src/look/theme.rs
-+++ b/crates/ui-egui/src/look/theme.rs
-@@ -488,6 +488,26 @@ pub fn install_fonts_with(ctx: &egui::Context, font: &UiFont, cjk: Vec<(Vec<u8>,
-     ctx.set_fonts(fonts);
- }
- 
-+/// The computer's own colour emoji font, when the app found one ([`use_color_emoji`]).
-+static COLOR_EMOJI: std::sync::OnceLock<Arc<FontData>> = std::sync::OnceLock::new();
-+
-+/// Emoji drawn with the computer's colour font, its file's `bytes`; called before the fonts are
-+/// installed, once.
-+pub fn use_color_emoji(bytes: Vec<u8>) {
-+    let _ = COLOR_EMOJI.set(Arc::new(FontData::from_owned(bytes)));
-+}
-+
-+/// `emoji` asked before the outlines of some emoji built into egui, which would otherwise draw
-+/// those in black and leave the rest in colour; after the fonts text is drawn with, as it has
-+/// digits of its own.
-+fn color_before_outlines(fonts: &mut FontDefinitions, emoji: Arc<FontData>) {
-+    fonts.font_data.insert("color-emoji".into(), emoji);
-+    for list in fonts.families.values_mut() {
-+        let at = list.iter().position(|n| n == "NotoEmoji-Regular" || n == "emoji-icon-font").unwrap_or(list.len());
-+        list.insert(at, "color-emoji".into());
-+    }
-+}
-+
- /// The fonts [`install_fonts_with`] installs.
- fn font_definitions(font: &UiFont, cjk: Vec<(Vec<u8>, u32)>, rtl: Option<RtlFont>) -> FontDefinitions {
-     let mut fonts = FontDefinitions::default();
-@@ -516,6 +536,9 @@ fn font_definitions(font: &UiFont, cjk: Vec<(Vec<u8>, u32)>, rtl: Option<RtlFont
-         }
-     }
-     add_craft_fallbacks(&mut fonts);
-+    if let Some(emoji) = COLOR_EMOJI.get() {
-+        color_before_outlines(&mut fonts, emoji.clone());
-+    }
-     // A variable font's three faces share its bytes, each at its weight.
-     let regular = font.regular.clone().map(FontData::from_owned);
-     let at = |data: &FontData, weight: f32| {
-diff --git a/crates/ui-egui/src/look/theme/tests.rs b/crates/ui-egui/src/look/theme/tests.rs
-index 75c0170..16edf57 100644
---- a/crates/ui-egui/src/look/theme/tests.rs
-+++ b/crates/ui-egui/src/look/theme/tests.rs
-@@ -150,6 +150,20 @@ fn chinese_japanese_and_korean_sit_on_the_line() {
-     }
- }
- 
-+/// The computer's colour emoji come before egui's black outlines, and after the text's fonts,
-+/// whose digits they'd draw too.
-+#[test]
-+fn colour_emoji_come_before_the_outlines() {
-+    let mut fonts = font_definitions(&UiFont::default(), Vec::new(), None);
-+    color_before_outlines(&mut fonts, Arc::new(FontData::from_static(&[0])));
-+    for (family, list) in &fonts.families {
-+        let at = |name: &str| list.iter().position(|n| n == name);
-+        let emoji = at("color-emoji").expect("in every family");
-+        assert!(emoji > 0, "{family:?}: {list:?}");
-+        assert!(at("NotoEmoji-Regular").is_some_and(|n| emoji < n), "{family:?}: {list:?}");
-+    }
-+}
-+
- /// Issue #41: a pale tint on a pale page is still a box (a newsletter's light yellow blocks
- /// on light grey, as Outlook shows them); the page's own colour, or one a shade off it, isn't.
- #[test]
 diff --git a/crates/ui-egui/src/panes/backstage.rs b/crates/ui-egui/src/panes/backstage.rs
-index d9bfb1f..341728e 100644
+index b06e246..29f0e7a 100644
 --- a/crates/ui-egui/src/panes/backstage.rs
 +++ b/crates/ui-egui/src/panes/backstage.rs
-@@ -15,6 +15,7 @@ use crate::{Action, Dialog, UiState, UpdateState, widgets};
+@@ -16,6 +16,7 @@ use crate::{Action, Dialog, UiState, UpdateState, widgets};
  
  mod backup;
  mod data_file;
@@ -1593,7 +1391,7 @@ index d9bfb1f..341728e 100644
  mod info;
  #[cfg(test)]
  pub(crate) use data_file::report_line;
-@@ -651,6 +652,7 @@ fn about(
+@@ -656,6 +657,7 @@ fn about(
              ui.label(RichText::new(tl!("Free and open source · MIT OR Apache-2.0")).color(t.dim));
          });
      });
@@ -1637,10 +1435,10 @@ index 0000000..c849bdf
 +    }
 +}
 diff --git a/crates/ui-egui/src/reading.rs b/crates/ui-egui/src/reading.rs
-index 9005b11..e6f353d 100644
+index a8ee32b..338c7d4 100644
 --- a/crates/ui-egui/src/reading.rs
 +++ b/crates/ui-egui/src/reading.rs
-@@ -32,6 +32,7 @@ mod reactions;
+@@ -37,6 +37,7 @@ mod reactions;
  mod security;
  mod signature_card;
  pub(crate) mod text_selection;
@@ -1648,7 +1446,7 @@ index 9005b11..e6f353d 100644
  mod videos;
  #[cfg(test)]
  pub(crate) use attachments::Shown;
-@@ -57,7 +58,7 @@ pub(crate) use compose::recipients as compose_chips;
+@@ -62,7 +63,7 @@ pub(crate) use compose::recipients as compose_chips;
  #[cfg(test)]
  pub(crate) use compose::send_block_text;
  use compose::*;
@@ -1657,7 +1455,7 @@ index 9005b11..e6f353d 100644
  pub(crate) use frame_lru::FrameLru;
  pub(crate) use long_text::LongText;
  #[cfg(test)]
-@@ -320,6 +321,7 @@ fn message_text(s: &Session, st: &mut UiState, ui: &mut Ui, o: &Open<'_>, format
+@@ -333,6 +334,7 @@ fn message_text(s: &Session, st: &mut UiState, ui: &mut Ui, o: &Open<'_>, format
      if p.had_html {
          html_bar(s, &t, ui, &r.key, p, formatted, acts);
      }
@@ -1665,9 +1463,9 @@ index 9005b11..e6f353d 100644
      // A mailing list's way out (issue #272): a link, opened as a message's links are (a web page
      // in the browser, a mail address a new message), all of it on hover and copied from its menu.
      if let Some(u) = &p.unsubscribe {
-@@ -374,6 +376,8 @@ fn message_text(s: &Session, st: &mut UiState, ui: &mut Ui, o: &Open<'_>, format
+@@ -386,6 +388,8 @@ fn message_text(s: &Session, st: &mut UiState, ui: &mut Ui, o: &Open<'_>, format
+ /// The message's text itself, in the reading pane's colours (`st.tokens`).
  fn message_body(s: &Session, st: &mut UiState, ui: &mut Ui, o: &Open<'_>, formatted: bool, acts: &mut Vec<Action>) {
-     let t = st.tokens;
      let (r, p) = (o.r, o.p);
 +    // Its translation, when there's one, over it: the message itself stays under it.
 +    translate::above(s, st, ui, &r.key, acts);
@@ -1675,7 +1473,7 @@ index 9005b11..e6f353d 100644
      text_selection::begin(st, ui, ui.scope_id().with(("message-text", r.key.to_id())), o.in_window);
      // A search on: what it found marked (issue #173), the text drawn as formatted lines.
 diff --git a/crates/ui-egui/src/reading/compose.rs b/crates/ui-egui/src/reading/compose.rs
-index a751b1c..08011c6 100644
+index dfb71b9..1c7057f 100644
 --- a/crates/ui-egui/src/reading/compose.rs
 +++ b/crates/ui-egui/src/reading/compose.rs
 @@ -10,7 +10,9 @@ use super::*;
@@ -1747,9 +1545,9 @@ index a751b1c..08011c6 100644
  }
  
  /// The message being written, in a window of its own. Whether Esc was pressed to close it
-@@ -219,6 +243,14 @@ pub(super) fn compose(s: &mut Session, st: &mut UiState, ui: &mut Ui, acts: &mut
-     // The people suggested for an @mention being typed (issue #313).
-     rich_edit::refresh_mentions(&mut ed, s);
+@@ -224,6 +248,14 @@ pub(super) fn compose(s: &mut Session, st: &mut UiState, ui: &mut Ui, acts: &mut
+     let page_ink = light_page.then(|| theme::Tokens::light().text);
+     ed.page_ink = page_ink;
      let c = &mut taken;
 +    // Enter ends a dictation and no more: what was said is written, with no line broken after it.
 +    // Not in another box (a person being chosen in To).
@@ -1762,57 +1560,61 @@ index a751b1c..08011c6 100644
      let mut quote_eds = std::mem::take(&mut st.quote_editors);
      // The block of the quoted original with the cursor, while there is one: the ribbon works on it.
      let quote_cell = st.quote_focus.filter(|(id, _)| *id == c.id && c.quote.is_some()).map(|(_, n)| n);
-@@ -275,22 +307,34 @@ pub(super) fn compose(s: &mut Session, st: &mut UiState, ui: &mut Ui, acts: &mut
-                 let sep = ui.available_rect_before_wrap();
-                 ui.painter().line_segment([sep.left_top(), sep.right_top()], egui::Stroke::new(1.0, t.border));
+@@ -285,24 +317,37 @@ pub(super) fn compose(s: &mut Session, st: &mut UiState, ui: &mut Ui, acts: &mut
+                     ui.painter().line_segment([sep.left_top(), sep.right_top()], egui::Stroke::new(1.0, t.border));
+                 }
                  ui.add_space(8.0);
 -                paste_picture(ui, c, acts);
 -                egui::ScrollArea::vertical().auto_shrink(false).id_salt("compose-body").show(ui, |ui| {
--                    // Replies start above the quoted text.
--                    // A signature written as HTML code is drawn laid out, where its text stands.
--                    super::signature_card::place(st, ui, c, &mut ed);
--                    // So are the tables pasted in (issue #268).
--                    tables::place(st, c, &mut ed);
--                    ed.tables = true;
--                    rich_edit::body(ui, &t, &mut ed, c, focus_body.then_some(0), acts);
--                    super::signature_card::show(s, st, ui, c, &mut ed, acts);
--                    tables::show(s, st, ui, c, &mut ed, acts);
--                    if ui.memory(|m| m.has_focus(rich_edit::body_id(c))) {
--                        st.quote_focus = None;
+-                    if light_page {
+-                        let light = theme::Tokens::light();
+-                        st.tokens = light;
+-                        egui::Frame::new().fill(light.surface).corner_radius(crate::sizes::SURFACE_RADIUS).inner_margin(Margin::same(14)).show(
+-                            ui,
+-                            |ui| {
+-                                ui.set_width(ui.available_width());
+-                                *ui.visuals_mut() = theme::visuals(&light);
+-                                compose_body(s, st, ui, c, &mut ed, &mut quote_eds, focus_body, acts);
+-                            },
+-                        );
+-                        st.tokens = t;
+-                    } else {
+-                        compose_body(s, st, ui, c, &mut ed, &mut quote_eds, focus_body, acts);
 -                    }
--                    // The original, as it came, under the text: changed where it stands.
--                    super::quote::show(s, st, ui, c, &mut quote_eds, acts);
 +                // The microphone and the emoji in the text's corner, beside the text and not over it.
++                // After it, so Tab from the subject goes to the text.
 +                let mut room = ui.available_rect_before_wrap();
 +                let mut corner = room;
-+                if f.dictating.is_some() {
-+                    dictate::corner(st, ui, c.id, corner, acts);
-+                    corner.min.y += 36.0;
-+                }
-+                emoji::corner(ui, &t, &mut ed, c, corner);
 +                room.max.x -= CORNER;
 +                ui.scope_builder(egui::UiBuilder::new().max_rect(room), |ui| {
 +                    dictate::trouble(st, ui, c.id, acts);
 +                    paste_picture(ui, c, acts);
 +                    egui::ScrollArea::vertical().auto_shrink(false).id_salt("compose-body").show(ui, |ui| {
-+                        // Replies start above the quoted text.
-+                        // A signature written as HTML code is drawn laid out, where its text stands.
-+                        super::signature_card::place(st, ui, c, &mut ed);
-+                        // So are the tables pasted in (issue #268).
-+                        tables::place(st, c, &mut ed);
-+                        ed.tables = true;
-+                        rich_edit::body(ui, &t, &mut ed, c, focus_body.then_some(0), acts);
-+                        super::signature_card::show(s, st, ui, c, &mut ed, acts);
-+                        tables::show(s, st, ui, c, &mut ed, acts);
-+                        if ui.memory(|m| m.has_focus(rich_edit::body_id(c))) {
-+                            st.quote_focus = None;
++                        if light_page {
++                            let light = theme::Tokens::light();
++                            st.tokens = light;
++                            egui::Frame::new().fill(light.surface).corner_radius(crate::sizes::SURFACE_RADIUS).inner_margin(Margin::same(14)).show(
++                                ui,
++                                |ui| {
++                                    ui.set_width(ui.available_width());
++                                    *ui.visuals_mut() = theme::visuals(&light);
++                                    compose_body(s, st, ui, c, &mut ed, &mut quote_eds, focus_body, acts);
++                                },
++                            );
++                            st.tokens = t;
++                        } else {
++                            compose_body(s, st, ui, c, &mut ed, &mut quote_eds, focus_body, acts);
 +                        }
-+                        // The original, as it came, under the text: changed where it stands.
-+                        super::quote::show(s, st, ui, c, &mut quote_eds, acts);
 +                    });
                  });
++                if f.dictating.is_some() {
++                    dictate::corner(st, ui, c.id, corner, acts);
++                    corner.min.y += 36.0;
++                }
++                emoji::corner(ui, &t, &mut ed, c, corner);
              });
          });
+     });
 diff --git a/crates/ui-egui/src/reading/compose/dictate.rs b/crates/ui-egui/src/reading/compose/dictate.rs
 new file mode 100644
 index 0000000..be76ccb
@@ -1986,7 +1788,7 @@ index 0000000..be76ccb
 +}
 diff --git a/crates/ui-egui/src/reading/compose/emoji.rs b/crates/ui-egui/src/reading/compose/emoji.rs
 new file mode 100644
-index 0000000..96ecbff
+index 0000000..feaf95e
 --- /dev/null
 +++ b/crates/ui-egui/src/reading/compose/emoji.rs
 @@ -0,0 +1,63 @@
@@ -2021,7 +1823,7 @@ index 0000000..96ecbff
 +pub(super) fn corner(ui: &mut Ui, t: &Tokens, ed: &mut rich_edit::Editor, c: &mut Compose, room: Rect) {
 +    let rect = Rect::from_min_size(egui::pos2(room.max.x - 32.0, room.min.y), vec2(32.0, 32.0));
 +    let button = ui.scope_builder(egui::UiBuilder::new().max_rect(rect), |ui| widgets::icon_action(ui, Icon::Smile, "Emoji", t)).inner;
-+    egui::Popup::menu(&button).show(|ui| {
++    crate::menus::drop_down(&button).show(|ui| {
 +        egui::ScrollArea::vertical().max_height(320.0).show(ui, |ui| {
 +            ui.spacing_mut().item_spacing = vec2(0.0, 0.0);
 +            for (i, group) in CHOICES.iter().enumerate() {
@@ -2562,7 +2364,7 @@ index 0000000..036bc3d
 +    Some(false)
 +}
 diff --git a/crates/ui-egui/src/rich_edit.rs b/crates/ui-egui/src/rich_edit.rs
-index e3684ca..5c5d44a 100644
+index 789e235..b6f342d 100644
 --- a/crates/ui-egui/src/rich_edit.rs
 +++ b/crates/ui-egui/src/rich_edit.rs
 @@ -21,6 +21,7 @@ use crate::theme::{self, Tokens};
@@ -2581,7 +2383,7 @@ index e3684ca..5c5d44a 100644
  use layout::*;
  pub(crate) use layout::{Card, CardFor};
  pub(crate) use links::link_dialog;
-@@ -115,6 +117,9 @@ pub(crate) struct Editor {
+@@ -117,6 +119,9 @@ pub(crate) struct Editor {
      /// Tables pasted stay tables (issue #268): in a message's own text, not a signature's nor a
      /// block of a reply's original, which keep their text.
      pub(crate) tables: bool,
@@ -2590,16 +2392,16 @@ index e3684ca..5c5d44a 100644
 +    pub(crate) dictating: Option<bool>,
      /// Where each card's room was in the text, this frame.
      pub(crate) card_rects: Vec<(CardFor, Rect)>,
-     /// The text as laid out last.
-@@ -144,6 +149,7 @@ impl Editor {
+     /// The colour text is written in when none is picked, where it isn't the window's (a light
+@@ -150,6 +155,7 @@ impl Editor {
              min_height: None,
              cards: Vec::new(),
              tables: false,
 +            dictating: None,
              card_rects: Vec::new(),
+             page_ink: None,
              laid: Laid::default(),
-             spelling: spelling::Marks::default(),
-@@ -265,12 +271,17 @@ fn line_at(text: &str, at: usize) -> (usize, usize, bool) {
+@@ -272,12 +278,17 @@ fn line_at(text: &str, at: usize) -> (usize, usize, bool) {
  /// Put `text` in place of the characters in `range`, with style `style`.
  fn replace(ed: &mut Editor, c: &mut Compose, range: Range<usize>, text: &str, style: Style) {
      ed.remember(c, range.end);
@@ -2618,7 +2420,7 @@ index e3684ca..5c5d44a 100644
      ed.sel = range.start + n..range.start + n;
  }
  
-@@ -609,7 +620,7 @@ pub(crate) fn body(ui: &mut Ui, t: &Tokens, ed: &mut Editor, c: &mut Compose, st
+@@ -624,7 +635,7 @@ pub(crate) fn body(ui: &mut Ui, t: &Tokens, ed: &mut Editor, c: &mut Compose, st
  }
  
  /// The right-click menu on the text, as Outlook's: a misspelled word's suggestions, Ignore all
@@ -2627,20 +2429,19 @@ index e3684ca..5c5d44a 100644
  /// remove); and clearing the formatting.
  fn text_menu(resp: &egui::Response, ed: &mut Editor, c: &mut Compose, acts: &mut Vec<Action>) {
      let n = c.body.chars().count();
-@@ -651,6 +662,13 @@ fn text_menu(resp: &egui::Response, ed: &mut Editor, c: &mut Compose, acts: &mut
-                 acts.push(Action::PasteFiles);
-             }
-         }
+@@ -670,6 +681,12 @@ fn text_menu(resp: &egui::Response, ed: &mut Editor, c: &mut Compose, acts: &mut
+         // (Ctrl+Shift+V there is the browser's paste of the text alone).
+         if !c.plain && !cfg!(target_arch = "wasm32") && item(ui, "Paste as plain text", "Ctrl+Shift+V", !c.sending) {
+             ed.paste_plain = true;
++        }
 +        // From where the right-click put the cursor.
 +        if let Some(on) = ed.dictating
 +            && item(ui, "Dictate", "", !on && !c.sending)
 +        {
 +            acts.push(Action::Dictate(c.id));
-+            ed.refocus = Some(sel.clone());
-+        }
+             ed.refocus = Some(sel.clone());
+         }
          ui.separator();
-         if item(ui, "Select all", "Ctrl+A", n > 0) {
-             ed.refocus = Some(0..n);
 diff --git a/crates/ui-egui/src/rich_edit/dictated.rs b/crates/ui-egui/src/rich_edit/dictated.rs
 new file mode 100644
 index 0000000..2155ece
@@ -2750,7 +2551,7 @@ index 0000000..2155ece
 +    rest
 +}
 diff --git a/crates/ui-egui/src/services.rs b/crates/ui-egui/src/services.rs
-index cff70ff..55f2e89 100644
+index d1c13d5..c15d00c 100644
 --- a/crates/ui-egui/src/services.rs
 +++ b/crates/ui-egui/src/services.rs
 @@ -159,6 +159,83 @@ pub enum KeptOnClose {
@@ -2837,7 +2638,7 @@ index cff70ff..55f2e89 100644
  /// Platform services the UI needs.
  pub trait Services: Sendable {
      /// Unix seconds and the local UTC offset in seconds.
-@@ -416,6 +493,33 @@ pub trait Services: Sendable {
+@@ -431,6 +508,33 @@ pub trait Services: Sendable {
      fn take_picked(&mut self) -> Vec<(Picked, String, Vec<u8>)> {
          Vec::new()
      }
@@ -2872,10 +2673,10 @@ index cff70ff..55f2e89 100644
      /// read it from the desktop portal); `None` when not known.
      fn system_dark(&self) -> Option<bool> {
 diff --git a/crates/ui-egui/src/tests/reading.rs b/crates/ui-egui/src/tests/reading.rs
-index ce7da7f..b770c3d 100644
+index 23e7746..d9f1b1d 100644
 --- a/crates/ui-egui/src/tests/reading.rs
 +++ b/crates/ui-egui/src/tests/reading.rs
-@@ -16,6 +16,7 @@ mod printing;
+@@ -17,6 +17,7 @@ mod printing;
  mod reactions;
  mod read_wait;
  mod search_marks;
@@ -3139,7 +2940,7 @@ index 0000000..fa6cff8
 +    assert_eq!(p.layout.len(), done.layout.len());
 +}
 diff --git a/crates/ui-egui/src/tests/writing.rs b/crates/ui-egui/src/tests/writing.rs
-index a230cea..f4f86f9 100644
+index 597e5d1..1687d89 100644
 --- a/crates/ui-egui/src/tests/writing.rs
 +++ b/crates/ui-egui/src/tests/writing.rs
 @@ -5,6 +5,8 @@ use super::*;

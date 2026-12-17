@@ -19,17 +19,19 @@ Yalnızca posta programını istiyorsanız aslını kurun: <https://github.com/Z
 
 - **Çevir:** açık postanın Türkçesi üstte, aslı altta görünür. Posta değişmez.
 - **Dikte:** mikrofon düğmesine basıp konuşun; sözler imlecin yerine yazılır, noktalama kendiliğinden konur. Enter bitirir.
-- **Emoji:** seçme listesi ve renkli görünüm.
+- **Emoji:** seçme listesi.
 
 İndirme, kurma ve kullanma: **[resimli kullanım belgesi](belge/KULLANIM.md)**
 
 ## Durum
 
-| Sistem | Durum | Çeviri ve dikte |
-|---|---|---|
-| macOS 26 ve sonrası (Apple silicon) | Kullanılıyor | Mac'in kendi hizmetleri |
-| Windows 10 ve 11 | Hazırlanıyor | Yerel modeller (`yerel/`) |
-| Linux | Hazırlanıyor | Yerel modeller (`yerel/`) |
+MailCraft 0.46.0 üzerine kuruludur. Yeni sürümü program kendisi bulur ve kurar.
+
+| Sistem | Çeviri ve dikte |
+|---|---|
+| macOS 26 ve sonrası (Apple silicon) | Mac'in kendi hizmetleri |
+| Windows 10 ve 11 (x64, ARM) | Bilgisayara inen modeller |
+| Linux (x86_64) | Bilgisayara inen modeller |
 
 ## Depoda ne var?
 
@@ -37,6 +39,8 @@ Yalnızca posta programını istiyorsanız aslını kurun: <https://github.com/Z
 - `cevirici/`, `dikteci/`: Mac'teki çeviri ve dikte yardımcıları
 - `yerel/`: Windows ve Linux'taki yardımcılar
 - `derle.sh`: Mac sürümünü derler
+- `paket/`: kurulum dosyaları ve güncellemelerin imzasını denetleyen açık anahtar
+- `yayinla.sh`: sürümü imzalar ve yayımlar
 - `PROJE.md`: proje notları ve kaynaktan kurma
 
 ## Lisans

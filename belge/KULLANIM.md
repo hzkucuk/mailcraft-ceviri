@@ -38,7 +38,7 @@ yaklaşık 1,9 GB, dikte için yaklaşık 1,3 GB boş yer olmalı. Mac'te bunlar
 |---|---|
 | Windows, çoğu bilgisayar | `windows-x64.msi` |
 | Windows, ARM işlemcili (Snapdragon) | `windows-arm64.msi` |
-| Mac | `arm64.zip` |
+| Mac | `macos-arm64.dmg` |
 | Ubuntu, Debian, Mint | `linux-x86_64.deb` |
 | Fedora, openSUSE | `linux-x86_64.rpm` |
 | Başka bir Linux | `linux-x86_64.AppImage` |
@@ -66,8 +66,8 @@ pencerede hatırlamasını da isteyebilirsiniz.
 
 ### Mac
 
-1. İndirdiğiniz `.zip` dosyasına çift tıklayın, çıkan **MailCraft Çeviri**'yi **Uygulamalar**
-   klasörüne taşıyın.
+1. İndirdiğiniz `.dmg` dosyasına çift tıklayın, açılan pencerede **MailCraft Çeviri**'yi yanındaki
+   **Applications** klasörünün üstüne sürükleyin.
 2. Açın. Mac, uygulamayı doğrulayamadığını söylerse pencereyi kapatın.
 3. **Sistem Ayarları › Gizlilik ve Güvenlik** sayfasının altında **Yine de Aç**'a basın. Bu, yalnızca
    ilk açılışta gerekir.
@@ -165,16 +165,23 @@ Mikrofonun altındaki gülen yüze basın ve listeden seçin. Emoji, imlecin old
 
 ## 8. Güncelleyin
 
-MailCraft Çeviri kendiliğinden güncellenmez.
+Program yeni sürümü kendisi arar ve arka planda indirir. Hazır olunca pencerede bir çubuk çıkar:
 
-1. **Dosya › Hakkında** sayfasını açın.
-2. **Güncellemeleri denetle**'ye basın.
-3. Yeni sürüm varsa **İndir**'e basın.
-4. Programı kapatın ve inen dosyayı ilk seferki gibi kurun.
+- **Şimdi yeniden başlat**'a basarsanız hemen kurulur.
+- Beklerseniz programı kapatırken kurmayı önerir.
+
+Windows kurulum için yönetici izni, Linux'ta `.deb` ve `.rpm` paketleri parolanızı ister. Mac'te
+programın **Uygulamalar** klasöründe olması gerekir; güncellemeden sonra Mac, kayıtlı parolalar için bir
+kez izin sorabilir, **Her Zaman İzin Ver**'i seçin.
 
 Postalarınız, hesaplarınız ve ayarlarınız olduğu gibi kalır; dil modelleri yeniden inmez.
 
+Beklemeden denetlemek için **Dosya › Hakkında** sayfasında **Güncellemeleri denetle**'ye basın:
+
 ![Dosya › Hakkında sayfasında Güncellemeleri denetle düğmesi](resimler/hakkinda.png)
+
+Kendiliğinden güncelleme 0.46.0 ile geldi. Sizdeki daha eskiyse yeni sürümü bir kez
+[2. adımdaki](#2-dosyayı-indirin) gibi kendiniz indirip kurun.
 
 ## 9. Bir sorun mu var?
 
