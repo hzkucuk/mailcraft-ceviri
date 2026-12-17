@@ -21,6 +21,8 @@ Yalnızca posta programını istiyorsanız aslını kurun: <https://github.com/Z
 - **Dikte:** mikrofon düğmesine basıp konuşun; sözler imlecin yerine yazılır, noktalama kendiliğinden konur. Enter bitirir.
 - **Emoji:** seçme listesi ve renkli görünüm.
 
+İndirme, kurma ve kullanma: **[resimli kullanım belgesi](belge/KULLANIM.md)**
+
 ## Durum
 
 | Sistem | Durum | Çeviri ve dikte |
