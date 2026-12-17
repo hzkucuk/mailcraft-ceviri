@@ -74,14 +74,20 @@ MailCraft Çeviri'yi kapat, `yedek/MailCraft.app`'i Uygulamalar'a geri taşı. �
 - Model yoksa program boyutunu söyleyip "İndir" düğmesi gösterir; istenmeden bir şey inmez. Mac'te bu düğme yoktur, sistemin kendi çevirisi ve diktesi kullanılır.
 - Çeviri seçimi (15 uydurma metin): Hy-MT3 Q8'de gün, tutar ve olumsuzluklar doğru çıktı; arada yazım kusuru görüldü ("araabilir"). Elenenler: Hy-MT2 ve Hy-MT3 Q4 (anlam hatası), TranslateGemma 4B (gün ve anlam hatası), Gemma 4 E2B (gün hatası, bir metinde döngü), Hy-MT3 7B (doğru ama 3–4 kat yavaş, 5,1 GB).
 - Dikte ölçümü (20 gerçek FLEURS kaydı): kelime hatası Nemotron'da %19, Whisper'da %12.
-- Henüz yapılmadı: Windows ve Linux'ta derleme ve deneme, gerçek mikrofonla deneme, kurulum paketleri, otomatik güncelleme, resimli belge.
 
 ## 0.46.0 ve otomatik güncelleme (17 Aralık 2026, kullanıcı istedi)
 
 - MailCraft 0.46.0 beş güvenlik açığını kapatıyor; eklemeler onun üstüne taşındı. Renkli emoji artık MailCraft'ın kendisinde, bizim `color_emoji.rs` çıkarıldı.
 - Otomatik güncelleme MailCraft'ın kendi güncelleyicisiyle: `MAILCRAFT_REPO`, `MAILCRAFT_UPDATE_CHANNEL=stable` ve `MAILCRAFT_UPDATE_PUBKEY` ile derlenir, yalnız bizim anahtarımızla imzalanan sürümü kurar.
 - Açık anahtar `paket/guncelleme.pub`. Gizlisi yalnız geliştiricinin bilgisayarında (`~/.mailcraft-ceviri/guncelleme.key`), depoya ve GitHub'a konmaz; minisign 2 ile `-G -E -W` (Ed25519; programın okuduğu biçim).
-- Yayımlama: GitHub'da "Derle", Mac'te `./derle.sh` ve `paket/mac/paketle.sh`, sonra `./yayinla.sh <sürüm> <klasör> <not.md>`.
+- Yayımlama: GitHub'da "Derle", Mac'te `./derle.sh` ve `paket/mac/paketle.sh`, sonra `./yayinla.sh <sürüm> <klasör> <not.md> <Derle çalışmasının numarası>` (büyük dosyalar GitHub'ın içinden aktarılır).
 - Word/Excel'den dosya gönderme (0.46'nın Windows DLL'i) bizim kurulumda yok.
 - 0.46.1 (17 Aralık 2026): Microsoft ile giriş. Uygulama numarası `paket/microsoft-uygulama.txt` (gizli değil), kaydı geliştiricinin kendi Microsoft hesabında: "MailCraft için Çeviri ve Dikte", gizli anahtarı yok. Dönüş adresleri `http://localhost`, `http://127.0.0.1`, `http://127.0.0.1/`.
 - Bizim sürüm numaramız yamanın içindeki `Cargo.toml`'dadır; yamanın adı dayandığı MailCraft sürümüdür.
+
+## Durum: rafta (17 Aralık 2026)
+
+- Son sürüm: v0.46.1 (Windows x64 ve ARM, Mac, Linux). Yalnız bir sorun çıkarsa ya da kullanıcı isterse dokunulur.
+- Denendi: 0.46.0'dan 0.46.1'e kendiliğinden güncelleme (Mac; Windows ARM, taşınabilir kopya), Windows'ta hazır ses kaydıyla dikte, Mac'te Hotmail girişi.
+- Denenmedi: Windows'ta gerçek mikrofonla dikte; `.msi` ve Linux paketlerinin kendiliğinden güncellenmesi; x64 Windows sürümü gerçek bilgisayarda.
+- Yapılmadı: eklemelerimiz için küçük simge.
