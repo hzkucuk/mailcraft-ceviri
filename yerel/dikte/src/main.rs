@@ -37,6 +37,9 @@ pub enum Hata {
     Baska,
 }
 
+/// Bir arada dinlenen en çok parça: her biri 10 milisaniye kadardır.
+const BIRARADA: usize = 50;
+
 fn yaz(v: &Value) {
     let mut cikis = std::io::stdout().lock();
     let _ = writeln!(cikis, "{v}");
@@ -55,15 +58,17 @@ fn main() {
 
 fn calis(dil: &str, dosya: Option<&Path>, canli: bool) -> Result<(), Hata> {
     let yollar = modeller::bul().ok_or(Hata::Eksik)?;
-    let mut dinleyici = Dinleyici::yeni(canli::Canli::ac(&yollar, dil)?, kesin::baslat(&yollar, dil));
     let soyle = |s: Soz| match s {
         Soz::Simdilik(t) => yaz(&json!({ "soon": t })),
         Soz::Kesin(t) => yaz(&json!({ "said": t })),
     };
+    // Önce konuşurken yazan model yüklenir: ikisi birden yüklenirse ilk söz geç yazılır.
+    let hazirla = || canli::Canli::ac(&yollar, dil).map(|c| Dinleyici::yeni(c, kesin::baslat(&yollar, dil)));
     let (gonder, al) = channel::<Vec<f32>>();
     if let Some(yol) = dosya {
         let parca = HIZ as usize / 10;
         let hepsi = ses::dosyadan(yol).ok_or(Hata::Baska)?;
+        let mut dinleyici = hazirla()?;
         yaz(&json!({ "ready": true }));
         for p in hepsi.chunks(parca) {
             dinleyici.duy(p, &mut |s| soyle(s));
@@ -77,19 +82,26 @@ fn calis(dil: &str, dosya: Option<&Path>, canli: bool) -> Result<(), Hata> {
     let mikrofon = ses::mikrofon(gonder)?;
     yaz(&json!({ "ready": true }));
     let dur = kapaninca();
+    // Mikrofon açıldı: modeller yüklenirken söylenenler `al`da bekler, yüklenince yazılır.
+    let mut dinleyici = hazirla()?;
     loop {
         if !matches!(dur.try_recv(), Err(std::sync::mpsc::TryRecvError::Empty)) || dinleyici.unutuldu() {
             break;
         }
         match al.recv_timeout(Duration::from_millis(200)) {
-            Ok(p) => dinleyici.duy(&p, &mut |s| soyle(s)),
+            Ok(mut p) => {
+                // Geride kalındıysa bekleyenler bir arada dinlenir.
+                p.extend(al.try_iter().take(BIRARADA).flatten());
+                dinleyici.duy(&p, &mut |s| soyle(s));
+            }
             Err(RecvTimeoutError::Timeout) => dinleyici.duy(&[], &mut |s| soyle(s)),
             Err(RecvTimeoutError::Disconnected) => break,
         }
     }
     drop(mikrofon);
-    for p in al.try_iter() {
-        dinleyici.duy(&p, &mut |s| soyle(s));
+    let kalan: Vec<f32> = al.try_iter().flatten().collect();
+    for p in kalan.chunks(HIZ as usize / 2) {
+        dinleyici.duy(p, &mut |s| soyle(s));
     }
     dinleyici.bitir(&mut |s| soyle(s));
     Ok(())

@@ -553,10 +553,10 @@ index 0000000..657a236
 +    }
 +}
 diff --git a/apps/mailcraft/src/main.rs b/apps/mailcraft/src/main.rs
-index 2a9d767..939678b 100644
+index 2a9d767..d2fcb7d 100644
 --- a/apps/mailcraft/src/main.rs
 +++ b/apps/mailcraft/src/main.rs
-@@ -560,6 +560,7 @@ fn run(options: eframe::NativeOptions, started: Started) -> eframe::Result {
+@@ -560,10 +560,14 @@ fn run(options: eframe::NativeOptions, started: Started) -> eframe::Result {
              }
              // The window's font (its Semibold too); PDFs embed the static faces they always have.
              let ui_font = desktop::ui_font::ui_font();
@@ -564,6 +564,13 @@ index 2a9d767..939678b 100644
              mailcraft_ui_egui::theme::install_fonts(&cc.egui_ctx, &ui_font);
              let (regular, bold) = system_fonts();
              // The computer's fonts, to write in (issue #166).
+             mailcraft_ui_egui::mail_fonts::install(&cc.egui_ctx, std::sync::Arc::new(desktop::fonts::CatalogFonts::start()));
++            if cc.wgpu_render_state.as_ref().is_some_and(|rs| rs.adapter.get_info().device_type == eframe::wgpu::DeviceType::Cpu) {
++                mailcraft_ui_egui::motion::set_drawn_by_processor(&cc.egui_ctx);
++            }
+             let gpu = cc.wgpu_render_state.as_ref().map(|rs| rs.device.clone());
+             if let Some(server) = &instance {
+                 server.connect(&cc.egui_ctx);
 diff --git a/apps/mailcraft/src/platform.rs b/apps/mailcraft/src/platform.rs
 index a1bdddb..79f6b15 100644
 --- a/apps/mailcraft/src/platform.rs
@@ -704,6 +711,63 @@ index 0000000..48c7363
 +        }
 +    }
 +}
+diff --git a/apps/mailcraft/src/self_update.rs b/apps/mailcraft/src/self_update.rs
+index d550245..a97ae3d 100644
+--- a/apps/mailcraft/src/self_update.rs
++++ b/apps/mailcraft/src/self_update.rs
+@@ -208,7 +208,10 @@ fn detect_at(exe: &Path, env: &dyn Fn(&str) -> Option<PathBuf>) -> Option<Kind>
+         }
+         // The MSI installs into Program Files\MailCraft (packaging/windows/mailcraft.wxs).
+         let same = |a: &Path, b: &Path| a.to_string_lossy().eq_ignore_ascii_case(&b.to_string_lossy());
+-        let installed = ["ProgramW6432", "ProgramFiles", "ProgramFiles(x86)"].iter().filter_map(|k| env(k)).any(|p| same(dir, &p.join("MailCraft")));
++        let installed = ["ProgramW6432", "ProgramFiles", "ProgramFiles(x86)"].iter().filter_map(|k| env(k)).any(|p| {
++            // MailCraft's own folder, and MailCraft Çeviri's.
++            same(dir, &p.join("MailCraft")) || same(dir, &p.join("MailCraft Ceviri"))
++        });
+         return installed.then(|| Kind::Msi(exe.to_path_buf()));
+     }
+     if cfg!(target_os = "macos") {
+diff --git a/apps/mailcraft/src/self_update/detect.rs b/apps/mailcraft/src/self_update/detect.rs
+index 11d5944..268e757 100644
+--- a/apps/mailcraft/src/self_update/detect.rs
++++ b/apps/mailcraft/src/self_update/detect.rs
+@@ -77,11 +77,14 @@ fn runs_from_image(exe: &Path, appdir: Option<&Path>, canonical: &dyn Fn(&Path)
+     appdir.parent().is_some() && exe.starts_with(&appdir)
+ }
+ 
++/// The package's name: MailCraft Çeviri's is its own.
++const PACKAGE: &str = if option_env!("MAILCRAFT_REPO").is_some() { "mailcraft-ceviri" } else { "mailcraft" };
++
+ /// Whether the package tool of `kind` has MailCraft installed (`dpkg-query`, `rpm -q`).
+ pub(super) fn installed_package(kind: Package) -> bool {
+     let out = match kind {
+-        Package::Deb => std::process::Command::new("dpkg-query").args(["-W", "-f", "${db:Status-Status}", "mailcraft"]).output(),
+-        Package::Rpm => std::process::Command::new("rpm").args(["-q", "mailcraft"]).output(),
++        Package::Deb => std::process::Command::new("dpkg-query").args(["-W", "-f", "${db:Status-Status}", PACKAGE]).output(),
++        Package::Rpm => std::process::Command::new("rpm").args(["-q", PACKAGE]).output(),
+     };
+     out.is_ok_and(|o| o.status.success() && (kind == Package::Rpm || String::from_utf8_lossy(&o.stdout).trim() == "installed"))
+ }
+diff --git a/crates/net/src/updates.rs b/crates/net/src/updates.rs
+index c563c4a..2fd1e63 100644
+--- a/crates/net/src/updates.rs
++++ b/crates/net/src/updates.rs
+@@ -21,8 +21,13 @@ mod download;
+ pub mod signed;
+ pub use download::{Progress, content_range, download_installer, file_name, part_path, sha256_file};
+ 
+-/// Where MailCraft is published.
+-pub const REPO: &str = "ZIDAN44/mailcraft";
++/// Where this MailCraft is published: the project's own page, or, for a build of MailCraft with
++/// additions (MailCraft Çeviri), the one `MAILCRAFT_REPO` names as it's built, so that it never
++/// replaces itself with the MailCraft without them.
++pub const REPO: &str = match option_env!("MAILCRAFT_REPO") {
++    Some(repo) => repo,
++    None => "ZIDAN44/mailcraft",
++};
+ 
+ /// Where releases are listed and their files come from: MailCraft's GitHub releases, or a copy of
+ /// them served on this computer, for trying the updater out (debug builds only, see
 diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
 index ef44a5a..322c41c 100644
 --- a/crates/ui-egui/src/app.rs
@@ -806,10 +870,10 @@ index 2fd6316..8229550 100644
              self.ui.dialog_for = None;
          }
 diff --git a/crates/ui-egui/src/i18n/ar.tsv b/crates/ui-egui/src/i18n/ar.tsv
-index 19761c0..8548e1f 100644
+index 19761c0..8fa7cab 100644
 --- a/crates/ui-egui/src/i18n/ar.tsv
 +++ b/crates/ui-egui/src/i18n/ar.tsv
-@@ -2429,3 +2429,25 @@ count	occurrences	مرات
+@@ -2429,3 +2429,27 @@ count	occurrences	مرات
  	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	لم يُجب أحد الخوادم كما هو متوقع. تحقق من الإعدادات، أو تابع على أي حال: يواصل MailCraft محاولة الاتصال.
  	Add anyway	إضافة على أي حال
  	Save anyway	حفظ على أي حال
@@ -835,11 +899,13 @@ index 19761c0..8548e1f 100644
 +	Translating needs a language model on this computer ({size}). It's downloaded once, and your messages never leave this computer.	تحتاج الترجمة إلى نموذج لغوي على هذا الكمبيوتر ({size}). يُنزَّل مرة واحدة، ولا تغادر رسائلك هذا الكمبيوتر أبدًا.
 +	Dictation needs speech models on this computer ({size}). They're downloaded once, and your voice never leaves this computer.	يحتاج الإملاء إلى نماذج صوتية على هذا الكمبيوتر ({size}). تُنزَّل مرة واحدة، ولا يغادر صوتك هذا الكمبيوتر أبدًا.
 +	Emoji	رموز تعبيرية
++	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	هذا MailCraft Çeviri، وليس إصدارًا رسميًا من MailCraft: إنه MailCraft من Zinadin Zidan والمساهمين في MailCraft، مع إضافة الترجمة والإملاء والرموز التعبيرية. يُرجى الإبلاغ عن مشكلات هذه النسخة في صفحتها الخاصة.
++	This copy's page	صفحة MailCraft Çeviri
 diff --git a/crates/ui-egui/src/i18n/de.tsv b/crates/ui-egui/src/i18n/de.tsv
-index 2d71625..4fe3a99 100644
+index 2d71625..1c6433e 100644
 --- a/crates/ui-egui/src/i18n/de.tsv
 +++ b/crates/ui-egui/src/i18n/de.tsv
-@@ -2425,3 +2425,25 @@ count	occurrences	Terminen
+@@ -2425,3 +2425,27 @@ count	occurrences	Terminen
  	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	Ein Server hat nicht wie erwartet geantwortet. Prüfen Sie die Einstellungen oder fahren Sie trotzdem fort: MailCraft versucht weiter, eine Verbindung herzustellen.
  	Add anyway	Trotzdem hinzufügen
  	Save anyway	Trotzdem speichern
@@ -865,11 +931,13 @@ index 2d71625..4fe3a99 100644
 +	Translating needs a language model on this computer ({size}). It's downloaded once, and your messages never leave this computer.	Zum Übersetzen wird ein Sprachmodell auf diesem Computer benötigt ({size}). Es wird einmal heruntergeladen, und Ihre Nachrichten verlassen diesen Computer nie.
 +	Dictation needs speech models on this computer ({size}). They're downloaded once, and your voice never leaves this computer.	Zum Diktieren werden Sprachmodelle auf diesem Computer benötigt ({size}). Sie werden einmal heruntergeladen, und Ihre Stimme verlässt diesen Computer nie.
 +	Emoji	Emoji
++	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Das ist MailCraft Çeviri, keine offizielle MailCraft-Version: MailCraft von Zinadin Zidan und den MailCraft-Mitwirkenden, ergänzt um Übersetzung, Diktat und Emojis. Bitte melden Sie Probleme mit dieser Kopie auf ihrer eigenen Seite.
++	This copy's page	Seite von MailCraft Çeviri
 diff --git a/crates/ui-egui/src/i18n/es.tsv b/crates/ui-egui/src/i18n/es.tsv
-index 169ea62..4e3f11d 100644
+index 169ea62..1c2d045 100644
 --- a/crates/ui-egui/src/i18n/es.tsv
 +++ b/crates/ui-egui/src/i18n/es.tsv
-@@ -2425,3 +2425,25 @@ count	occurrences	repeticiones
+@@ -2425,3 +2425,27 @@ count	occurrences	repeticiones
  	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	Un servidor no respondió como se esperaba. Revise la configuración o continúe de todos modos: MailCraft seguirá intentando conectarse.
  	Add anyway	Agregar de todos modos
  	Save anyway	Guardar de todos modos
@@ -895,11 +963,13 @@ index 169ea62..4e3f11d 100644
 +	Translating needs a language model on this computer ({size}). It's downloaded once, and your messages never leave this computer.	Para traducir se necesita un modelo de lenguaje en este equipo ({size}). Se descarga una sola vez y sus mensajes nunca salen de este equipo.
 +	Dictation needs speech models on this computer ({size}). They're downloaded once, and your voice never leaves this computer.	Para dictar se necesitan modelos de voz en este equipo ({size}). Se descargan una sola vez y su voz nunca sale de este equipo.
 +	Emoji	Emoji
++	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Esto es MailCraft Çeviri, no una versión oficial de MailCraft: MailCraft, de Zinadin Zidan y los colaboradores de MailCraft, con traducción, dictado y emojis añadidos. Informe de los problemas de esta copia en su propia página.
++	This copy's page	Página de MailCraft Çeviri
 diff --git a/crates/ui-egui/src/i18n/fr.tsv b/crates/ui-egui/src/i18n/fr.tsv
-index 2f73f34..b649e25 100644
+index 2f73f34..a9c24c3 100644
 --- a/crates/ui-egui/src/i18n/fr.tsv
 +++ b/crates/ui-egui/src/i18n/fr.tsv
-@@ -2425,3 +2425,25 @@ count	occurrences	occurrences
+@@ -2425,3 +2425,27 @@ count	occurrences	occurrences
  	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	Un serveur n'a pas répondu comme prévu. Vérifiez les paramètres, ou continuez quand même : MailCraft continue d'essayer de se connecter.
  	Add anyway	Ajouter quand même
  	Save anyway	Enregistrer quand même
@@ -925,11 +995,13 @@ index 2f73f34..b649e25 100644
 +	Translating needs a language model on this computer ({size}). It's downloaded once, and your messages never leave this computer.	Traduire demande un modèle de langue sur cet ordinateur ({size}). Il est téléchargé une seule fois et vos messages ne quittent jamais cet ordinateur.
 +	Dictation needs speech models on this computer ({size}). They're downloaded once, and your voice never leaves this computer.	Dicter demande des modèles vocaux sur cet ordinateur ({size}). Ils sont téléchargés une seule fois et votre voix ne quitte jamais cet ordinateur.
 +	Emoji	Emoji
++	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Ceci est MailCraft Çeviri, et non une version officielle de MailCraft : MailCraft, de Zinadin Zidan et des contributeurs de MailCraft, avec la traduction, la dictée et les emojis en plus. Signalez les problèmes de cette copie sur sa propre page.
++	This copy's page	Page de MailCraft Çeviri
 diff --git a/crates/ui-egui/src/i18n/he.tsv b/crates/ui-egui/src/i18n/he.tsv
-index 53d4f54..39a9026 100644
+index 53d4f54..b014ccb 100644
 --- a/crates/ui-egui/src/i18n/he.tsv
 +++ b/crates/ui-egui/src/i18n/he.tsv
-@@ -2420,3 +2420,25 @@ count	occurrences	פעמים
+@@ -2420,3 +2420,27 @@ count	occurrences	פעמים
  	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	שרת לא ענה כמצופה. בדקו את ההגדרות, או המשיכו בכל זאת: MailCraft ימשיך לנסות להתחבר.
  	Add anyway	הוסף בכל זאת
  	Save anyway	שמור בכל זאת
@@ -955,11 +1027,13 @@ index 53d4f54..39a9026 100644
 +	Translating needs a language model on this computer ({size}). It's downloaded once, and your messages never leave this computer.	לתרגום נדרש מודל שפה במחשב הזה ({size}). הוא מורד פעם אחת, וההודעות שלכם לעולם אינן יוצאות מהמחשב הזה.
 +	Dictation needs speech models on this computer ({size}). They're downloaded once, and your voice never leaves this computer.	להכתבה נדרשים מודלי דיבור במחשב הזה ({size}). הם מורדים פעם אחת, והקול שלכם לעולם אינו יוצא מהמחשב הזה.
 +	Emoji	אמוג'י
++	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	זהו MailCraft Çeviri, ולא גרסה רשמית של MailCraft: ‏MailCraft מאת Zinadin Zidan ותורמי MailCraft, בתוספת תרגום, הכתבה ואמוג'י. נא לדווח על בעיות בעותק הזה בדף שלו.
++	This copy's page	הדף של MailCraft Çeviri
 diff --git a/crates/ui-egui/src/i18n/hu.tsv b/crates/ui-egui/src/i18n/hu.tsv
-index 12a61c8..6e7e663 100644
+index 12a61c8..ea7e312 100644
 --- a/crates/ui-egui/src/i18n/hu.tsv
 +++ b/crates/ui-egui/src/i18n/hu.tsv
-@@ -2425,3 +2425,25 @@ count	occurrences	előfordulás
+@@ -2425,3 +2425,27 @@ count	occurrences	előfordulás
  	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	Egy kiszolgáló nem a várt módon válaszolt. Ellenőrizze a beállításokat, vagy folytassa mégis: a MailCraft tovább próbál kapcsolódni.
  	Add anyway	Hozzáadás mégis
  	Save anyway	Mentés mégis
@@ -985,11 +1059,13 @@ index 12a61c8..6e7e663 100644
 +	Translating needs a language model on this computer ({size}). It's downloaded once, and your messages never leave this computer.	A fordításhoz nyelvi modell szükséges ezen a számítógépen ({size}). Csak egyszer kell letölteni, és az üzenetei soha nem hagyják el ezt a számítógépet.
 +	Dictation needs speech models on this computer ({size}). They're downloaded once, and your voice never leaves this computer.	A diktáláshoz beszédmodellek szükségesek ezen a számítógépen ({size}). Csak egyszer kell letölteni őket, és a hangja soha nem hagyja el ezt a számítógépet.
 +	Emoji	Emoji
++	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Ez a MailCraft Çeviri, nem hivatalos MailCraft-kiadás: Zinadin Zidan és a MailCraft közreműködőinek MailCraftja, fordítással, diktálással és emojikkal kiegészítve. A példány hibáit a saját oldalán jelentse.
++	This copy's page	A MailCraft Çeviri oldala
 diff --git a/crates/ui-egui/src/i18n/it.tsv b/crates/ui-egui/src/i18n/it.tsv
-index 75ef4c7..f1db7d9 100644
+index 75ef4c7..8fb2fc1 100644
 --- a/crates/ui-egui/src/i18n/it.tsv
 +++ b/crates/ui-egui/src/i18n/it.tsv
-@@ -2424,3 +2424,25 @@ count	occurrences	ripetizioni
+@@ -2424,3 +2424,27 @@ count	occurrences	ripetizioni
  	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	Un server non ha risposto come previsto. Controlla le impostazioni o continua comunque: MailCraft continua a provare a connettersi.
  	Add anyway	Aggiungi comunque
  	Save anyway	Salva comunque
@@ -1015,11 +1091,13 @@ index 75ef4c7..f1db7d9 100644
 +	Translating needs a language model on this computer ({size}). It's downloaded once, and your messages never leave this computer.	Per tradurre serve un modello linguistico su questo computer ({size}). Si scarica una sola volta e i tuoi messaggi non lasciano mai questo computer.
 +	Dictation needs speech models on this computer ({size}). They're downloaded once, and your voice never leaves this computer.	Per dettare servono modelli vocali su questo computer ({size}). Si scaricano una sola volta e la tua voce non lascia mai questo computer.
 +	Emoji	Emoji
++	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Questo è MailCraft Çeviri, non una versione ufficiale di MailCraft: MailCraft di Zinadin Zidan e dei collaboratori di MailCraft, con l'aggiunta di traduzione, dettatura ed emoji. Segnala i problemi di questa copia sulla sua pagina.
++	This copy's page	Pagina di MailCraft Çeviri
 diff --git a/crates/ui-egui/src/i18n/ja.tsv b/crates/ui-egui/src/i18n/ja.tsv
-index 80608ac..978d5fe 100644
+index 80608ac..2611877 100644
 --- a/crates/ui-egui/src/i18n/ja.tsv
 +++ b/crates/ui-egui/src/i18n/ja.tsv
-@@ -2421,3 +2421,25 @@ count	occurrences	回
+@@ -2421,3 +2421,27 @@ count	occurrences	回
  	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	サーバーが想定どおりに応答しませんでした。設定を確認するか、このまま続行してください。MailCraft は接続を試み続けます。
  	Add anyway	このまま追加
  	Save anyway	このまま保存
@@ -1045,11 +1123,13 @@ index 80608ac..978d5fe 100644
 +	Translating needs a language model on this computer ({size}). It's downloaded once, and your messages never leave this computer.	翻訳にはこのコンピューターに言語モデルが必要です ({size})。ダウンロードは一度だけで、メッセージがこのコンピューターの外に出ることはありません。
 +	Dictation needs speech models on this computer ({size}). They're downloaded once, and your voice never leaves this computer.	音声入力にはこのコンピューターに音声モデルが必要です ({size})。ダウンロードは一度だけで、声がこのコンピューターの外に出ることはありません。
 +	Emoji	絵文字
++	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	これは MailCraft Çeviri で、MailCraft の公式リリースではありません。Zinadin Zidan と MailCraft の貢献者による MailCraft に、翻訳、音声入力、絵文字を追加したものです。このコピーの問題は専用ページで報告してください。
++	This copy's page	MailCraft Çeviri のページ
 diff --git a/crates/ui-egui/src/i18n/ko.tsv b/crates/ui-egui/src/i18n/ko.tsv
-index 23d06f4..fdc5c37 100644
+index 23d06f4..ebb4617 100644
 --- a/crates/ui-egui/src/i18n/ko.tsv
 +++ b/crates/ui-egui/src/i18n/ko.tsv
-@@ -2424,3 +2424,25 @@ count	occurrences	회
+@@ -2424,3 +2424,27 @@ count	occurrences	회
  	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	서버가 예상대로 응답하지 않았습니다. 설정을 확인하거나 그대로 계속하세요. MailCraft가 계속 연결을 시도합니다.
  	Add anyway	그래도 추가
  	Save anyway	그래도 저장
@@ -1075,11 +1155,13 @@ index 23d06f4..fdc5c37 100644
 +	Translating needs a language model on this computer ({size}). It's downloaded once, and your messages never leave this computer.	번역하려면 이 컴퓨터에 언어 모델이 필요합니다({size}). 한 번만 다운로드하며 메시지는 이 컴퓨터를 벗어나지 않습니다.
 +	Dictation needs speech models on this computer ({size}). They're downloaded once, and your voice never leaves this computer.	받아쓰기를 하려면 이 컴퓨터에 음성 모델이 필요합니다({size}). 한 번만 다운로드하며 음성은 이 컴퓨터를 벗어나지 않습니다.
 +	Emoji	이모지
++	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	이 프로그램은 MailCraft Çeviri이며 MailCraft의 공식 릴리스가 아닙니다. Zinadin Zidan과 MailCraft 기여자들이 만든 MailCraft에 번역, 받아쓰기, 이모지를 추가한 것입니다. 이 사본의 문제는 전용 페이지에 알려 주세요.
++	This copy's page	MailCraft Çeviri 페이지
 diff --git a/crates/ui-egui/src/i18n/nl.tsv b/crates/ui-egui/src/i18n/nl.tsv
-index b1d2514..4cf54a0 100644
+index b1d2514..943e3fc 100644
 --- a/crates/ui-egui/src/i18n/nl.tsv
 +++ b/crates/ui-egui/src/i18n/nl.tsv
-@@ -2420,3 +2420,25 @@ count	occurrences	keer
+@@ -2420,3 +2420,27 @@ count	occurrences	keer
  	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	Een server antwoordde niet zoals verwacht. Controleer de instellingen, of ga toch door: MailCraft blijft proberen verbinding te maken.
  	Add anyway	Toch toevoegen
  	Save anyway	Toch opslaan
@@ -1105,11 +1187,13 @@ index b1d2514..4cf54a0 100644
 +	Translating needs a language model on this computer ({size}). It's downloaded once, and your messages never leave this computer.	Voor vertalen is een taalmodel op deze computer nodig ({size}). Het wordt één keer gedownload en uw berichten verlaten deze computer nooit.
 +	Dictation needs speech models on this computer ({size}). They're downloaded once, and your voice never leaves this computer.	Voor dicteren zijn spraakmodellen op deze computer nodig ({size}). Ze worden één keer gedownload en uw stem verlaat deze computer nooit.
 +	Emoji	Emoji
++	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Dit is MailCraft Çeviri, geen officiële MailCraft-versie: MailCraft van Zinadin Zidan en de MailCraft-bijdragers, met vertalen, dicteren en emoji toegevoegd. Meld problemen met dit exemplaar op de eigen pagina ervan.
++	This copy's page	Pagina van MailCraft Çeviri
 diff --git a/crates/ui-egui/src/i18n/pl.tsv b/crates/ui-egui/src/i18n/pl.tsv
-index 5e27352..a7a71ae 100644
+index 5e27352..cdf3f05 100644
 --- a/crates/ui-egui/src/i18n/pl.tsv
 +++ b/crates/ui-egui/src/i18n/pl.tsv
-@@ -2438,3 +2438,25 @@ count	occurrences	wystąpieniach
+@@ -2438,3 +2438,27 @@ count	occurrences	wystąpieniach
  	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	Serwer nie odpowiedział zgodnie z oczekiwaniami. Sprawdź ustawienia lub kontynuuj mimo to: MailCraft będzie dalej próbować się połączyć.
  	Add anyway	Dodaj mimo to
  	Save anyway	Zapisz mimo to
@@ -1135,11 +1219,13 @@ index 5e27352..a7a71ae 100644
 +	Translating needs a language model on this computer ({size}). It's downloaded once, and your messages never leave this computer.	Do tłumaczenia potrzebny jest model językowy na tym komputerze ({size}). Pobiera się go raz, a wiadomości nigdy nie opuszczają tego komputera.
 +	Dictation needs speech models on this computer ({size}). They're downloaded once, and your voice never leaves this computer.	Do dyktowania potrzebne są modele mowy na tym komputerze ({size}). Pobiera się je raz, a Twój głos nigdy nie opuszcza tego komputera.
 +	Emoji	Emoji
++	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	To jest MailCraft Çeviri, a nie oficjalne wydanie MailCraft: MailCraft autorstwa Zinadina Zidana i współtwórców MailCraft, z dodanym tłumaczeniem, dyktowaniem i emoji. Problemy z tą kopią zgłaszaj na jej własnej stronie.
++	This copy's page	Strona MailCraft Çeviri
 diff --git a/crates/ui-egui/src/i18n/pt-br.tsv b/crates/ui-egui/src/i18n/pt-br.tsv
-index 50b4266..353336d 100644
+index 50b4266..5152e5b 100644
 --- a/crates/ui-egui/src/i18n/pt-br.tsv
 +++ b/crates/ui-egui/src/i18n/pt-br.tsv
-@@ -2425,3 +2425,25 @@ count	occurrences	ocorrências
+@@ -2425,3 +2425,27 @@ count	occurrences	ocorrências
  	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	Um servidor não respondeu como esperado. Verifique as configurações ou continue mesmo assim: o MailCraft continua tentando se conectar.
  	Add anyway	Adicionar mesmo assim
  	Save anyway	Salvar mesmo assim
@@ -1165,11 +1251,13 @@ index 50b4266..353336d 100644
 +	Translating needs a language model on this computer ({size}). It's downloaded once, and your messages never leave this computer.	Para traduzir é preciso um modelo de linguagem neste computador ({size}). Ele é baixado uma única vez e suas mensagens nunca saem deste computador.
 +	Dictation needs speech models on this computer ({size}). They're downloaded once, and your voice never leaves this computer.	Para ditar são necessários modelos de voz neste computador ({size}). Eles são baixados uma única vez e sua voz nunca sai deste computador.
 +	Emoji	Emoji
++	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Este é o MailCraft Çeviri, não uma versão oficial do MailCraft: o MailCraft de Zinadin Zidan e dos colaboradores do MailCraft, com tradução, ditado e emojis adicionados. Relate problemas desta cópia na página dela.
++	This copy's page	Página do MailCraft Çeviri
 diff --git a/crates/ui-egui/src/i18n/ro.tsv b/crates/ui-egui/src/i18n/ro.tsv
-index f31022e..6c7eb09 100644
+index f31022e..1778af8 100644
 --- a/crates/ui-egui/src/i18n/ro.tsv
 +++ b/crates/ui-egui/src/i18n/ro.tsv
-@@ -2424,3 +2424,25 @@ count	occurrences	apariții
+@@ -2424,3 +2424,27 @@ count	occurrences	apariții
  	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	Un server nu a răspuns cum era de așteptat. Verificați setările sau continuați oricum: MailCraft încearcă în continuare să se conecteze.
  	Add anyway	Adăugați oricum
  	Save anyway	Salvați oricum
@@ -1195,11 +1283,13 @@ index f31022e..6c7eb09 100644
 +	Translating needs a language model on this computer ({size}). It's downloaded once, and your messages never leave this computer.	Pentru traducere este nevoie de un model lingvistic pe acest computer ({size}). Se descarcă o singură dată, iar mesajele nu părăsesc niciodată acest computer.
 +	Dictation needs speech models on this computer ({size}). They're downloaded once, and your voice never leaves this computer.	Pentru dictare este nevoie de modele vocale pe acest computer ({size}). Se descarcă o singură dată, iar vocea nu părăsește niciodată acest computer.
 +	Emoji	Emoji
++	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Acesta este MailCraft Çeviri, nu o versiune oficială MailCraft: MailCraft de Zinadin Zidan și colaboratorii MailCraft, cu traducere, dictare și emoji adăugate. Raportați problemele acestei copii pe pagina ei.
++	This copy's page	Pagina MailCraft Çeviri
 diff --git a/crates/ui-egui/src/i18n/ru.tsv b/crates/ui-egui/src/i18n/ru.tsv
-index feefe84..d522e0a 100644
+index feefe84..ae758a1 100644
 --- a/crates/ui-egui/src/i18n/ru.tsv
 +++ b/crates/ui-egui/src/i18n/ru.tsv
-@@ -2438,3 +2438,25 @@ count	occurrences	повторений
+@@ -2438,3 +2438,27 @@ count	occurrences	повторений
  	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	Сервер ответил не так, как ожидалось. Проверьте параметры или продолжите всё равно: MailCraft будет и дальше пытаться подключиться.
  	Add anyway	Всё равно добавить
  	Save anyway	Всё равно сохранить
@@ -1225,11 +1315,13 @@ index feefe84..d522e0a 100644
 +	Translating needs a language model on this computer ({size}). It's downloaded once, and your messages never leave this computer.	Для перевода на этом компьютере нужна языковая модель ({size}). Она загружается один раз, а ваши сообщения никогда не покидают этот компьютер.
 +	Dictation needs speech models on this computer ({size}). They're downloaded once, and your voice never leaves this computer.	Для диктовки на этом компьютере нужны речевые модели ({size}). Они загружаются один раз, а ваш голос никогда не покидает этот компьютер.
 +	Emoji	Эмодзи
++	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Это MailCraft Çeviri, а не официальный выпуск MailCraft: MailCraft от Zinadin Zidan и участников проекта MailCraft с добавленными переводом, диктовкой и эмодзи. О проблемах этой копии сообщайте на её собственной странице.
++	This copy's page	Страница MailCraft Çeviri
 diff --git a/crates/ui-egui/src/i18n/sk.tsv b/crates/ui-egui/src/i18n/sk.tsv
-index f1180eb..c3e40f5 100644
+index f1180eb..2b25b0e 100644
 --- a/crates/ui-egui/src/i18n/sk.tsv
 +++ b/crates/ui-egui/src/i18n/sk.tsv
-@@ -2439,3 +2439,25 @@ count	occurrences	opakovaní
+@@ -2439,3 +2439,27 @@ count	occurrences	opakovaní
  	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	Server neodpovedal podľa očakávania. Skontrolujte nastavenia alebo aj tak pokračujte: MailCraft sa bude ďalej pokúšať pripojiť.
  	Add anyway	Aj tak pridať
  	Save anyway	Aj tak uložiť
@@ -1255,11 +1347,13 @@ index f1180eb..c3e40f5 100644
 +	Translating needs a language model on this computer ({size}). It's downloaded once, and your messages never leave this computer.	Na preklad je v tomto počítači potrebný jazykový model ({size}). Stiahne sa raz a vaše správy nikdy neopustia tento počítač.
 +	Dictation needs speech models on this computer ({size}). They're downloaded once, and your voice never leaves this computer.	Na diktovanie sú v tomto počítači potrebné rečové modely ({size}). Stiahnu sa raz a váš hlas nikdy neopustí tento počítač.
 +	Emoji	Emoji
++	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Toto je MailCraft Çeviri, nie oficiálne vydanie MailCraft: MailCraft od Zinadina Zidana a prispievateľov MailCraft s pridaným prekladom, diktovaním a emoji. Problémy s touto kópiou nahláste na jej vlastnej stránke.
++	This copy's page	Stránka MailCraft Çeviri
 diff --git a/crates/ui-egui/src/i18n/tr.tsv b/crates/ui-egui/src/i18n/tr.tsv
-index b236c87..6c1deaf 100644
+index b236c87..2a9dd70 100644
 --- a/crates/ui-egui/src/i18n/tr.tsv
 +++ b/crates/ui-egui/src/i18n/tr.tsv
-@@ -2425,3 +2425,25 @@ count	occurrences	kez
+@@ -2425,3 +2425,27 @@ count	occurrences	kez
  	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	Bir sunucu beklendiği gibi yanıt vermedi. Ayarları denetleyin ya da yine de devam edin: MailCraft bağlanmayı denemeyi sürdürür.
  	Add anyway	Yine de ekle
  	Save anyway	Yine de kaydet
@@ -1285,11 +1379,13 @@ index b236c87..6c1deaf 100644
 +	Translating needs a language model on this computer ({size}). It's downloaded once, and your messages never leave this computer.	Çeviri için bu bilgisayarda bir dil modeli gerekiyor ({size}). Bir kez indirilir; iletileriniz bu bilgisayardan çıkmaz.
 +	Dictation needs speech models on this computer ({size}). They're downloaded once, and your voice never leaves this computer.	Dikte için bu bilgisayarda ses modelleri gerekiyor ({size}). Bir kez indirilir; sesiniz bu bilgisayardan çıkmaz.
 +	Emoji	Emoji
++	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Bu, MailCraft Çeviri'dir; MailCraft'ın resmî sürümü değildir. MailCraft, Zinadin Zidan ve MailCraft'a katkıda bulunanların eseridir; bu kopyaya çeviri, dikte ve emoji eklenmiştir. Bu kopyadaki sorunları lütfen kendi sayfasında bildirin.
++	This copy's page	MailCraft Çeviri'nin sayfası
 diff --git a/crates/ui-egui/src/i18n/zh-hans.tsv b/crates/ui-egui/src/i18n/zh-hans.tsv
-index 3713c48..fd5ff2b 100644
+index 3713c48..2f2e59e 100644
 --- a/crates/ui-egui/src/i18n/zh-hans.tsv
 +++ b/crates/ui-egui/src/i18n/zh-hans.tsv
-@@ -2430,3 +2430,25 @@ count	occurrences	次
+@@ -2430,3 +2430,27 @@ count	occurrences	次
  	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	某个服务器没有按预期应答。请检查设置，或仍然继续：MailCraft 会继续尝试连接。
  	Add anyway	仍然添加
  	Save anyway	仍然保存
@@ -1315,11 +1411,13 @@ index 3713c48..fd5ff2b 100644
 +	Translating needs a language model on this computer ({size}). It's downloaded once, and your messages never leave this computer.	翻译需要在此电脑上安装语言模型（{size}）。只需下载一次，您的邮件绝不会离开此电脑。
 +	Dictation needs speech models on this computer ({size}). They're downloaded once, and your voice never leaves this computer.	听写需要在此电脑上安装语音模型（{size}）。只需下载一次，您的声音绝不会离开此电脑。
 +	Emoji	表情符号
++	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	这是 MailCraft Çeviri，不是 MailCraft 的官方版本：它是 Zinadin Zidan 和 MailCraft 贡献者开发的 MailCraft，另加了翻译、听写和表情符号。此副本的问题请在它自己的页面上报告。
++	This copy's page	MailCraft Çeviri 的页面
 diff --git a/crates/ui-egui/src/i18n/zh-hant.tsv b/crates/ui-egui/src/i18n/zh-hant.tsv
-index 0504a41..4272fbf 100644
+index 0504a41..78412bb 100644
 --- a/crates/ui-egui/src/i18n/zh-hant.tsv
 +++ b/crates/ui-egui/src/i18n/zh-hant.tsv
-@@ -2433,3 +2433,25 @@ count	occurrences	次
+@@ -2433,3 +2433,27 @@ count	occurrences	次
  	A server didn't answer as expected. Check the settings, or go on anyway: MailCraft keeps trying to connect.	某個伺服器沒有按預期回應。請檢查設定，或仍然繼續：MailCraft 會繼續嘗試連線。
  	Add anyway	仍然新增
  	Save anyway	仍然儲存
@@ -1345,6 +1443,8 @@ index 0504a41..4272fbf 100644
 +	Translating needs a language model on this computer ({size}). It's downloaded once, and your messages never leave this computer.	翻譯需要在這部電腦上安裝語言模型（{size}）。只需下載一次，您的郵件絕不會離開這部電腦。
 +	Dictation needs speech models on this computer ({size}). They're downloaded once, and your voice never leaves this computer.	聽寫需要在這部電腦上安裝語音模型（{size}）。只需下載一次，您的聲音絕不會離開這部電腦。
 +	Emoji	表情符號
++	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	這是 MailCraft Çeviri，不是 MailCraft 的官方版本：它是 Zinadin Zidan 和 MailCraft 貢獻者開發的 MailCraft，另外加上翻譯、聽寫和表情符號。此副本的問題請在它自己的頁面上回報。
++	This copy's page	MailCraft Çeviri 的頁面
 diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
 index d0edaee..9d0efbf 100644
 --- a/crates/ui-egui/src/lib.rs
@@ -1390,6 +1490,31 @@ index b924c7f..a7523ef 100644
          Icon::Download => {
              pen.line(&[(8.0, 1.5), (8.0, 10.5)]);
              pen.line(&[(4.5, 7.0), (8.0, 10.5), (11.5, 7.0)]);
+diff --git a/crates/ui-egui/src/look/motion.rs b/crates/ui-egui/src/look/motion.rs
+index 8d5c970..48bdc5e 100644
+--- a/crates/ui-egui/src/look/motion.rs
++++ b/crates/ui-egui/src/look/motion.rs
+@@ -121,6 +121,20 @@ pub fn enabled(ctx: &Context) -> bool {
+     !ctx.data(|d| d.get_temp::<bool>(off_id())).unwrap_or(false)
+ }
+ 
++fn slow_id() -> Id {
++    Id::unique("drawn-by-the-processor")
++}
++
++/// Whether the window is drawn by the processor, with no graphics card: each frame takes it long.
++pub fn drawn_by_processor(ctx: &Context) -> bool {
++    ctx.data(|d| d.get_temp::<bool>(slow_id())).unwrap_or(false)
++}
++
++/// Said once, as the window opens.
++pub fn set_drawn_by_processor(ctx: &Context) {
++    ctx.data_mut(|d| d.insert_temp(slow_id(), true));
++}
++
+ /// Turn motion on or off: egui's own (panels sliding, windows fading, smooth scrolling) too.
+ pub fn set_enabled(ctx: &Context, on: bool) {
+     if enabled(ctx) == on && ctx.global_style().animation_time == if on { NORMAL } else { 0.0 } {
 diff --git a/crates/ui-egui/src/look/theme.rs b/crates/ui-egui/src/look/theme.rs
 index 0fcb5c4..711c98f 100644
 --- a/crates/ui-egui/src/look/theme.rs
@@ -1456,6 +1581,61 @@ index 75c0170..16edf57 100644
  /// Issue #41: a pale tint on a pale page is still a box (a newsletter's light yellow blocks
  /// on light grey, as Outlook shows them); the page's own colour, or one a shade off it, isn't.
  #[test]
+diff --git a/crates/ui-egui/src/panes/backstage.rs b/crates/ui-egui/src/panes/backstage.rs
+index d9bfb1f..341728e 100644
+--- a/crates/ui-egui/src/panes/backstage.rs
++++ b/crates/ui-egui/src/panes/backstage.rs
+@@ -15,6 +15,7 @@ use crate::{Action, Dialog, UiState, UpdateState, widgets};
+ 
+ mod backup;
+ mod data_file;
++mod edition;
+ mod info;
+ #[cfg(test)]
+ pub(crate) use data_file::report_line;
+@@ -651,6 +652,7 @@ fn about(
+             ui.label(RichText::new(tl!("Free and open source · MIT OR Apache-2.0")).color(t.dim));
+         });
+     });
++    edition::edition(t, ui, acts);
+     // The organisation that set MailCraft up here (issue #245), beside MailCraft's own name.
+     if let Some(name) = &s.org.organisation {
+         ui.add_space(10.0);
+diff --git a/crates/ui-egui/src/panes/backstage/edition.rs b/crates/ui-egui/src/panes/backstage/edition.rs
+new file mode 100644
+index 0000000..c849bdf
+--- /dev/null
++++ b/crates/ui-egui/src/panes/backstage/edition.rs
+@@ -0,0 +1,29 @@
++//! File › About in MailCraft Çeviri: whose MailCraft is, and where to report what's wrong with
++//! this copy of it.
++
++use egui::{RichText, Ui};
++
++use crate::Action;
++use crate::theme::Tokens;
++
++/// This edition's own page: what `MAILCRAFT_REPO` names as it's built, as the updater's
++/// (`crates/net/src/updates.rs`).
++const PAGE: Option<&str> = option_env!("MAILCRAFT_REPO");
++
++pub(super) fn edition(t: &Tokens, ui: &mut Ui, acts: &mut Vec<Action>) {
++    ui.add_space(10.0);
++    ui.add(
++        egui::Label::new(
++            RichText::new(tl!(
++                "This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page."
++            ))
++            .color(t.text),
++        )
++        .wrap(),
++    );
++    if let Some(page) = PAGE
++        && ui.link(tl!("This copy's page")).clicked()
++    {
++        acts.push(Action::OpenUrl(format!("https://github.com/{page}")));
++    }
++}
 diff --git a/crates/ui-egui/src/reading.rs b/crates/ui-egui/src/reading.rs
 index 9005b11..e6f353d 100644
 --- a/crates/ui-egui/src/reading.rs
@@ -1635,10 +1815,10 @@ index a751b1c..08011c6 100644
          });
 diff --git a/crates/ui-egui/src/reading/compose/dictate.rs b/crates/ui-egui/src/reading/compose/dictate.rs
 new file mode 100644
-index 0000000..559966d
+index 0000000..be76ccb
 --- /dev/null
 +++ b/crates/ui-egui/src/reading/compose/dictate.rs
-@@ -0,0 +1,162 @@
+@@ -0,0 +1,165 @@
 +//! Dictating the message being written: a microphone in the text's corner, and what's said
 +//! written at the cursor as it's understood. The listening is the platform's
 +//! ([`crate::Services::dictate`]), on this computer.
@@ -1654,6 +1834,9 @@ index 0000000..559966d
 +
 +/// How often what was said is looked for.
 +const LOOK: Duration = Duration::from_millis(100);
++/// The same where the processor draws the window: frames this often, and the microphone's pulse,
++/// took three cores from the models that write what's said, and the first word came after minutes.
++const LOOK_SLOWLY: Duration = Duration::from_millis(500);
 +
 +struct Now {
 +    /// The message dictated into.
@@ -1734,7 +1917,7 @@ index 0000000..559966d
 +        if ended {
 +            self.now = None;
 +        } else {
-+            ctx.request_repaint_after(LOOK);
++            ctx.request_repaint_after(if crate::motion::drawn_by_processor(ctx) { LOOK_SLOWLY } else { LOOK });
 +        }
 +    }
 +}
@@ -1755,7 +1938,7 @@ index 0000000..559966d
 +    let mut ink = if resp.hovered() { t.text } else { t.dim };
 +    if let Some(now) = now {
 +        let time = ui.input(|i| i.time);
-+        let moving = crate::motion::enabled(ui.ctx());
++        let moving = crate::motion::enabled(ui.ctx()) && !crate::motion::drawn_by_processor(ui.ctx());
 +        if on {
 +            ink = t.accent;
 +            // Not before the microphone is on: it's when to start talking.
@@ -2970,10 +3153,10 @@ index a230cea..f4f86f9 100644
  mod form;
 diff --git a/crates/ui-egui/src/tests/writing/dictate.rs b/crates/ui-egui/src/tests/writing/dictate.rs
 new file mode 100644
-index 0000000..c235049
+index 0000000..67970a8
 --- /dev/null
 +++ b/crates/ui-egui/src/tests/writing/dictate.rs
-@@ -0,0 +1,250 @@
+@@ -0,0 +1,271 @@
 +//! Dictating the message being written (`reading/compose/dictate.rs`).
 +
 +use std::sync::mpsc::{Receiver, Sender, TryRecvError, channel};
@@ -3223,6 +3406,27 @@ index 0000000..c235049
 +    assert_eq!(a.session.compose.as_ref().unwrap().body, "One, two, three.");
 +    frame(&ctx, &mut a, vec![key(Key::Z, Modifiers::COMMAND)]);
 +    assert_eq!(a.session.compose.as_ref().unwrap().body, "");
++}
++
++/// Where the processor draws the window, dictating leaves it to the models: no pulse, and few frames.
++#[test]
++fn dictating_draws_seldom_without_a_graphics_card() {
++    let _wide = windows::layout::Dressed::new(SCREEN, "");
++    let (ctx, mut a, asked) = writing("dictate-slow");
++    crate::motion::set_drawn_by_processor(&ctx);
++    press(&ctx, &mut a);
++    let (_, tell, _stopped) = asked.lock().unwrap().pop().unwrap();
++    tell.send(Heard::Ready).unwrap();
++    let mut wait = std::time::Duration::ZERO;
++    // What else moves as a dictation starts settles first.
++    for _ in 0..60 {
++        windows::layout::dress(&mut a);
++        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, SCREEN)), ..Default::default() };
++        let mut out = ctx.run_ui(input, |ui| a.ui(ui));
++        out.textures_delta.clear();
++        wait = out.viewport_output.values().map(|v| v.repaint_delay).min().unwrap_or_default();
++    }
++    assert!(wait >= std::time::Duration::from_millis(200), "{wait:?}");
 +}
 diff --git a/crates/ui-egui/src/tests/writing/emoji.rs b/crates/ui-egui/src/tests/writing/emoji.rs
 new file mode 100644

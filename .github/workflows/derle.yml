@@ -160,6 +160,8 @@ jobs:
         env:
           CRAFT_FONTS_DIR: ${{ github.workspace }}/craft-fonts
           CRAFT_FONTS_REQUIRED: "1"
+          # Güncellemeler ve Hakkında sayfası asıl projeye değil buraya bakar.
+          MAILCRAFT_REPO: hzkucuk/mailcraft-ceviri
         run: |
           export RUSTFLAGS="${CRT:-}"
           cargo build --release --locked -p mailcraft --target ${{ matrix.hedef }}
