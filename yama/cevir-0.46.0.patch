@@ -1,5 +1,5 @@
 diff --git a/Cargo.lock b/Cargo.lock
-index fab8a21..ddae5c3 100644
+index fab8a21..e2012dc 100644
 --- a/Cargo.lock
 +++ b/Cargo.lock
 @@ -4264,7 +4264,7 @@ dependencies = [
@@ -7,7 +7,7 @@ index fab8a21..ddae5c3 100644
  [[package]]
  name = "mailcraft"
 -version = "0.46.0"
-+version = "0.46.2"
++version = "0.46.3"
  dependencies = [
   "arboard",
   "blake2 0.11.0",
@@ -16,7 +16,7 @@ index fab8a21..ddae5c3 100644
  [[package]]
  name = "mailcraft-cli"
 -version = "0.46.0"
-+version = "0.46.2"
++version = "0.46.3"
  dependencies = [
   "chrono",
   "craft-control",
@@ -25,7 +25,7 @@ index fab8a21..ddae5c3 100644
  [[package]]
  name = "mailcraft-engine"
 -version = "0.46.0"
-+version = "0.46.2"
++version = "0.46.3"
  dependencies = [
   "aes-gcm 0.11.1",
   "craft-plist",
@@ -34,7 +34,7 @@ index fab8a21..ddae5c3 100644
  [[package]]
  name = "mailcraft-jmap"
 -version = "0.46.0"
-+version = "0.46.2"
++version = "0.46.3"
  dependencies = [
   "log",
   "mailcraft-mime",
@@ -43,7 +43,7 @@ index fab8a21..ddae5c3 100644
  [[package]]
  name = "mailcraft-keys"
 -version = "0.46.0"
-+version = "0.46.2"
++version = "0.46.3"
  dependencies = [
   "core-foundation 0.10.1",
   "cryptoki",
@@ -52,7 +52,7 @@ index fab8a21..ddae5c3 100644
  [[package]]
  name = "mailcraft-mapi"
 -version = "0.46.0"
-+version = "0.46.2"
++version = "0.46.3"
  dependencies = [
   "windows-registry 0.101.0",
   "winresource",
@@ -61,7 +61,7 @@ index fab8a21..ddae5c3 100644
  [[package]]
  name = "mailcraft-mime"
 -version = "0.46.0"
-+version = "0.46.2"
++version = "0.46.3"
  dependencies = [
   "craft-odf",
   "craft-opc",
@@ -70,7 +70,7 @@ index fab8a21..ddae5c3 100644
  [[package]]
  name = "mailcraft-model"
 -version = "0.46.0"
-+version = "0.46.2"
++version = "0.46.3"
  dependencies = [
   "chrono",
   "chrono-tz",
@@ -79,7 +79,7 @@ index fab8a21..ddae5c3 100644
  [[package]]
  name = "mailcraft-net"
 -version = "0.46.0"
-+version = "0.46.2"
++version = "0.46.3"
  dependencies = [
   "blake2 0.11.0",
   "cfb",
@@ -88,7 +88,7 @@ index fab8a21..ddae5c3 100644
  [[package]]
  name = "mailcraft-pgp"
 -version = "0.46.0"
-+version = "0.46.2"
++version = "0.46.3"
  dependencies = [
   "getrandom 0.4.4",
   "mailcraft-model",
@@ -97,7 +97,7 @@ index fab8a21..ddae5c3 100644
  [[package]]
  name = "mailcraft-print"
 -version = "0.46.0"
-+version = "0.46.2"
++version = "0.46.3"
  dependencies = [
   "harfrust 0.16.2",
   "image",
@@ -106,7 +106,7 @@ index fab8a21..ddae5c3 100644
  [[package]]
  name = "mailcraft-pst"
 -version = "0.46.0"
-+version = "0.46.2"
++version = "0.46.3"
  dependencies = [
   "craft-atomic",
   "log",
@@ -115,7 +115,7 @@ index fab8a21..ddae5c3 100644
  [[package]]
  name = "mailcraft-smime"
 -version = "0.46.0"
-+version = "0.46.2"
++version = "0.46.3"
  dependencies = [
   "aes 0.9.4",
   "aes-gcm 0.11.1",
@@ -124,7 +124,7 @@ index fab8a21..ddae5c3 100644
  [[package]]
  name = "mailcraft-store"
 -version = "0.46.0"
-+version = "0.46.2"
++version = "0.46.3"
  dependencies = [
   "craft-atomic",
   "dirs",
@@ -133,7 +133,7 @@ index fab8a21..ddae5c3 100644
  [[package]]
  name = "mailcraft-ui-egui"
 -version = "0.46.0"
-+version = "0.46.2"
++version = "0.46.3"
  dependencies = [
   "accesskit_consumer",
   "craft-heif",
@@ -142,7 +142,7 @@ index fab8a21..ddae5c3 100644
  [[package]]
  name = "mailcraft-web"
 -version = "0.46.0"
-+version = "0.46.2"
++version = "0.46.3"
  dependencies = [
   "eframe",
   "egui",
@@ -151,12 +151,12 @@ index fab8a21..ddae5c3 100644
  [[package]]
  name = "xtask"
 -version = "0.46.0"
-+version = "0.46.2"
++version = "0.46.3"
  dependencies = [
   "icu_normalizer",
   "png",
 diff --git a/Cargo.toml b/Cargo.toml
-index 59ad97d..4b166a1 100644
+index 59ad97d..eb13d24 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
 @@ -5,7 +5,7 @@ members = ["crates/*", "apps/*", "xtask"]
@@ -164,7 +164,7 @@ index 59ad97d..4b166a1 100644
  
  [workspace.package]
 -version = "0.46.0"
-+version = "0.46.2"
++version = "0.46.3"
  edition = "2024"
  license = "MIT OR Apache-2.0"
  rust-version = "1.98"
@@ -849,6 +849,27 @@ index 9551769..e119d2d 100644
              CalMode::Month => {
                  let (y, m, day) = civil_from_days(d);
                  let total = i64::from(m) - 1 + step;
+diff --git a/crates/engine/src/session/pim/tasks.rs b/crates/engine/src/session/pim/tasks.rs
+index df839f2..c266368 100644
+--- a/crates/engine/src/session/pim/tasks.rs
++++ b/crates/engine/src/session/pim/tasks.rs
+@@ -419,6 +419,16 @@ impl Session {
+         self.pim.values().flat_map(|p| &p.tasks).any(|t| t.task.uid == uid && t.partial)
+     }
+ 
++    /// Whether the task drawn in the calendar as `it` can be given another day there: its list
++    /// can be changed, and its item on the server holds nothing more than it.
++    pub fn task_movable(&self, it: &AgendaItem) -> bool {
++        it.task
++            && self
++                .pim
++                .get(&it.account)
++                .is_some_and(|p| p.tasks.iter().find(|t| t.task.uid == it.uid).is_some_and(|t| !t.partial && p.task_list_writable(&t.list)))
++    }
++
+     fn task_whole(&self, uid: &str) -> Result<(), CmdError> {
+         if self.task_partial(uid) {
+             return Err(CmdError::Disabled("this task has occurrences changed on their own elsewhere: change it there".into()));
 diff --git a/crates/engine/src/tests/calendar/pim.rs b/crates/engine/src/tests/calendar/pim.rs
 index a301daf..ab6ca53 100644
 --- a/crates/engine/src/tests/calendar/pim.rs
@@ -1930,7 +1951,7 @@ index 0000000..c849bdf
 +    }
 +}
 diff --git a/crates/ui-egui/src/panes/calendar.rs b/crates/ui-egui/src/panes/calendar.rs
-index 33be4c4..c337e5c 100644
+index 33be4c4..0fd8752 100644
 --- a/crates/ui-egui/src/panes/calendar.rs
 +++ b/crates/ui-egui/src/panes/calendar.rs
 @@ -1,5 +1,6 @@
@@ -2022,6 +2043,15 @@ index 33be4c4..c337e5c 100644
                  t.text
              } else {
                  t.faint
+@@ -619,7 +627,7 @@ fn month(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], d0: i64, ac
+             for (k, it) in todays.iter().take(shown).enumerate() {
+                 let cr = mr.rect(Rect::from_min_size(at.min + vec2(3.0, 24.0 + pitch * k as f32), vec2(cw - 6.0, chip_h)));
+                 let text = if it.all_day { title_of(it) } else { format!("{} {}", hm(it.start, s), title_of(it)) };
+-                let resp = chip(ui, t, cr, it, &text, s.movable(it));
++                let resp = chip(ui, t, cr, it, &text, s.movable(it) || s.task_movable(it));
+                 if resp.clicked()
+                     && let Some(a) = open(s, it)
+                 {
 @@ -627,9 +635,11 @@ fn month(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], d0: i64, ac
                  }
                  // Dragged to another day (issue #192): the day under the pointer, its time of
@@ -2037,10 +2067,18 @@ index 33be4c4..c337e5c 100644
                      let first = day_of(it.start, s);
                      let by = if it.all_day { (to - d) * 86_400 } else { s.local_midnight(first + to - d) - s.local_midnight(first) };
 diff --git a/crates/ui-egui/src/panes/calendar/days.rs b/crates/ui-egui/src/panes/calendar/days.rs
-index 078ef11..070fb01 100644
+index 078ef11..f27b5b3 100644
 --- a/crates/ui-egui/src/panes/calendar/days.rs
 +++ b/crates/ui-egui/src/panes/calendar/days.rs
-@@ -222,7 +222,9 @@ fn all_day_strip(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], col
+@@ -215,14 +215,16 @@ fn all_day_strip(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], col
+             pos2(strip.min.x + cols.day_x(a, j) + 2.0, strip.min.y + 3.0 + 20.0 * lane as f32),
+             vec2(cols.cw * (b - a + 1) as f32 - 4.0, 18.0),
+         );
+-        let resp = chip(ui, t, m.rect(r), it, &title_of(it), s.movable(it));
++        let resp = chip(ui, t, m.rect(r), it, &title_of(it), s.movable(it) || s.task_movable(it));
+         if resp.clicked()
+             && let Some(act) = open(s, it)
+         {
              acts.push(act);
          }
          // Dragged along the days (issue #192): by as many days as its first column went.
@@ -2063,7 +2101,7 @@ index 078ef11..070fb01 100644
                  let later = moving::quarters((drag.top_left.y - r.min.y) / HOUR * 3600.0);
                  let by = s.local_midnight(cols.day(to)) - day0 + later;
 diff --git a/crates/ui-egui/src/panes/calendar/moving.rs b/crates/ui-egui/src/panes/calendar/moving.rs
-index 91fa04c..9ee054d 100644
+index 91fa04c..d1a751f 100644
 --- a/crates/ui-egui/src/panes/calendar/moving.rs
 +++ b/crates/ui-egui/src/panes/calendar/moving.rs
 @@ -2,7 +2,8 @@
@@ -2072,11 +2110,11 @@ index 91fa04c..9ee054d 100644
  //! dragging leaves it where it was. Its edges, dragged, change when it starts or ends alone
 -//! (issue #318).
 +//! (issue #318). Let go on a day of the side pane's small months, it goes to that day, at its own
-+//! time.
++//! time; a task goes there alone.
  
  use super::*;
  
-@@ -52,6 +53,66 @@ pub(super) fn moved(it: &AgendaItem, by: i64) -> Option<Action> {
+@@ -52,6 +53,103 @@ pub(super) fn moved(it: &AgendaItem, by: i64) -> Option<Action> {
      moved_at(it, by, None)
  }
  
@@ -2109,9 +2147,10 @@ index 91fa04c..9ee054d 100644
 +    });
 +}
 +
-+/// The event `it` dragged over a day of the side pane's small months: that day is ringed, with
-+/// the event's title and the day beside the pointer; let go there, it moves to start that day, at
-+/// the time it had. Whether the pointer is over one (the view's own days don't take it then).
++/// The event or task `it` dragged over a day of the side pane's small months: that day is ringed,
++/// with its title and the day beside the pointer; let go there, an event moves to start that day,
++/// at the time it had, and a task is due then. Whether the drag is dealt with here: not an event's
++/// anywhere else (the view's own days take it then); a task's always, as it goes to no other place.
 +pub(super) fn onto_small_month(s: &Session, t: &Tokens, ui: &Ui, it: &AgendaItem, drag: &Drag, acts: &mut Vec<Action>) -> bool {
 +    let pass = ui.ctx().cumulative_pass_nr();
 +    let over = ui.data(|d| {
@@ -2119,30 +2158,76 @@ index 91fa04c..9ee054d 100644
 +        // This pass's, or the last one's where the side pane is drawn after the days.
 +        (kept.pass.saturating_add(1) >= pass).then(|| kept.days.iter().find(|(r, _)| r.contains(drag.pointer)).copied()).flatten()
 +    });
-+    let Some((r, to)) = over else { return false };
-+    let first = day_of(it.start, s);
-+    let p = ui.ctx().layer_painter(egui::LayerId::new(egui::Order::Foreground, egui::Id::unique("calendar-event-moved")));
++    let Some((r, to)) = over else {
++        if it.task {
++            tag(ui, t, drag.pointer, &title_of(it));
++        }
++        return it.task;
++    };
++    let p = ui.ctx().layer_painter(dragged_layer());
 +    p.circle(r.center(), 12.0, t.accent.gamma_multiply(0.25), egui::Stroke::new(2.0, t.accent));
-+    let label = format!("{} · {}", title_of(it), crate::i18n::date(&dates::day_short(to, &s.clock)));
-+    let galley = widgets::one_line(ui, &label, theme::semibold(crate::sizes::CAPTION), t.text, 260.0);
++    tag(ui, t, drag.pointer, &format!("{} · {}", title_of(it), crate::i18n::date(&dates::day_short(to, &s.clock))));
++    if drag.done {
++        let first = day_of(it.start, s);
++        if it.task {
++            acts.extend(task_moved(s, it, to - first));
++        } else {
++            let by = if it.all_day { (to - first) * 86_400 } else { s.local_midnight(to) - s.local_midnight(first) };
++            acts.extend(moved(it, by));
++        }
++    }
++    true
++}
++
++/// Where what's dragged is drawn: over everything else.
++fn dragged_layer() -> egui::LayerId {
++    egui::LayerId::new(egui::Order::Foreground, egui::Id::unique("calendar-event-moved"))
++}
++
++/// What's dragged, named beside the pointer.
++fn tag(ui: &Ui, t: &Tokens, pointer: Pos2, label: &str) {
++    let galley = widgets::one_line(ui, label, theme::semibold(crate::sizes::CAPTION), t.text, 260.0);
 +    let size = galley.size() + vec2(12.0, 8.0);
 +    // Below the pointer, and within the window (the side pane is at its right in Arabic and Hebrew).
 +    let window = ui.ctx().content_rect();
-+    let x = (drag.pointer.x + 14.0).min(window.max.x - size.x - 4.0).max(window.min.x);
-+    let y = (drag.pointer.y + 18.0).min(window.max.y - size.y - 4.0).max(window.min.y);
-+    let tag = Rect::from_min_size(pos2(x, y), size);
-+    p.rect(tag, 4.0, t.surface, egui::Stroke::new(1.0, t.accent), egui::StrokeKind::Inside);
-+    p.galley(tag.min + vec2(6.0, 4.0), galley, t.text);
-+    if drag.done {
-+        let by = if it.all_day { (to - first) * 86_400 } else { s.local_midnight(to) - s.local_midnight(first) };
-+        acts.extend(moved(it, by));
++    let x = (pointer.x + 14.0).min(window.max.x - size.x - 4.0).max(window.min.x);
++    let y = (pointer.y + 18.0).min(window.max.y - size.y - 4.0).max(window.min.y);
++    let r = Rect::from_min_size(pos2(x, y), size);
++    let p = ui.ctx().layer_painter(dragged_layer());
++    p.rect(r, 4.0, t.surface, egui::Stroke::new(1.0, t.accent), egui::StrokeKind::Inside);
++    p.galley(r.min + vec2(6.0, 4.0), galley, t.text);
++}
++
++/// The task `it` due `days` later, the day it starts and its reminder (at its own time) as much
++/// later: none when it stays where it was.
++fn task_moved(s: &Session, it: &AgendaItem, days: i64) -> Option<Action> {
++    let task = s.find_task(&it.uid).filter(|_| days != 0)?.task;
++    let later = |day: i64| dates::day_string(day.div_euclid(86_400).saturating_add(days));
++    let mut p = json!({"uid": it.uid, "due": later(task.due?)});
++    if let Some(start) = task.start {
++        p["start"] = json!(later(start));
 +    }
-+    true
++    if let Some(at) = task.reminder {
++        let local = s.clock.local(at);
++        let minutes = local.rem_euclid(86_400) / 60;
++        p["reminder"] = json!(format!("{}T{:02}:{:02}", later(local), minutes / 60, minutes % 60));
++    }
++    Some(Action::Run("task.update", p))
 +}
 +
  /// Seconds to the nearest quarter of an hour, as a dragged event steps.
  pub(super) fn quarters(secs: f32) -> i64 {
      (secs / 900.0).round() as i64 * 900
+@@ -62,8 +160,7 @@ pub(super) fn quarters(secs: f32) -> i64 {
+ pub(super) fn ghost(ui: &Ui, t: &Tokens, r: Rect, label: &str) {
+     // Over the other events, within what's shown of the calendar (not over the ribbon above it
+     // when dragged past the hours shown).
+-    let p =
+-        ui.ctx().layer_painter(egui::LayerId::new(egui::Order::Foreground, egui::Id::unique("calendar-event-moved"))).with_clip_rect(ui.clip_rect());
++    let p = ui.ctx().layer_painter(dragged_layer()).with_clip_rect(ui.clip_rect());
+     // On the pane's own colour first: an edge dragged outlines the event over itself, and its
+     // title showed through the new times (issue #318).
+     p.rect_filled(r, 4.0, t.surface);
 diff --git a/crates/ui-egui/src/panes/calendar/schedule.rs b/crates/ui-egui/src/panes/calendar/schedule.rs
 index 1dfea62..1a79347 100644
 --- a/crates/ui-egui/src/panes/calendar/schedule.rs
@@ -3414,10 +3499,10 @@ index 985e57a..2eeb843 100644
      assert!(order.windows(2).all(|w| w[0] < w[1]), "in the usual order: {order:?}");
  }
 diff --git a/crates/ui-egui/src/tests/calendar/moving.rs b/crates/ui-egui/src/tests/calendar/moving.rs
-index cc2e88d..5ae547a 100644
+index cc2e88d..ff9f5e6 100644
 --- a/crates/ui-egui/src/tests/calendar/moving.rs
 +++ b/crates/ui-egui/src/tests/calendar/moving.rs
-@@ -366,3 +366,71 @@ fn the_calendar_runs_from_the_right_in_hebrew() {
+@@ -366,3 +366,111 @@ fn the_calendar_runs_from_the_right_in_hebrew() {
      assert_eq!(when(&a, &uids[i]), (moved.0 + later, moved.1 + later), "a day later in the month");
      crate::i18n::set_current(crate::i18n::Lang::EN);
  }
@@ -3488,6 +3573,46 @@ index cc2e88d..5ae547a 100644
 +    drag(&ctx, &mut a, from, from + egui::vec2(0.0, 2000.0), false);
 +    let by = a.session.local_midnight(day + 7) - a.session.local_midnight(day);
 +    assert_eq!(when(&a, &uids[0]), (start + by, end + by));
++}
++
++/// A task dragged from the calendar onto a day of the small month is due that day, what it starts
++/// and reminds at as much later; let go anywhere else, or with Esc, it stays.
++#[test]
++fn a_task_dropped_on_the_small_month_is_due_that_day() {
++    const DAY: i64 = 86_400;
++    for mode in ["day", "week", "twoWeeks", "month"] {
++        let (mut a, ctx, _, _) = calendar_with(&format!("move-task-{mode}"), mode, &[]);
++        let (y, m, _) = mailcraft_engine::model::dates::civil_from_days(a.session.cal_day());
++        let day = mailcraft_engine::model::dates::days_from_civil(y, m, 14);
++        let string = mailcraft_engine::model::dates::day_string;
++        a.run("calendar.goto", json!({"date": string(day)}));
++        while let Some(it) = a.session.agenda(a.session.local_midnight(day), a.session.local_midnight(day + 1)).into_iter().next() {
++            a.session.run("event.delete", &json!({"uid": it.uid})).unwrap();
++        }
++        let made =
++            json!({"title": "Invoice", "start": string(day - 2), "due": string(day), "reminder": format!("{}T09:30", string(day)), "notes": "Kept"});
++        let uid = a.session.run("task.create", &made).unwrap()["uid"].as_str().unwrap().to_string();
++        for _ in 0..3 {
++            texts(&ctx, &mut a, vec![]);
++        }
++        let before = a.session.find_task(&uid).unwrap().task;
++        let drawn = texts(&ctx, &mut a, vec![]);
++        let from = at(&drawn, "Invoice").center();
++        let to = small_month_day(&drawn, day + 8);
++        drag(&ctx, &mut a, from, to, true);
++        drag(&ctx, &mut a, from, from + egui::vec2(180.0, 60.0), false);
++        assert_eq!(a.session.find_task(&uid).unwrap().task, before, "it stays in {mode}");
++        drag(&ctx, &mut a, from, to, false);
++        let t = a.session.find_task(&uid).unwrap().task;
++        assert_eq!((t.due, t.start), (Some((day + 8) * DAY), Some((day + 6) * DAY)), "in {mode}");
++        assert_eq!(t.reminder.map(|r| a.session.clock.local(r)), Some((day + 8) * DAY + 9 * 3600 + 1800), "in {mode}");
++        assert_eq!((t.title.as_str(), t.notes.as_str()), ("Invoice", "Kept"));
++        assert!(a.ui.dialog.is_none(), "dragged, not opened");
++        a.run("calendar.goto", json!({"date": string(day + 8)}));
++        for _ in 0..3 {
++            texts(&ctx, &mut a, vec![]);
++        }
++    }
 +}
 diff --git a/crates/ui-egui/src/tests/reading.rs b/crates/ui-egui/src/tests/reading.rs
 index 23e7746..d9f1b1d 100644

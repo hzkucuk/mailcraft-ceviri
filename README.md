@@ -27,6 +27,7 @@ Yalnızca posta programını istiyorsanız aslını kurun: <https://github.com/Z
 | **Bilgisayara inen modeller** | Çeviri ve dikte Windows ve Linux'ta da bilgisayarın içinde çalışır. | 0.46.0 |
 | **Takvimde 2 hafta** | İçinde bulunulan haftayla sonraki alt alta görünür. | 0.46.2 |
 | **Küçük takvime sürükleme** | Takvim kaydı, soldaki küçük takvimde istenen günün üstüne bırakılarak taşınır; saati değişmez. | 0.46.2 |
+| **Görevi sürükleme** | Takvimde görünen görev de küçük takvime bırakılır; son tarihi o gün olur. | 0.46.3 |
 
 Bunların dışında gördüğünüz her şey (posta, takvim, kişiler, görevler, notlar) MailCraft'ın kendisidir.
 Her sürümde neyin değiştiği [sürümler sayfasında](https://github.com/hzkucuk/mailcraft-ceviri/releases) yazar.

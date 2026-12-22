@@ -173,8 +173,9 @@ Mikrofonun altındaki gülen yüze basın ve listeden seçin. Emoji, imlecin old
 - **2 hafta** düğmesi, içinde bulunduğunuz haftayla sonrakini alt alta gösterir. Oklar ikişer hafta ilerler.
 - Bir kaydı başka güne almak için tutup soldaki küçük takvimde o günün üstüne bırakın. Saati değişmez. Vazgeçmek için bırakmadan **Esc**'ye basın.
 - Başka bir aya taşıyacaksanız önce küçük takvimin okuyla o aya geçin.
+- Takvimde görünen bir görevi de böyle taşıyabilirsiniz: son tarihi bıraktığınız gün olur, başlangıcı ve hatırlatması da aynı gün sayısı kadar kayar. Görevler yalnız küçük takvime bırakılır.
 
-Başkasının düzenlediği toplantılar ve görevler sürüklenmez.
+Başkasının düzenlediği toplantılar sürüklenmez.
 
 ![Takvimin 2 haftalık görünümü, solda küçük takvim](resimler/takvim.png)
 

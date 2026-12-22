@@ -88,12 +88,13 @@ MailCraft Çeviri'yi kapat, `yedek/MailCraft.app`'i Uygulamalar'a geri taşı. �
 ## Takvim (22 Aralık 2026, kullanıcı istedi)
 
 - 2 haftalık görünüm (`CalMode::TwoWeeks`): aylık görünümün çizimiyle iki satır; oklar 14 gün gider.
-- Kaydı soldaki küçük takvimin gününe sürükleyip bırakma (`panes/calendar/moving.rs`, `onto_small_month`); saati korunur. Görevler ve başkasının toplantıları sürüklenmez.
-- Sürüm 0.46.2.
+- Kaydı soldaki küçük takvimin gününe sürükleyip bırakma (`panes/calendar/moving.rs`, `onto_small_month`); saati korunur. Başkasının toplantıları sürüklenmez.
+- Görevler de küçük takvime bırakılır (0.46.3): son tarih, başlangıç ve hatırlatma birlikte kayar (`task_moved`, `task.update` ile); büyük takvimde başka güne bırakılınca yerinde kalır.
+- Sürümler: 0.46.2, 0.46.3.
 
 ## Durum: rafta (22 Aralık 2026)
 
-- Son sürüm: v0.46.2 (Windows x64 ve ARM, Mac, Linux). Yalnız bir sorun çıkarsa ya da kullanıcı isterse dokunulur.
+- Son sürüm: v0.46.3 (Windows x64 ve ARM, Mac, Linux). Yalnız bir sorun çıkarsa ya da kullanıcı isterse dokunulur.
 - Denendi: 0.46.0'dan 0.46.1'e kendiliğinden güncelleme (Mac; Windows ARM, taşınabilir kopya), Windows'ta hazır ses kaydıyla dikte, Mac'te Hotmail girişi.
 - Denenmedi: Windows'ta gerçek mikrofonla dikte; `.msi` ve Linux paketlerinin kendiliğinden güncellenmesi; x64 Windows sürümü gerçek bilgisayarda.
 - Eklemelerimizin simgesi: `belge/resimler/simge.svg` (README ve belgede). Programın Hakkında sayfasında yok; sonraki sürüm çıkarsa eklenebilir.
