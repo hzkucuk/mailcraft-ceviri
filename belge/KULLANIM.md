@@ -176,6 +176,8 @@ Mikrofonun altındaki gülen yüze basın ve listeden seçin. Emoji, imlecin old
 
 Başkasının düzenlediği toplantılar ve görevler sürüklenmez.
 
+![Takvimin 2 haftalık görünümü, solda küçük takvim](resimler/takvim.png)
+
 ## 9. Güncelleyin
 
 Program yeni sürümü kendisi arar ve arka planda indirir. Hazır olunca pencerede bir çubuk çıkar:
