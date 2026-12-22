@@ -17,8 +17,9 @@ ekledik.
 5. [Bir postayı çevirin](#5-bir-postayı-çevirin)
 6. [Konuşarak yazın](#6-konuşarak-yazın)
 7. [Emoji ekleyin](#7-emoji-ekleyin)
-8. [Güncelleyin](#8-güncelleyin)
-9. [Bir sorun mu var?](#9-bir-sorun-mu-var)
+8. [Takvimi kullanın](#8-takvimi-kullanın)
+9. [Güncelleyin](#9-güncelleyin)
+10. [Bir sorun mu var?](#10-bir-sorun-mu-var)
 
 ## 1. Bilgisayarınız uygun mu?
 
@@ -167,7 +168,15 @@ Mikrofonun altındaki gülen yüze basın ve listeden seçin. Emoji, imlecin old
 
 ![Gülen yüze basınca açılan emoji listesi](resimler/emoji.png)
 
-## 8. Güncelleyin
+## 8. Takvimi kullanın
+
+- **2 hafta** düğmesi, içinde bulunduğunuz haftayla sonrakini alt alta gösterir. Oklar ikişer hafta ilerler.
+- Bir kaydı başka güne almak için tutup soldaki küçük takvimde o günün üstüne bırakın. Saati değişmez. Vazgeçmek için bırakmadan **Esc**'ye basın.
+- Başka bir aya taşıyacaksanız önce küçük takvimin okuyla o aya geçin.
+
+Başkasının düzenlediği toplantılar ve görevler sürüklenmez.
+
+## 9. Güncelleyin
 
 Program yeni sürümü kendisi arar ve arka planda indirir. Hazır olunca pencerede bir çubuk çıkar:
 
@@ -187,7 +196,7 @@ Beklemeden denetlemek için **Dosya › Hakkında** sayfasında **Güncellemeler
 Kendiliğinden güncelleme 0.46.0 ile geldi. Sizdeki daha eskiyse yeni sürümü bir kez
 [2. adımdaki](#2-dosyayı-indirin) gibi kendiniz indirip kurun.
 
-## 9. Bir sorun mu var?
+## 10. Bir sorun mu var?
 
 | Gördüğünüz | Yapmanız gereken |
 |---|---|

@@ -1,5 +1,5 @@
 diff --git a/Cargo.lock b/Cargo.lock
-index fab8a21..eb04762 100644
+index fab8a21..ddae5c3 100644
 --- a/Cargo.lock
 +++ b/Cargo.lock
 @@ -4264,7 +4264,7 @@ dependencies = [
@@ -7,7 +7,7 @@ index fab8a21..eb04762 100644
  [[package]]
  name = "mailcraft"
 -version = "0.46.0"
-+version = "0.46.1"
++version = "0.46.2"
  dependencies = [
   "arboard",
   "blake2 0.11.0",
@@ -16,7 +16,7 @@ index fab8a21..eb04762 100644
  [[package]]
  name = "mailcraft-cli"
 -version = "0.46.0"
-+version = "0.46.1"
++version = "0.46.2"
  dependencies = [
   "chrono",
   "craft-control",
@@ -25,7 +25,7 @@ index fab8a21..eb04762 100644
  [[package]]
  name = "mailcraft-engine"
 -version = "0.46.0"
-+version = "0.46.1"
++version = "0.46.2"
  dependencies = [
   "aes-gcm 0.11.1",
   "craft-plist",
@@ -34,7 +34,7 @@ index fab8a21..eb04762 100644
  [[package]]
  name = "mailcraft-jmap"
 -version = "0.46.0"
-+version = "0.46.1"
++version = "0.46.2"
  dependencies = [
   "log",
   "mailcraft-mime",
@@ -43,7 +43,7 @@ index fab8a21..eb04762 100644
  [[package]]
  name = "mailcraft-keys"
 -version = "0.46.0"
-+version = "0.46.1"
++version = "0.46.2"
  dependencies = [
   "core-foundation 0.10.1",
   "cryptoki",
@@ -52,7 +52,7 @@ index fab8a21..eb04762 100644
  [[package]]
  name = "mailcraft-mapi"
 -version = "0.46.0"
-+version = "0.46.1"
++version = "0.46.2"
  dependencies = [
   "windows-registry 0.101.0",
   "winresource",
@@ -61,7 +61,7 @@ index fab8a21..eb04762 100644
  [[package]]
  name = "mailcraft-mime"
 -version = "0.46.0"
-+version = "0.46.1"
++version = "0.46.2"
  dependencies = [
   "craft-odf",
   "craft-opc",
@@ -70,7 +70,7 @@ index fab8a21..eb04762 100644
  [[package]]
  name = "mailcraft-model"
 -version = "0.46.0"
-+version = "0.46.1"
++version = "0.46.2"
  dependencies = [
   "chrono",
   "chrono-tz",
@@ -79,7 +79,7 @@ index fab8a21..eb04762 100644
  [[package]]
  name = "mailcraft-net"
 -version = "0.46.0"
-+version = "0.46.1"
++version = "0.46.2"
  dependencies = [
   "blake2 0.11.0",
   "cfb",
@@ -88,7 +88,7 @@ index fab8a21..eb04762 100644
  [[package]]
  name = "mailcraft-pgp"
 -version = "0.46.0"
-+version = "0.46.1"
++version = "0.46.2"
  dependencies = [
   "getrandom 0.4.4",
   "mailcraft-model",
@@ -97,7 +97,7 @@ index fab8a21..eb04762 100644
  [[package]]
  name = "mailcraft-print"
 -version = "0.46.0"
-+version = "0.46.1"
++version = "0.46.2"
  dependencies = [
   "harfrust 0.16.2",
   "image",
@@ -106,7 +106,7 @@ index fab8a21..eb04762 100644
  [[package]]
  name = "mailcraft-pst"
 -version = "0.46.0"
-+version = "0.46.1"
++version = "0.46.2"
  dependencies = [
   "craft-atomic",
   "log",
@@ -115,7 +115,7 @@ index fab8a21..eb04762 100644
  [[package]]
  name = "mailcraft-smime"
 -version = "0.46.0"
-+version = "0.46.1"
++version = "0.46.2"
  dependencies = [
   "aes 0.9.4",
   "aes-gcm 0.11.1",
@@ -124,7 +124,7 @@ index fab8a21..eb04762 100644
  [[package]]
  name = "mailcraft-store"
 -version = "0.46.0"
-+version = "0.46.1"
++version = "0.46.2"
  dependencies = [
   "craft-atomic",
   "dirs",
@@ -133,7 +133,7 @@ index fab8a21..eb04762 100644
  [[package]]
  name = "mailcraft-ui-egui"
 -version = "0.46.0"
-+version = "0.46.1"
++version = "0.46.2"
  dependencies = [
   "accesskit_consumer",
   "craft-heif",
@@ -142,7 +142,7 @@ index fab8a21..eb04762 100644
  [[package]]
  name = "mailcraft-web"
 -version = "0.46.0"
-+version = "0.46.1"
++version = "0.46.2"
  dependencies = [
   "eframe",
   "egui",
@@ -151,12 +151,12 @@ index fab8a21..eb04762 100644
  [[package]]
  name = "xtask"
 -version = "0.46.0"
-+version = "0.46.1"
++version = "0.46.2"
  dependencies = [
   "icu_normalizer",
   "png",
 diff --git a/Cargo.toml b/Cargo.toml
-index 59ad97d..282864f 100644
+index 59ad97d..4b166a1 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
 @@ -5,7 +5,7 @@ members = ["crates/*", "apps/*", "xtask"]
@@ -164,7 +164,7 @@ index 59ad97d..282864f 100644
  
  [workspace.package]
 -version = "0.46.0"
-+version = "0.46.1"
++version = "0.46.2"
  edition = "2024"
  license = "MIT OR Apache-2.0"
  rust-version = "1.98"
@@ -748,6 +748,133 @@ index 0219106..364bcb5 100644
           [ $ok -eq 0 ] && rm -rf {b}.old && mv {b} {b}.old && {{ mv {b}.new {b} && put=1 || mv {b}.old {b}; }}; }}; \
           rm -rf {b}.new {b}.old; [ $put -eq 1 ] && rm -f {d}"
      )
+diff --git a/crates/engine/src/cmd/pim.rs b/crates/engine/src/cmd/pim.rs
+index 112348c..8168eb5 100644
+--- a/crates/engine/src/cmd/pim.rs
++++ b/crates/engine/src/cmd/pim.rs
+@@ -40,13 +40,14 @@ pub(super) fn commands() -> Vec<CommandSpec> {
+                 "day" => crate::CalMode::Day,
+                 "workWeek" | "workweek" => crate::CalMode::WorkWeek,
+                 "week" => crate::CalMode::Week,
++                "twoWeeks" | "twoweeks" => crate::CalMode::TwoWeeks,
+                 "month" => crate::CalMode::Month,
+                 "schedule" => crate::CalMode::Schedule,
+                 other => return Err(CmdError::Params(format!("unknown view `{other}`"))),
+             };
+             s.cal_goto(None, 0)
+         }).agents_free(MOVES)
+-        .params(r#"{"mode": "day"|"workWeek"|"week"|"month"|"schedule"}"#),
++        .params(r#"{"mode": "day"|"workWeek"|"week"|"twoWeeks"|"month"|"schedule"}"#),
+         CommandSpec::new("calendar.goto", "Go to a date", "Calendar › Go to", |s, v| s.cal_goto(p::str(v, "date"), p::i64(v, "step").unwrap_or(0))).agents_free(MOVES)
+             .params(r#"{"date"?: "YYYY-MM-DD"|"today", "step"?: number (days, weeks or months, as on screen)}"#),
+         CommandSpec::new("calendar.events", "Events", "Calendar", |s, v| {
+diff --git a/crates/engine/src/cmd/printing/pim.rs b/crates/engine/src/cmd/printing/pim.rs
+index cec4790..af1f754 100644
+--- a/crates/engine/src/cmd/printing/pim.rs
++++ b/crates/engine/src/cmd/printing/pim.rs
+@@ -344,7 +344,7 @@ impl Session {
+         let to = to.clamp(from.saturating_add(1), from.saturating_add(MAX_DAYS));
+         let items: Vec<AgendaItem> =
+             self.agenda(self.local_midnight(from), self.local_midnight(to)).into_iter().filter(|i| !i.task).take(MAX_ROWS).collect();
+-        let title = if shown && to - from > 7 {
++        let title = if shown && to - from > 14 {
+             // A month as it's shown: its name, as the month view's heading.
+             let (year, month, _) = dates::civil_from_days(from + (to - from) / 2);
+             let name = (self.mail_words.date)(dates::month_short(month));
+@@ -399,8 +399,13 @@ impl Session {
+         }
+         let weeks = n > 7;
+         let columns = if weeks { 7 } else { n.max(1) };
+-        // A week's box is as tall as the page has room for; a month's, a sixth of that.
+-        let tall = if weeks { 88.0 } else { 560.0 };
++        // A week's box is as tall as the page has room for; a month's, a sixth of that; two
++        // weeks', half.
++        let tall = match n {
++            ..=7 => 560.0,
++            8..=14 => 264.0,
++            _ => 88.0,
++        };
+         // The month shown: its days in full, the days around it faint.
+         let month = dates::civil_from_days(from + n / 2).1;
+         let line = Some(print::Line { width: 0.5, color: LINE });
+@@ -424,7 +429,7 @@ impl Session {
+             for d in first..(first + columns).min(to) {
+                 let (_, m, day) = dates::civil_from_days(d);
+                 let heading = if weeks { day.to_string() } else { self.print_day(d) };
+-                let mut lines = vec![vec![print::Run { color: (weeks && m != month).then_some(DIM), ..bold(heading) }]];
++                let mut lines = vec![vec![print::Run { color: (n > 14 && m != month).then_some(DIM), ..bold(heading) }]];
+                 for i in on(d) {
+                     let at = if i.all_day { String::new() } else { format!("{} ", self.print_hm(i.start)) };
+                     lines.push(vec![
+diff --git a/crates/engine/src/session/pim.rs b/crates/engine/src/session/pim.rs
+index 7cb7404..d58c0b6 100644
+--- a/crates/engine/src/session/pim.rs
++++ b/crates/engine/src/session/pim.rs
+@@ -77,6 +77,8 @@ pub enum CalMode {
+     WorkWeek,
+     #[default]
+     Week,
++    /// Two weeks, one under the other, from the one the day is in.
++    TwoWeeks,
+     Month,
+     /// A day's hours across, a row for each calendar shown (Outlook's Schedule view, issue
+     /// #141): when several people are free together.
+diff --git a/crates/engine/src/session/pim/agenda.rs b/crates/engine/src/session/pim/agenda.rs
+index 9551769..e119d2d 100644
+--- a/crates/engine/src/session/pim/agenda.rs
++++ b/crates/engine/src/session/pim/agenda.rs
+@@ -60,7 +60,8 @@ impl Session {
+ 
+     /// The local days on screen: a day (the Schedule view's too), the work week (from its first
+     /// worked day to its last, issue #185: `cal_day_list` has those alone), the week (from its
+-    /// first day, Monday unless another is chosen, issue #444) or the weeks of the month.
++    /// first day, Monday unless another is chosen, issue #444), that week and the next, or the
++    /// weeks of the month.
+     pub fn cal_days(&self) -> (i64, i64) {
+         let d = self.cal_day();
+         let week = |x: i64| self.clock.week_of(x);
+@@ -72,6 +73,7 @@ impl Session {
+                 [] => (week(d), week(d) + 5),
+             },
+             CalMode::Week => (week(d), week(d) + 7),
++            CalMode::TwoWeeks => (week(d), week(d) + 14),
+             CalMode::Month => {
+                 let (y, m, _) = civil_from_days(d);
+                 let first = week(days_from_civil(y, m, 1));
+@@ -106,6 +108,7 @@ impl Session {
+         d = match self.cal_mode {
+             CalMode::Day | CalMode::Schedule => d + step,
+             CalMode::WorkWeek | CalMode::Week => d + 7 * step,
++            CalMode::TwoWeeks => d + 14 * step,
+             CalMode::Month => {
+                 let (y, m, day) = civil_from_days(d);
+                 let total = i64::from(m) - 1 + step;
+diff --git a/crates/engine/src/tests/calendar/pim.rs b/crates/engine/src/tests/calendar/pim.rs
+index a301daf..ab6ca53 100644
+--- a/crates/engine/src/tests/calendar/pim.rs
++++ b/crates/engine/src/tests/calendar/pim.rs
+@@ -505,6 +505,21 @@ fn reminders_come_snooze_and_go() {
+     }
+ }
+ 
++/// Two weeks: the week the day is in and the next, moving two weeks at a time.
++#[test]
++fn two_weeks_are_shown_and_stepped_together() {
++    let mut s = sample_session("two-weeks");
++    let days = |s: &Session| (mailcraft_model::dates::day_string(s.cal_days().0), s.cal_day_list().len());
++    // Saturday 2026-10-24.
++    s.run("calendar.goto", &json!({"date": "2026-10-24"})).unwrap();
++    s.run("calendar.view", &json!({"mode": "twoWeeks"})).unwrap();
++    assert_eq!(days(&s), ("2026-10-19".to_string(), 14));
++    s.run("calendar.goto", &json!({"step": 1})).unwrap();
++    assert_eq!(days(&s), ("2026-11-02".to_string(), 14));
++    s.run("calendar.goto", &json!({"step": -1})).unwrap();
++    assert_eq!(days(&s), ("2026-10-19".to_string(), 14));
++}
++
+ /// The work week: Monday to Friday of the week the day is in, moving a week at a time.
+ #[test]
+ fn the_work_week_is_monday_to_friday() {
 diff --git a/crates/net/src/updates.rs b/crates/net/src/updates.rs
 index c563c4a..c71816c 100644
 --- a/crates/net/src/updates.rs
@@ -871,6 +998,27 @@ index 326a497..19fbb42 100644
              Action::SetLanguage(l) => {
                  if !self.session.org.language.as_ref().is_some_and(|g| g.locked) {
                      self.ui.language = l;
+diff --git a/crates/ui-egui/src/app/chrome/ribbon/modules.rs b/crates/ui-egui/src/app/chrome/ribbon/modules.rs
+index 0bf65ef..1cf5022 100644
+--- a/crates/ui-egui/src/app/chrome/ribbon/modules.rs
++++ b/crates/ui-egui/src/app/chrome/ribbon/modules.rs
+@@ -268,7 +268,7 @@ fn calendars(s: &Session) -> usize {
+     s.pim.values().map(|p| p.calendars.len()).sum()
+ }
+ 
+-/// The calendar's views (Day, Work week, Week, Month, Schedule), the one shown lit (it was drawn
++/// The calendar's views (Day, Work week, Week, Two weeks, Month, Schedule), the one shown lit (it was drawn
+ /// off, as if it couldn't be used), each with its own icon; and its calendars side by side.
+ fn calendar_views(ui: &mut Ui, s: &Session, t: Tokens, acts: &mut Vec<Action>) {
+     views(ui, s, t, acts);
+@@ -281,6 +281,7 @@ fn views(ui: &mut Ui, s: &Session, t: Tokens, acts: &mut Vec<Action>) {
+         (CalMode::Day, Icon::ViewDay, "Day", "day"),
+         (CalMode::WorkWeek, Icon::ViewWorkWeek, "Work week", "workWeek"),
+         (CalMode::Week, Icon::ViewWeek, "Week", "week"),
++        (CalMode::TwoWeeks, Icon::ViewTwoWeeks, "Two weeks", "twoWeeks"),
+         (CalMode::Month, Icon::ViewMonth, "Month", "month"),
+         (CalMode::Schedule, Icon::ViewSchedule, "Schedule", "schedule"),
+     ] {
 diff --git a/crates/ui-egui/src/app/state.rs b/crates/ui-egui/src/app/state.rs
 index 5ed67ee..51c6826 100644
 --- a/crates/ui-egui/src/app/state.rs
@@ -904,10 +1052,18 @@ index 9d02986..604abd0 100644
              self.ui.dialog_for = None;
          }
 diff --git a/crates/ui-egui/src/i18n/ar.tsv b/crates/ui-egui/src/i18n/ar.tsv
-index cfa3ccf..02b6076 100644
+index cfa3ccf..ef4e8c7 100644
 --- a/crates/ui-egui/src/i18n/ar.tsv
 +++ b/crates/ui-egui/src/i18n/ar.tsv
-@@ -2892,3 +2892,27 @@ count	occurrences	مرات
+@@ -522,6 +522,7 @@ letter	Sun	ح
+ 	Starts	يبدأ
+ 	Tentative	مبدئي
+ 	Week	أسبوع
++	Two weeks	أسبوعان
+ 	Your answer:	ردك:
+ 	{from} {month_from} – {to} {month} {year}	{from} {month_from} – {to} {month} {year}
+ 	{from} – {to} {month} {year}	{from} – {to} {month} {year}
+@@ -2892,3 +2893,27 @@ count	occurrences	مرات
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	جلب بريده مفتاحًا آخر غير الذي استوردته، {fingerprint}: لا يُستخدم إلا بعد أن تؤكده.
  	Checking OpenPGP keys	جارٍ فحص مفاتيح OpenPGP
  	Importing your OpenPGP key	جارٍ استيراد مفتاح OpenPGP الخاص بك
@@ -936,10 +1092,18 @@ index cfa3ccf..02b6076 100644
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	هذا MailCraft Çeviri، وليس إصدارًا رسميًا من MailCraft: إنه MailCraft من Zinadin Zidan والمساهمين في MailCraft، مع إضافة الترجمة والإملاء والرموز التعبيرية. يُرجى الإبلاغ عن مشكلات هذه النسخة في صفحتها الخاصة.
 +	This copy's page	صفحة MailCraft Çeviri
 diff --git a/crates/ui-egui/src/i18n/de.tsv b/crates/ui-egui/src/i18n/de.tsv
-index a3aecb8..e846cd6 100644
+index a3aecb8..c10dc5e 100644
 --- a/crates/ui-egui/src/i18n/de.tsv
 +++ b/crates/ui-egui/src/i18n/de.tsv
-@@ -2888,3 +2888,27 @@ count	occurrences	Terminen
+@@ -514,6 +514,7 @@
+ 	Starts	Beginn
+ 	Tentative	Mit Vorbehalt
+ 	Week	Woche
++	Two weeks	Zwei Wochen
+ 	Your answer:	Ihre Antwort:
+ 	{from} {month_from} – {to} {month} {year}	{from}. {month_from} – {to}. {month} {year}
+ 	{from} – {to} {month} {year}	{from}.–{to}. {month} {year}
+@@ -2888,3 +2889,27 @@ count	occurrences	Terminen
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	Seine Mail brachte einen anderen Schlüssel als den, den Sie importiert haben, {fingerprint}: Er wird erst verwendet, wenn Sie ihn bestätigen.
  	Checking OpenPGP keys	OpenPGP-Schlüssel werden geprüft
  	Importing your OpenPGP key	Ihr OpenPGP-Schlüssel wird importiert
@@ -968,10 +1132,18 @@ index a3aecb8..e846cd6 100644
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Das ist MailCraft Çeviri, keine offizielle MailCraft-Version: MailCraft von Zinadin Zidan und den MailCraft-Mitwirkenden, ergänzt um Übersetzung, Diktat und Emojis. Bitte melden Sie Probleme mit dieser Kopie auf ihrer eigenen Seite.
 +	This copy's page	Seite von MailCraft Çeviri
 diff --git a/crates/ui-egui/src/i18n/es.tsv b/crates/ui-egui/src/i18n/es.tsv
-index 8715679..6869899 100644
+index 8715679..b82fb17 100644
 --- a/crates/ui-egui/src/i18n/es.tsv
 +++ b/crates/ui-egui/src/i18n/es.tsv
-@@ -2888,3 +2888,27 @@ count	occurrences	repeticiones
+@@ -514,6 +514,7 @@
+ 	Starts	Empieza
+ 	Tentative	Provisional
+ 	Week	Semana
++	Two weeks	Dos semanas
+ 	Your answer:	Tu respuesta:
+ 	{from} {month_from} – {to} {month} {year}	{from} de {month_from} – {to} de {month} de {year}
+ 	{from} – {to} {month} {year}	{from}–{to} de {month} de {year}
+@@ -2888,3 +2889,27 @@ count	occurrences	repeticiones
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	Su correo trajo otra clave distinta de la que importó, {fingerprint}: solo se usa cuando la confirme.
  	Checking OpenPGP keys	Comprobando claves OpenPGP
  	Importing your OpenPGP key	Importando su clave OpenPGP
@@ -1000,10 +1172,18 @@ index 8715679..6869899 100644
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Esto es MailCraft Çeviri, no una versión oficial de MailCraft: MailCraft, de Zinadin Zidan y los colaboradores de MailCraft, con traducción, dictado y emojis añadidos. Informe de los problemas de esta copia en su propia página.
 +	This copy's page	Página de MailCraft Çeviri
 diff --git a/crates/ui-egui/src/i18n/fr.tsv b/crates/ui-egui/src/i18n/fr.tsv
-index a4616ea..78455c1 100644
+index a4616ea..1a667ad 100644
 --- a/crates/ui-egui/src/i18n/fr.tsv
 +++ b/crates/ui-egui/src/i18n/fr.tsv
-@@ -2888,3 +2888,27 @@ count	occurrences	occurrences
+@@ -514,6 +514,7 @@
+ 	Starts	Début
+ 	Tentative	Provisoire
+ 	Week	Semaine
++	Two weeks	Deux semaines
+ 	Your answer:	Votre réponse :
+ 	{from} {month_from} – {to} {month} {year}	{from} {month_from} – {to} {month} {year}
+ 	{from} – {to} {month} {year}	{from} – {to} {month} {year}
+@@ -2888,3 +2889,27 @@ count	occurrences	occurrences
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	Son courrier a apporté une autre clé que celle que vous avez importée, {fingerprint} : elle n'est utilisée qu'une fois que vous la confirmez.
  	Checking OpenPGP keys	Vérification des clés OpenPGP
  	Importing your OpenPGP key	Importation de votre clé OpenPGP
@@ -1032,10 +1212,18 @@ index a4616ea..78455c1 100644
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Ceci est MailCraft Çeviri, et non une version officielle de MailCraft : MailCraft, de Zinadin Zidan et des contributeurs de MailCraft, avec la traduction, la dictée et les emojis en plus. Signalez les problèmes de cette copie sur sa propre page.
 +	This copy's page	Page de MailCraft Çeviri
 diff --git a/crates/ui-egui/src/i18n/he.tsv b/crates/ui-egui/src/i18n/he.tsv
-index 52dd92c..ec16c3a 100644
+index 52dd92c..825b6b2 100644
 --- a/crates/ui-egui/src/i18n/he.tsv
 +++ b/crates/ui-egui/src/i18n/he.tsv
-@@ -2883,3 +2883,27 @@ count	occurrences	פעמים
+@@ -513,6 +513,7 @@
+ 	Starts	מתחיל
+ 	Tentative	אולי
+ 	Week	שבוע
++	Two weeks	שבועיים
+ 	Your answer:	התשובה שלך:
+ 	{from} {month_from} – {to} {month} {year}	{from} {month_from} – {to} {month} {year}
+ 	{from} – {to} {month} {year}	{from} – {to} {month} {year}
+@@ -2883,3 +2884,27 @@ count	occurrences	פעמים
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	הדואר שלהם הביא מפתח אחר מזה שייבאתם, {fingerprint}: הוא ישמש רק אחרי שתאשרו אותו.
  	Checking OpenPGP keys	בודק מפתחות OpenPGP
  	Importing your OpenPGP key	מייבא את מפתח ה-OpenPGP שלך
@@ -1064,10 +1252,18 @@ index 52dd92c..ec16c3a 100644
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	זהו MailCraft Çeviri, ולא גרסה רשמית של MailCraft: ‏MailCraft מאת Zinadin Zidan ותורמי MailCraft, בתוספת תרגום, הכתבה ואמוג'י. נא לדווח על בעיות בעותק הזה בדף שלו.
 +	This copy's page	הדף של MailCraft Çeviri
 diff --git a/crates/ui-egui/src/i18n/hu.tsv b/crates/ui-egui/src/i18n/hu.tsv
-index af6ab7d..12e392e 100644
+index af6ab7d..b23945c 100644
 --- a/crates/ui-egui/src/i18n/hu.tsv
 +++ b/crates/ui-egui/src/i18n/hu.tsv
-@@ -2888,3 +2888,27 @@ count	occurrences	előfordulás
+@@ -514,6 +514,7 @@
+ 	Starts	Kezdés
+ 	Tentative	Feltételes
+ 	Week	Hét
++	Two weeks	Két hét
+ 	Your answer:	Válaszod:
+ 	{from} {month_from} – {to} {month} {year}	{year}. {month_from} {from}. – {month} {to}.
+ 	{from} – {to} {month} {year}	{year}. {month} {from}–{to}.
+@@ -2888,3 +2889,27 @@ count	occurrences	előfordulás
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	A levele más kulcsot hozott, mint amit importált, {fingerprint}: csak akkor használja, ha megerősíti.
  	Checking OpenPGP keys	OpenPGP-kulcsok ellenőrzése
  	Importing your OpenPGP key	Az OpenPGP-kulcs importálása
@@ -1096,10 +1292,18 @@ index af6ab7d..12e392e 100644
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Ez a MailCraft Çeviri, nem hivatalos MailCraft-kiadás: Zinadin Zidan és a MailCraft közreműködőinek MailCraftja, fordítással, diktálással és emojikkal kiegészítve. A példány hibáit a saját oldalán jelentse.
 +	This copy's page	A MailCraft Çeviri oldala
 diff --git a/crates/ui-egui/src/i18n/it.tsv b/crates/ui-egui/src/i18n/it.tsv
-index c389abe..3e566aa 100644
+index c389abe..c537cd7 100644
 --- a/crates/ui-egui/src/i18n/it.tsv
 +++ b/crates/ui-egui/src/i18n/it.tsv
-@@ -2887,3 +2887,27 @@ count	occurrences	ripetizioni
+@@ -513,6 +513,7 @@
+ 	Starts	Inizio
+ 	Tentative	Provvisorio
+ 	Week	Settimana
++	Two weeks	Due settimane
+ 	Your answer:	La tua risposta:
+ 	{from} {month_from} – {to} {month} {year}	{from} {month_from} – {to} {month} {year}
+ 	{from} – {to} {month} {year}	{from}–{to} {month} {year}
+@@ -2887,3 +2888,27 @@ count	occurrences	ripetizioni
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	La sua posta ha portato una chiave diversa da quella che hai importato, {fingerprint}: viene usata solo quando la confermi.
  	Checking OpenPGP keys	Verifica delle chiavi OpenPGP
  	Importing your OpenPGP key	Importazione della tua chiave OpenPGP
@@ -1128,10 +1332,18 @@ index c389abe..3e566aa 100644
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Questo è MailCraft Çeviri, non una versione ufficiale di MailCraft: MailCraft di Zinadin Zidan e dei collaboratori di MailCraft, con l'aggiunta di traduzione, dettatura ed emoji. Segnala i problemi di questa copia sulla sua pagina.
 +	This copy's page	Pagina di MailCraft Çeviri
 diff --git a/crates/ui-egui/src/i18n/ja.tsv b/crates/ui-egui/src/i18n/ja.tsv
-index 2b59af8..d747fd3 100644
+index 2b59af8..ca1a26a 100644
 --- a/crates/ui-egui/src/i18n/ja.tsv
 +++ b/crates/ui-egui/src/i18n/ja.tsv
-@@ -2884,3 +2884,27 @@ count	occurrences	回
+@@ -513,6 +513,7 @@
+ 	Starts	開始
+ 	Tentative	仮承諾
+ 	Week	週
++	Two weeks	2週間
+ 	Your answer:	回答:
+ 	{from} {month_from} – {to} {month} {year}	{year}年{month_from}{from}日～{month}{to}日
+ 	{from} – {to} {month} {year}	{year}年{month}{from}日～{to}日
+@@ -2884,3 +2885,27 @@ count	occurrences	回
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	このメールは、インポート済みの鍵とは別の鍵 {fingerprint} を届けました。確認するまで使われません。
  	Checking OpenPGP keys	OpenPGP 鍵を確認しています
  	Importing your OpenPGP key	OpenPGP 鍵をインポートしています
@@ -1160,10 +1372,18 @@ index 2b59af8..d747fd3 100644
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	これは MailCraft Çeviri で、MailCraft の公式リリースではありません。Zinadin Zidan と MailCraft の貢献者による MailCraft に、翻訳、音声入力、絵文字を追加したものです。このコピーの問題は専用ページで報告してください。
 +	This copy's page	MailCraft Çeviri のページ
 diff --git a/crates/ui-egui/src/i18n/ko.tsv b/crates/ui-egui/src/i18n/ko.tsv
-index 30f2e56..fffce27 100644
+index 30f2e56..ee0f44c 100644
 --- a/crates/ui-egui/src/i18n/ko.tsv
 +++ b/crates/ui-egui/src/i18n/ko.tsv
-@@ -2887,3 +2887,27 @@ count	occurrences	회
+@@ -513,6 +513,7 @@
+ 	Starts	시작
+ 	Tentative	미정
+ 	Week	주
++	Two weeks	2주
+ 	Your answer:	응답:
+ 	{from} {month_from} – {to} {month} {year}	{year}년 {month_from} {from}일 – {month} {to}일
+ 	{from} – {to} {month} {year}	{year}년 {month} {from}일 – {to}일
+@@ -2887,3 +2888,27 @@ count	occurrences	회
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	메일에 가져온 키와 다른 키 {fingerprint}가 함께 왔습니다. 확인해야만 사용됩니다.
  	Checking OpenPGP keys	OpenPGP 키 확인 중
  	Importing your OpenPGP key	OpenPGP 키 가져오는 중
@@ -1192,10 +1412,18 @@ index 30f2e56..fffce27 100644
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	이 프로그램은 MailCraft Çeviri이며 MailCraft의 공식 릴리스가 아닙니다. Zinadin Zidan과 MailCraft 기여자들이 만든 MailCraft에 번역, 받아쓰기, 이모지를 추가한 것입니다. 이 사본의 문제는 전용 페이지에 알려 주세요.
 +	This copy's page	MailCraft Çeviri 페이지
 diff --git a/crates/ui-egui/src/i18n/nl.tsv b/crates/ui-egui/src/i18n/nl.tsv
-index ac48ebd..71b85b8 100644
+index ac48ebd..c6ef9fa 100644
 --- a/crates/ui-egui/src/i18n/nl.tsv
 +++ b/crates/ui-egui/src/i18n/nl.tsv
-@@ -2883,3 +2883,27 @@ count	occurrences	keer
+@@ -513,6 +513,7 @@
+ 	Starts	Begint
+ 	Tentative	Voorlopig
+ 	Week	Week
++	Two weeks	Twee weken
+ 	Your answer:	Je antwoord:
+ 	{from} {month_from} – {to} {month} {year}	{from} {month_from} – {to} {month} {year}
+ 	{from} – {to} {month} {year}	{from} – {to} {month} {year}
+@@ -2883,3 +2884,27 @@ count	occurrences	keer
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	Hun mail bracht een andere sleutel dan die je hebt geïmporteerd, {fingerprint}: die wordt pas gebruikt als je hem bevestigt.
  	Checking OpenPGP keys	OpenPGP-sleutels controleren
  	Importing your OpenPGP key	Je OpenPGP-sleutel importeren
@@ -1224,10 +1452,18 @@ index ac48ebd..71b85b8 100644
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Dit is MailCraft Çeviri, geen officiële MailCraft-versie: MailCraft van Zinadin Zidan en de MailCraft-bijdragers, met vertalen, dicteren en emoji toegevoegd. Meld problemen met dit exemplaar op de eigen pagina ervan.
 +	This copy's page	Pagina van MailCraft Çeviri
 diff --git a/crates/ui-egui/src/i18n/pl.tsv b/crates/ui-egui/src/i18n/pl.tsv
-index 624a427..2ea21f0 100644
+index 624a427..cb5ac92 100644
 --- a/crates/ui-egui/src/i18n/pl.tsv
 +++ b/crates/ui-egui/src/i18n/pl.tsv
-@@ -2901,3 +2901,27 @@ count	occurrences	wystąpieniach
+@@ -513,6 +513,7 @@
+ 	Starts	Początek
+ 	Tentative	Wstępnie
+ 	Week	Tydzień
++	Two weeks	Dwa tygodnie
+ 	Your answer:	Twoja odpowiedź:
+ 	{from} {month_from} – {to} {month} {year}	{from} {month_from} – {to} {month} {year}
+ 	{from} – {to} {month} {year}	{from}–{to} {month} {year}
+@@ -2901,3 +2902,27 @@ count	occurrences	wystąpieniach
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	Ich poczta przyniosła inny klucz niż ten, który zaimportowano, {fingerprint}: zostanie użyty dopiero po potwierdzeniu.
  	Checking OpenPGP keys	Sprawdzanie kluczy OpenPGP
  	Importing your OpenPGP key	Importowanie Twojego klucza OpenPGP
@@ -1256,10 +1492,18 @@ index 624a427..2ea21f0 100644
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	To jest MailCraft Çeviri, a nie oficjalne wydanie MailCraft: MailCraft autorstwa Zinadina Zidana i współtwórców MailCraft, z dodanym tłumaczeniem, dyktowaniem i emoji. Problemy z tą kopią zgłaszaj na jej własnej stronie.
 +	This copy's page	Strona MailCraft Çeviri
 diff --git a/crates/ui-egui/src/i18n/pt-br.tsv b/crates/ui-egui/src/i18n/pt-br.tsv
-index 360711d..dfa1287 100644
+index 360711d..0968212 100644
 --- a/crates/ui-egui/src/i18n/pt-br.tsv
 +++ b/crates/ui-egui/src/i18n/pt-br.tsv
-@@ -2888,3 +2888,27 @@ count	occurrences	ocorrências
+@@ -514,6 +514,7 @@
+ 	Starts	Começa
+ 	Tentative	Provisório
+ 	Week	Semana
++	Two weeks	Duas semanas
+ 	Your answer:	Sua resposta:
+ 	{from} {month_from} – {to} {month} {year}	{from} de {month_from} – {to} de {month} de {year}
+ 	{from} – {to} {month} {year}	{from}–{to} de {month} de {year}
+@@ -2888,3 +2889,27 @@ count	occurrences	ocorrências
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	O e-mail trouxe outra chave que não a que você importou, {fingerprint}: ela só é usada depois que você a confirmar.
  	Checking OpenPGP keys	Verificando chaves OpenPGP
  	Importing your OpenPGP key	Importando sua chave OpenPGP
@@ -1288,10 +1532,18 @@ index 360711d..dfa1287 100644
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Este é o MailCraft Çeviri, não uma versão oficial do MailCraft: o MailCraft de Zinadin Zidan e dos colaboradores do MailCraft, com tradução, ditado e emojis adicionados. Relate problemas desta cópia na página dela.
 +	This copy's page	Página do MailCraft Çeviri
 diff --git a/crates/ui-egui/src/i18n/ro.tsv b/crates/ui-egui/src/i18n/ro.tsv
-index eefec96..181af27 100644
+index eefec96..47f4a45 100644
 --- a/crates/ui-egui/src/i18n/ro.tsv
 +++ b/crates/ui-egui/src/i18n/ro.tsv
-@@ -2887,3 +2887,27 @@ count	occurrences	apariții
+@@ -512,6 +512,7 @@
+ 	Starts	Început
+ 	Tentative	Provizoriu
+ 	Week	Săptămână
++	Two weeks	Două săptămâni
+ 	Your answer:	Răspunsul tău:
+ 	{from} {month_from} – {to} {month} {year}	{from} {month_from} – {to} {month} {year}
+ 	{from} – {to} {month} {year}	{from}–{to} {month} {year}
+@@ -2887,3 +2888,27 @@ count	occurrences	apariții
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	Mesajele lor au adus o altă cheie decât cea pe care ați importat-o, {fingerprint}: este folosită doar după ce o confirmați.
  	Checking OpenPGP keys	Se verifică cheile OpenPGP
  	Importing your OpenPGP key	Se importă cheia dvs. OpenPGP
@@ -1320,10 +1572,18 @@ index eefec96..181af27 100644
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Acesta este MailCraft Çeviri, nu o versiune oficială MailCraft: MailCraft de Zinadin Zidan și colaboratorii MailCraft, cu traducere, dictare și emoji adăugate. Raportați problemele acestei copii pe pagina ei.
 +	This copy's page	Pagina MailCraft Çeviri
 diff --git a/crates/ui-egui/src/i18n/ru.tsv b/crates/ui-egui/src/i18n/ru.tsv
-index 95fb2f5..87d3c6b 100644
+index 95fb2f5..36ed51c 100644
 --- a/crates/ui-egui/src/i18n/ru.tsv
 +++ b/crates/ui-egui/src/i18n/ru.tsv
-@@ -2901,3 +2901,27 @@ count	occurrences	повторений
+@@ -513,6 +513,7 @@
+ 	Starts	Начало
+ 	Tentative	Под вопросом
+ 	Week	Неделя
++	Two weeks	Две недели
+ 	Your answer:	Ваш ответ:
+ 	{from} {month_from} – {to} {month} {year}	{from} {month_from} – {to} {month} {year}
+ 	{from} – {to} {month} {year}	{from}–{to} {month} {year}
+@@ -2901,3 +2902,27 @@ count	occurrences	повторений
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	Его письма принесли другой ключ, не тот, что вы импортировали: {fingerprint}. Он будет использоваться только после подтверждения.
  	Checking OpenPGP keys	Проверка ключей OpenPGP
  	Importing your OpenPGP key	Импорт вашего ключа OpenPGP
@@ -1352,10 +1612,18 @@ index 95fb2f5..87d3c6b 100644
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Это MailCraft Çeviri, а не официальный выпуск MailCraft: MailCraft от Zinadin Zidan и участников проекта MailCraft с добавленными переводом, диктовкой и эмодзи. О проблемах этой копии сообщайте на её собственной странице.
 +	This copy's page	Страница MailCraft Çeviri
 diff --git a/crates/ui-egui/src/i18n/sk.tsv b/crates/ui-egui/src/i18n/sk.tsv
-index 6416391..8f4e6da 100644
+index 6416391..5fde1da 100644
 --- a/crates/ui-egui/src/i18n/sk.tsv
 +++ b/crates/ui-egui/src/i18n/sk.tsv
-@@ -2902,3 +2902,27 @@ count	occurrences	opakovaní
+@@ -514,6 +514,7 @@
+ 	Starts	Začiatok
+ 	Tentative	Predbežne
+ 	Week	Týždeň
++	Two weeks	Dva týždne
+ 	Your answer:	Vaša odpoveď:
+ 	{from} {month_from} – {to} {month} {year}	{from}. {month_from} – {to}. {month} {year}
+ 	{from} – {to} {month} {year}	{from}. – {to}. {month} {year}
+@@ -2902,3 +2903,27 @@ count	occurrences	opakovaní
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	Ich pošta priniesla iný kľúč než ten, ktorý ste importovali, {fingerprint}: použije sa, až keď ho potvrdíte.
  	Checking OpenPGP keys	Kontrolujú sa kľúče OpenPGP
  	Importing your OpenPGP key	Importuje sa váš kľúč OpenPGP
@@ -1384,10 +1652,18 @@ index 6416391..8f4e6da 100644
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Toto je MailCraft Çeviri, nie oficiálne vydanie MailCraft: MailCraft od Zinadina Zidana a prispievateľov MailCraft s pridaným prekladom, diktovaním a emoji. Problémy s touto kópiou nahláste na jej vlastnej stránke.
 +	This copy's page	Stránka MailCraft Çeviri
 diff --git a/crates/ui-egui/src/i18n/tr.tsv b/crates/ui-egui/src/i18n/tr.tsv
-index efb232f..fe64414 100644
+index efb232f..ffc50fe 100644
 --- a/crates/ui-egui/src/i18n/tr.tsv
 +++ b/crates/ui-egui/src/i18n/tr.tsv
-@@ -2888,3 +2888,27 @@ count	occurrences	kez
+@@ -514,6 +514,7 @@
+ 	Starts	Başlangıç
+ 	Tentative	Belki
+ 	Week	Hafta
++	Two weeks	2 hafta
+ 	Your answer:	Yanıtınız:
+ 	{from} {month_from} – {to} {month} {year}	{from} {month_from} – {to} {month} {year}
+ 	{from} – {to} {month} {year}	{from} – {to} {month} {year}
+@@ -2888,3 +2889,27 @@ count	occurrences	kez
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	Postaları içe aktardığınızdan başka bir anahtar getirdi, {fingerprint}: yalnızca siz onayladıktan sonra kullanılır.
  	Checking OpenPGP keys	OpenPGP anahtarları denetleniyor
  	Importing your OpenPGP key	OpenPGP anahtarınız içe aktarılıyor
@@ -1416,10 +1692,18 @@ index efb232f..fe64414 100644
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Bu, MailCraft Çeviri'dir; MailCraft'ın resmî sürümü değildir. MailCraft, Zinadin Zidan ve MailCraft'a katkıda bulunanların eseridir; bu kopyaya çeviri, dikte ve emoji eklenmiştir. Bu kopyadaki sorunları lütfen kendi sayfasında bildirin.
 +	This copy's page	MailCraft Çeviri'nin sayfası
 diff --git a/crates/ui-egui/src/i18n/zh-hans.tsv b/crates/ui-egui/src/i18n/zh-hans.tsv
-index 4f5651d..2fd11a8 100644
+index 4f5651d..8ba9880 100644
 --- a/crates/ui-egui/src/i18n/zh-hans.tsv
 +++ b/crates/ui-egui/src/i18n/zh-hans.tsv
-@@ -2893,3 +2893,27 @@ count	occurrences	次
+@@ -522,6 +522,7 @@ letter	Sun	日
+ 	Starts	开始
+ 	Tentative	暂定
+ 	Week	周
++	Two weeks	两周
+ 	Your answer:	你的答复:
+ 	{from} {month_from} – {to} {month} {year}	{year}年{month_from}{from}日 – {month}{to}日
+ 	{from} – {to} {month} {year}	{year}年{month}{from}日 – {to}日
+@@ -2893,3 +2894,27 @@ count	occurrences	次
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	其邮件带来了与你导入的不同的另一个密钥 {fingerprint}：只有在你确认后才会使用。
  	Checking OpenPGP keys	正在检查 OpenPGP 密钥
  	Importing your OpenPGP key	正在导入你的 OpenPGP 密钥
@@ -1448,10 +1732,18 @@ index 4f5651d..2fd11a8 100644
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	这是 MailCraft Çeviri，不是 MailCraft 的官方版本：它是 Zinadin Zidan 和 MailCraft 贡献者开发的 MailCraft，另加了翻译、听写和表情符号。此副本的问题请在它自己的页面上报告。
 +	This copy's page	MailCraft Çeviri 的页面
 diff --git a/crates/ui-egui/src/i18n/zh-hant.tsv b/crates/ui-egui/src/i18n/zh-hant.tsv
-index 72fc02d..d40b28f 100644
+index 72fc02d..ccf39d0 100644
 --- a/crates/ui-egui/src/i18n/zh-hant.tsv
 +++ b/crates/ui-egui/src/i18n/zh-hant.tsv
-@@ -2896,3 +2896,27 @@ count	occurrences	次
+@@ -522,6 +522,7 @@ letter	Sun	日
+ 	Starts	開始
+ 	Tentative	暫定
+ 	Week	週
++	Two weeks	兩週
+ 	Your answer:	您的回覆:
+ 	{from} {month_from} – {to} {month} {year}	{year}年{month_from}{from}日 – {month}{to}日
+ 	{from} – {to} {month} {year}	{year}年{month}{from}日 – {to}日
+@@ -2896,3 +2897,27 @@ count	occurrences	次
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	其郵件帶來了與你匯入的不同的另一個金鑰 {fingerprint}：只有在你確認後才會使用。
  	Checking OpenPGP keys	正在檢查 OpenPGP 金鑰
  	Importing your OpenPGP key	正在匯入你的 OpenPGP 金鑰
@@ -1496,10 +1788,18 @@ index 177ebbf..f2b1e55 100644
  
  /// How the app reads HTML from the clipboard, set once at start (the clipboard is the
 diff --git a/crates/ui-egui/src/look/icons.rs b/crates/ui-egui/src/look/icons.rs
-index b924c7f..a7523ef 100644
+index b924c7f..1d6f835 100644
 --- a/crates/ui-egui/src/look/icons.rs
 +++ b/crates/ui-egui/src/look/icons.rs
-@@ -60,6 +60,8 @@ pub enum Icon {
+@@ -34,6 +34,7 @@ pub enum Icon {
+     ViewDay,
+     ViewWorkWeek,
+     ViewWeek,
++    ViewTwoWeeks,
+     ViewMonth,
+     ViewSchedule,
+     /// A list (People's list view; it had a phone).
+@@ -60,6 +61,8 @@ pub enum Icon {
      Template,
      PersonAdd,
      Download,
@@ -1508,7 +1808,23 @@ index b924c7f..a7523ef 100644
      /// Work going on in the background (the Activity button): a pulse, as a heart monitor's line.
      Activity,
      ChevronRight,
-@@ -408,6 +410,15 @@ pub fn paint(p: &Painter, rect: Rect, icon: Icon, color: Color32) {
+@@ -350,6 +353,15 @@ pub fn paint(p: &Painter, rect: Rect, icon: Icon, color: Color32) {
+                 pen.line(&[(x, 5.5), (x, 13.5)]);
+             }
+         }
++        Icon::ViewTwoWeeks => {
++            pen.rect(1.5, 2.5, 14.5, 13.5);
++            for y in [5.5, 9.5] {
++                pen.line(&[(1.5, y), (14.5, y)]);
++            }
++            for x in [4.75, 8.0, 11.25] {
++                pen.line(&[(x, 5.5), (x, 13.5)]);
++            }
++        }
+         Icon::ViewMonth => {
+             pen.rect(1.5, 2.5, 14.5, 13.5);
+             for y in [5.5, 8.2, 10.9] {
+@@ -408,6 +420,15 @@ pub fn paint(p: &Painter, rect: Rect, icon: Icon, color: Color32) {
          Icon::Activity => {
              pen.line(&[(1.5, 8.5), (4.5, 8.5), (6.5, 3.5), (9.5, 13.0), (11.5, 8.5), (14.5, 8.5)]);
          }
@@ -1524,6 +1840,15 @@ index b924c7f..a7523ef 100644
          Icon::Download => {
              pen.line(&[(8.0, 1.5), (8.0, 10.5)]);
              pen.line(&[(4.5, 7.0), (8.0, 10.5), (11.5, 7.0)]);
+@@ -730,7 +751,7 @@ mod tests {
+             ("Drafts", &["Save draft", "Signature", "Edit", "Open"]),
+             ("Person", &["Bcc", "Add to contacts", "New contact"]),
+             ("Star", &["About", "Priority"]),
+-            ("Layout", &["Day", "Work week", "Week", "Month", "Schedule", "Cards"]),
++            ("Layout", &["Day", "Work week", "Week", "Two weeks", "Month", "Schedule", "Cards"]),
+             ("Phone", &["List"]),
+             ("Sync", &["Download"]),
+             ("ListBullet", &["Sort by", "Arrange by"]),
 diff --git a/crates/ui-egui/src/look/motion.rs b/crates/ui-egui/src/look/motion.rs
 index 8d5c970..48bdc5e 100644
 --- a/crates/ui-egui/src/look/motion.rs
@@ -1604,6 +1929,235 @@ index 0000000..c849bdf
 +        acts.push(Action::OpenUrl(format!("https://github.com/{page}")));
 +    }
 +}
+diff --git a/crates/ui-egui/src/panes/calendar.rs b/crates/ui-egui/src/panes/calendar.rs
+index 33be4c4..c337e5c 100644
+--- a/crates/ui-egui/src/panes/calendar.rs
++++ b/crates/ui-egui/src/panes/calendar.rs
+@@ -1,5 +1,6 @@
+-//! The Calendar: a month to pick days from and the calendars in the side pane; a day, a week
+-//! or a month in the main one. Click an empty hour to add an event there, an event to open it.
++//! The Calendar: a month to pick days from and the calendars in the side pane; a day, a week,
++//! two weeks or a month in the main one. Click an empty hour to add an event there, an event to
++//! open it.
+ 
+ use egui::{Align2, Color32, Margin, Pos2, Rect, RichText, Sense, Ui, Vec2, pos2, vec2};
+ use mailcraft_engine::model::dates::{self, civil_from_days, days_from_civil};
+@@ -115,7 +116,7 @@ pub fn title(s: &Session) -> String {
+             let (y, m, _) = civil_from_days(s.cal_day());
+             tf!("{month} {year}", month = month_name(m), year = y)
+         }
+-        CalMode::WorkWeek | CalMode::Week => {
++        CalMode::WorkWeek | CalMode::Week | CalMode::TwoWeeks => {
+             let ((y0, m0, a), (y1, m1, b)) = (civil_from_days(d0), civil_from_days(d1 - 1));
+             if (y0, m0) == (y1, m1) {
+                 tf!("{from} – {to} {month} {year}", from = a, to = b, month = date_month_name(m1), year = y1)
+@@ -321,6 +322,9 @@ fn mini_month(s: &Session, st: &mut UiState, ui: &mut Ui, acts: &mut Vec<Action>
+             let d = week_start + i;
+             let r = mr.rect(Rect::from_min_size(row0 + vec2(week_number_w + w * i as f32, 0.0), vec2(w, MINI_ROW_H)));
+             let resp = ui.interact(r, ui.scope_id().with(("small-month-day", month, d)), Sense::click());
++            if !bar {
++                moving::small_month_day(ui, r, d);
++            }
+             let (_, dm, dd) = civil_from_days(d);
+             if d == now {
+                 ui.painter().circle_filled(r.center(), 12.0, t.accent);
+@@ -381,6 +385,7 @@ pub fn show(s: &Session, st: &mut UiState, ui: &mut Ui, acts: &mut Vec<Action>)
+                 (CalMode::Day, "Day", "day"),
+                 (CalMode::WorkWeek, "Work week", "workWeek"),
+                 (CalMode::Week, "Week", "week"),
++                (CalMode::TwoWeeks, "Two weeks", "twoWeeks"),
+                 (CalMode::Month, "Month", "month"),
+                 (CalMode::Schedule, "Schedule", "schedule"),
+             ];
+@@ -411,7 +416,7 @@ pub fn show(s: &Session, st: &mut UiState, ui: &mut Ui, acts: &mut Vec<Action>)
+     let mut items = s.agenda(from, to);
+     items.extend(s.task_items(from, to));
+     match s.cal_mode {
+-        CalMode::Month => month(s, &t, ui, &items, d0, acts),
++        CalMode::TwoWeeks | CalMode::Month => weeks(s, &t, ui, &items, (d0, d1), acts),
+         CalMode::Day | CalMode::WorkWeek | CalMode::Week => days(s, st, ui, &items, s.cal_day_list(), acts),
+         // In the header's margins (its "Only work hours" was 2 points from the pane's edge).
+         CalMode::Schedule => {
+@@ -529,7 +534,10 @@ fn calendar_name(id: &str, name: &str) -> String {
+     if id == mailcraft_engine::model::pim::LOCAL { tl!("Calendar").to_string() } else { crate::i18n::calendar(name).to_string() }
+ }
+ 
+-fn month(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], d0: i64, acts: &mut Vec<Action>) {
++/// The month's weeks, or the two weeks shown: a row each, a cell for each day (from `d0`, up to
++/// `d1`).
++fn weeks(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], (d0, d1): (i64, i64), acts: &mut Vec<Action>) {
++    let rows = ((d1 - d0) / 7).max(1);
+     let (_, shown_month, _) = civil_from_days(s.cal_day());
+     let now = today(s);
+     let area = ui.available_rect_before_wrap().shrink2(vec2(10.0, 4.0));
+@@ -537,10 +545,10 @@ fn month(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], d0: i64, ac
+     let week_number_w = if s.prefs.calendar_week_numbers { WEEK_NUMBER_W } else { 0.0 };
+     let days = Rect::from_min_size(area.min + vec2(week_number_w, 0.0), area.size() - vec2(week_number_w, 0.0));
+     let cw = days.width() / 7.0;
+-    // Six weeks in the pane's height: a short pane's days show fewer events each, the rest
+-    // behind "n more" (as tall as a day's number and that link). Only `area` is allocated: rows
++    // Its weeks (a month's six) in the pane's height: a short pane's days show fewer events each,
++    // the rest behind "n more" (as tall as a day's number and that link). Only `area` is allocated: rows
+     // kept 60 points tall ran the last weeks past the pane's edge, where nothing scrolls.
+-    let rh = ((area.height() - head) / 6.0).max(MONTH_ROW_MIN);
++    let rh = ((area.height() - head) / rows as f32).max(MONTH_ROW_MIN);
+     // An event's box: a line of its text with room above and below (17 points cut the lower part
+     // of the system font's letters off), and a little space under it.
+     let row = ui.fonts_mut(|f| f.row_height(&theme::regular(crate::sizes::CAPTION)));
+@@ -558,7 +566,7 @@ fn month(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], d0: i64, ac
+             t.dim,
+         );
+     }
+-    for w in 0..6 {
++    for w in 0..rows {
+         if s.prefs.calendar_week_numbers {
+             // On the line of its days' numbers, as the navigator's sit beside their days (halfway
+             // down the row, it was below them).
+@@ -596,7 +604,7 @@ fn month(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], d0: i64, ac
+             }
+             let ink = if d == now {
+                 t.on_accent
+-            } else if m == shown_month {
++            } else if m == shown_month || s.cal_mode == CalMode::TwoWeeks {
+                 t.text
+             } else {
+                 t.faint
+@@ -627,9 +635,11 @@ fn month(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], d0: i64, ac
+                 }
+                 // Dragged to another day (issue #192): the day under the pointer, its time of
+                 // day kept.
+-                if let Some(drag) = moving::dragged(ui, &resp, cr) {
++                if let Some(drag) = moving::dragged(ui, &resp, cr)
++                    && !moving::onto_small_month(s, t, ui, it, &drag, acts)
++                {
+                     let col = ((mr.x(drag.pointer.x) - days.min.x) / cw).floor().clamp(0.0, 6.0) as i64;
+-                    let row = ((drag.pointer.y - area.min.y - head) / rh).floor().clamp(0.0, 5.0) as i64;
++                    let row = ((drag.pointer.y - area.min.y - head) / rh).floor().clamp(0.0, (rows - 1) as f32) as i64;
+                     let to = d0 + row * 7 + col;
+                     let first = day_of(it.start, s);
+                     let by = if it.all_day { (to - d) * 86_400 } else { s.local_midnight(first + to - d) - s.local_midnight(first) };
+diff --git a/crates/ui-egui/src/panes/calendar/days.rs b/crates/ui-egui/src/panes/calendar/days.rs
+index 078ef11..070fb01 100644
+--- a/crates/ui-egui/src/panes/calendar/days.rs
++++ b/crates/ui-egui/src/panes/calendar/days.rs
+@@ -222,7 +222,9 @@ fn all_day_strip(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], col
+             acts.push(act);
+         }
+         // Dragged along the days (issue #192): by as many days as its first column went.
+-        if let Some(drag) = moving::dragged(ui, &resp, m.rect(r)) {
++        if let Some(drag) = moving::dragged(ui, &resp, m.rect(r))
++            && !moving::onto_small_month(s, t, ui, it, &drag, acts)
++        {
+             // Where the end of it on its first day went (its right end, right to left).
+             let first = m.rect(Rect::from_min_size(drag.top_left, r.size())).min.x;
+             let to = cols.column_at(first + cols.cw / 2.0 - strip.min.x);
+@@ -396,7 +398,9 @@ fn timed_events(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], cols
+             }
+             // Dragged to another time, or day (issue #192): the day under the pointer (shown in
+             // its own calendar's pane), its time as far as its top went, in quarter hours.
+-            if let Some(drag) = moving::dragged(ui, &resp, r) {
++            if let Some(drag) = moving::dragged(ui, &resp, r)
++                && !moving::onto_small_month(s, t, ui, it, &drag, acts)
++            {
+                 let to = cols.column_at(m.x(drag.pointer.x) - grid.min.x);
+                 let later = moving::quarters((drag.top_left.y - r.min.y) / HOUR * 3600.0);
+                 let by = s.local_midnight(cols.day(to)) - day0 + later;
+diff --git a/crates/ui-egui/src/panes/calendar/moving.rs b/crates/ui-egui/src/panes/calendar/moving.rs
+index 91fa04c..9ee054d 100644
+--- a/crates/ui-egui/src/panes/calendar/moving.rs
++++ b/crates/ui-egui/src/panes/calendar/moving.rs
+@@ -2,7 +2,8 @@
+ //! it would go is outlined with its new times; let go there, it moves (`event.move`), all of it,
+ //! as long as it was; of a repeating event, the occurrence dragged alone (issue #241). Esc while
+ //! dragging leaves it where it was. Its edges, dragged, change when it starts or ends alone
+-//! (issue #318).
++//! (issue #318). Let go on a day of the side pane's small months, it goes to that day, at its own
++//! time.
+ 
+ use super::*;
+ 
+@@ -52,6 +53,66 @@ pub(super) fn moved(it: &AgendaItem, by: i64) -> Option<Action> {
+     moved_at(it, by, None)
+ }
+ 
++/// The days of the side pane's small months as last drawn, each with its place: where an event
++/// can be let go. With the pass they were drawn in, as the side pane can be hidden since.
++#[derive(Clone, Default)]
++struct SmallMonthDays {
++    pass: u64,
++    days: Vec<(Rect, i64)>,
++}
++
++fn small_month_days_id() -> egui::Id {
++    egui::Id::unique("calendar-small-month-days")
++}
++
++/// Day `day` of a small month, drawn at `r`: an event can be let go on what's seen of it.
++pub(super) fn small_month_day(ui: &Ui, r: Rect, day: i64) {
++    let r = r.intersect(ui.clip_rect());
++    if !r.is_positive() {
++        return;
++    }
++    let pass = ui.ctx().cumulative_pass_nr();
++    ui.data_mut(|d| {
++        let kept = d.get_temp_mut_or_default::<SmallMonthDays>(small_month_days_id());
++        if kept.pass != pass {
++            kept.pass = pass;
++            kept.days.clear();
++        }
++        kept.days.push((r, day));
++    });
++}
++
++/// The event `it` dragged over a day of the side pane's small months: that day is ringed, with
++/// the event's title and the day beside the pointer; let go there, it moves to start that day, at
++/// the time it had. Whether the pointer is over one (the view's own days don't take it then).
++pub(super) fn onto_small_month(s: &Session, t: &Tokens, ui: &Ui, it: &AgendaItem, drag: &Drag, acts: &mut Vec<Action>) -> bool {
++    let pass = ui.ctx().cumulative_pass_nr();
++    let over = ui.data(|d| {
++        let kept = d.get_temp::<SmallMonthDays>(small_month_days_id())?;
++        // This pass's, or the last one's where the side pane is drawn after the days.
++        (kept.pass.saturating_add(1) >= pass).then(|| kept.days.iter().find(|(r, _)| r.contains(drag.pointer)).copied()).flatten()
++    });
++    let Some((r, to)) = over else { return false };
++    let first = day_of(it.start, s);
++    let p = ui.ctx().layer_painter(egui::LayerId::new(egui::Order::Foreground, egui::Id::unique("calendar-event-moved")));
++    p.circle(r.center(), 12.0, t.accent.gamma_multiply(0.25), egui::Stroke::new(2.0, t.accent));
++    let label = format!("{} · {}", title_of(it), crate::i18n::date(&dates::day_short(to, &s.clock)));
++    let galley = widgets::one_line(ui, &label, theme::semibold(crate::sizes::CAPTION), t.text, 260.0);
++    let size = galley.size() + vec2(12.0, 8.0);
++    // Below the pointer, and within the window (the side pane is at its right in Arabic and Hebrew).
++    let window = ui.ctx().content_rect();
++    let x = (drag.pointer.x + 14.0).min(window.max.x - size.x - 4.0).max(window.min.x);
++    let y = (drag.pointer.y + 18.0).min(window.max.y - size.y - 4.0).max(window.min.y);
++    let tag = Rect::from_min_size(pos2(x, y), size);
++    p.rect(tag, 4.0, t.surface, egui::Stroke::new(1.0, t.accent), egui::StrokeKind::Inside);
++    p.galley(tag.min + vec2(6.0, 4.0), galley, t.text);
++    if drag.done {
++        let by = if it.all_day { (to - first) * 86_400 } else { s.local_midnight(to) - s.local_midnight(first) };
++        acts.extend(moved(it, by));
++    }
++    true
++}
++
+ /// Seconds to the nearest quarter of an hour, as a dragged event steps.
+ pub(super) fn quarters(secs: f32) -> i64 {
+     (secs / 900.0).round() as i64 * 900
+diff --git a/crates/ui-egui/src/panes/calendar/schedule.rs b/crates/ui-egui/src/panes/calendar/schedule.rs
+index 1dfea62..1a79347 100644
+--- a/crates/ui-egui/src/panes/calendar/schedule.rs
++++ b/crates/ui-egui/src/panes/calendar/schedule.rs
+@@ -351,7 +351,9 @@ fn row_items(s: &Session, t: &Tokens, ui: &mut Ui, day: &Day, r: Rect, items: &[
+         {
+             acts.push(a);
+         }
+-        if let Some(drag) = moving::dragged(ui, &resp, cr) {
++        if let Some(drag) = moving::dragged(ui, &resp, cr)
++            && !moving::onto_small_month(s, t, ui, it, &drag, acts)
++        {
+             let by = moving::quarters((drag.top_left.x - cr.min.x) / day.along(3600) * 3600.0);
+             let ghost = cr.translate(vec2(day.along(by), 0.0));
+             moving::ghost(ui, t, ghost, &format!("{} – {}", hm(it.start + by, s), hm(it.end + by, s)));
 diff --git a/crates/ui-egui/src/reading.rs b/crates/ui-egui/src/reading.rs
 index a8ee32b..338c7d4 100644
 --- a/crates/ui-egui/src/reading.rs
@@ -2842,6 +3396,99 @@ index d1c13d5..c15d00c 100644
      /// Whether the desktop prefers dark, where the window system doesn't say (Linux and the BSDs
      /// read it from the desktop portal); `None` when not known.
      fn system_dark(&self) -> Option<bool> {
+diff --git a/crates/ui-egui/src/tests/calendar.rs b/crates/ui-egui/src/tests/calendar.rs
+index 985e57a..2eeb843 100644
+--- a/crates/ui-egui/src/tests/calendar.rs
++++ b/crates/ui-egui/src/tests/calendar.rs
+@@ -57,10 +57,10 @@ fn the_calendar_has_one_of_each_command() {
+     }
+     let nodes = named(&ctx, &mut a, size);
+     let count = |name: &str| nodes.iter().filter(|n| n.name() == Some(name) && n.rect.is_some()).count();
+-    for name in ["New event", "Today", "Day", "Week", "Month", "Schedule"] {
++    for name in ["New event", "Today", "Day", "Week", "Two weeks", "Month", "Schedule"] {
+         assert_eq!(count(name), 1, "{name} once");
+     }
+     let x = |name: &str| nodes.iter().find(|n| n.name() == Some(name)).and_then(|n| n.rect).map(|r| r.left()).unwrap();
+-    let order = ["Day", "Work week", "Week", "Month", "Schedule"].map(x);
++    let order = ["Day", "Work week", "Week", "Two weeks", "Month", "Schedule"].map(x);
+     assert!(order.windows(2).all(|w| w[0] < w[1]), "in the usual order: {order:?}");
+ }
+diff --git a/crates/ui-egui/src/tests/calendar/moving.rs b/crates/ui-egui/src/tests/calendar/moving.rs
+index cc2e88d..5ae547a 100644
+--- a/crates/ui-egui/src/tests/calendar/moving.rs
++++ b/crates/ui-egui/src/tests/calendar/moving.rs
+@@ -366,3 +366,71 @@ fn the_calendar_runs_from_the_right_in_hebrew() {
+     assert_eq!(when(&a, &uids[i]), (moved.0 + later, moved.1 + later), "a day later in the month");
+     crate::i18n::set_current(crate::i18n::Lang::EN);
+ }
++
++/// Where the side pane's small month has the day `day` (left of the view, under its heading).
++fn small_month_day(drawn: &[Drawn], day: i64) -> egui::Pos2 {
++    let (_, _, dd) = mailcraft_engine::model::dates::civil_from_days(day);
++    let pane = at(drawn, "Calendars");
++    // The 1st to the 28th can be in the grid twice (the next month's first days): the first
++    // for a day past the middle of the month, as the tests' is.
++    drawn
++        .iter()
++        .filter(|d| d.seen() && d.text == dd.to_string() && d.rect.max.y < pane.min.y && d.rect.center().x < pane.min.x + 260.0)
++        .map(|d| d.rect.center())
++        .min_by(|a, b| a.y.total_cmp(&b.y))
++        .expect("the day in the small month")
++}
++
++/// An event dragged onto a day of the side pane's small month goes to that day at its own time,
++/// from every view; Esc on the way leaves it; an all-day one stays all day.
++#[test]
++fn an_event_dropped_on_the_small_month_goes_to_that_day() {
++    for mode in ["day", "week", "twoWeeks", "month", "schedule"] {
++        let (mut a, ctx, _, _) = calendar_with(&format!("move-small-{mode}"), mode, &[]);
++        // Made on the 14th, to go to the 22nd: both once in the small month.
++        let (y, m, _) = mailcraft_engine::model::dates::civil_from_days(a.session.cal_day());
++        let day = mailcraft_engine::model::dates::days_from_civil(y, m, 14);
++        let date = mailcraft_engine::model::dates::day_string(day);
++        a.run("calendar.goto", json!({"date": date}));
++        let mut made = vec![json!({"summary": "Grade", "start": format!("{date}T10:00"), "end": format!("{date}T11:00")})];
++        // Nothing else that day: in the month it could be behind "n more".
++        while let Some(it) = a.session.agenda(a.session.local_midnight(day), a.session.local_midnight(day + 1)).into_iter().next() {
++            a.session.run("event.delete", &json!({"uid": it.uid})).unwrap();
++        }
++        // The Schedule view's all-day events aren't dragged.
++        if mode != "schedule" {
++            made.push(json!({"summary": "Festival", "start": date, "allDay": true}));
++        }
++        let uids: Vec<String> = made.iter().map(|p| a.session.run("event.create", p).unwrap()["uid"].as_str().unwrap().to_string()).collect();
++        for _ in 0..3 {
++            texts(&ctx, &mut a, vec![]);
++        }
++        let by = a.session.local_midnight(day + 8) - a.session.local_midnight(day);
++        for (uid, title) in uids.iter().zip(["Grade", "Festival"]) {
++            let (start, end) = when(&a, uid);
++            let drawn = texts(&ctx, &mut a, vec![]);
++            let from =
++                drawn.iter().find(|d| d.seen() && d.text.contains(title)).map(|d| d.rect.center()).unwrap_or_else(|| panic!("{title} in {mode}"));
++            let to = small_month_day(&drawn, day + 8);
++            drag(&ctx, &mut a, from, to, true);
++            assert_eq!(when(&a, uid), (start, end), "{title} called off in {mode}");
++            drag(&ctx, &mut a, from, to, false);
++            let by = if title == "Festival" { 8 * 86_400 } else { by };
++            assert_eq!(when(&a, uid), (start + by, end + by), "{title} in {mode}");
++            assert!(a.ui.dialog.is_none(), "dragged, not opened");
++        }
++    }
++}
++
++/// In the two weeks, an event dragged a row down goes to the same weekday a week on.
++#[test]
++fn an_event_in_the_two_weeks_moves_by_days() {
++    let (mut a, ctx, uids, day) = calendar_with("move-two-weeks", "twoWeeks", &[json!({"summary": "Lunch", "start": "T12:00", "end": "T13:00"})]);
++    let (start, end) = when(&a, &uids[0]);
++    let drawn = texts(&ctx, &mut a, vec![]);
++    let from = at(&drawn, "12:00 Lunch").center();
++    // Far below: the second week, the last there is.
++    drag(&ctx, &mut a, from, from + egui::vec2(0.0, 2000.0), false);
++    let by = a.session.local_midnight(day + 7) - a.session.local_midnight(day);
++    assert_eq!(when(&a, &uids[0]), (start + by, end + by));
++}
 diff --git a/crates/ui-egui/src/tests/reading.rs b/crates/ui-egui/src/tests/reading.rs
 index 23e7746..d9f1b1d 100644
 --- a/crates/ui-egui/src/tests/reading.rs
@@ -3109,6 +3756,55 @@ index 0000000..fa6cff8
 +    }
 +    assert_eq!(p.layout.len(), done.layout.len());
 +}
+diff --git a/crates/ui-egui/src/tests/snapshots/views.txt b/crates/ui-egui/src/tests/snapshots/views.txt
+index f927ba5..603fc73 100644
+--- a/crates/ui-egui/src/tests/snapshots/views.txt
++++ b/crates/ui-egui/src/tests/snapshots/views.txt
+@@ -353,7 +353,7 @@ New Search Folder…
+ ## calendar, day
+ File | Home | Send / Receive | View | Search calendar (location:, organizer:, after:…)
+ New event | 30 minutes | Previous free time | Next free time | Side by side | Print
+-Today | Wednesday, 14 October 2026 | Day | Work week | Week | Month | Schedule
++Today | Wednesday, 14 October 2026 | Day | Work week | Week | Two weeks | Month | Schedule
+ October 2026
+ Wed
+ M | T | W | T | F | S | S | 14
+@@ -388,7 +388,7 @@ Invitations in the Inbox…
+ ## calendar, work week
+ File | Home | Send / Receive | View | Search calendar (location:, organizer:, after:…)
+ New event | 30 minutes | Previous free time | Next free time | Side by side | Print
+-Today | 12 – 16 October 2026 | Day | Work week | Week | Month | Schedule
++Today | 12 – 16 October 2026 | Day | Work week | Week | Two weeks | Month | Schedule
+ October 2026
+ Mon | Tue | Wed | Thu | Fri
+ M | T | W | T | F | S | S | 12 | 13 | 14 | 15 | 16
+@@ -424,7 +424,7 @@ Storyboard review / 14:00 – 15:30 · Screening room
+ ## calendar, week
+ File | Home | Send / Receive | View | Search calendar (location:, organizer:, after:…)
+ New event | 30 minutes | Previous free time | Next free time | Side by side | Print
+-Today | 12 – 18 October 2026 | Day | Work week | Week | Month | Schedule
++Today | 12 – 18 October 2026 | Day | Work week | Week | Two weeks | Month | Schedule
+ October 2026
+ Mon | Tue | Wed | Thu | Fri | Sat | Sun
+ M | T | W | T | F | S | S | 12 | 13 | 14 | 15 | 16 | 17 | 18
+@@ -461,7 +461,7 @@ Storyboard review / 14:00 – 15:30 / Screening room
+ ## calendar, month
+ File | Home | Send / Receive | View | Search calendar (location:, organizer:, after:…)
+ New event | 30 minutes | Previous free time | Next free time | Side by side | Print
+-Today | October 2026 | Day | Work week | Week | Month | Schedule
++Today | October 2026 | Day | Work week | Week | Two weeks | Month | Schedule
+ October 2026
+ Mon | Tue | Wed | Thu | Fri | Sat | Sun
+ M | T | W | T | F | S | S
+@@ -493,7 +493,7 @@ Invitations in the Inbox…
+ ## calendar, schedule
+ File | Home | Send / Receive | View | Search calendar (location:, organizer:, after:…)
+ New event | 30 minutes | Previous free time | Next free time | Side by side | Print
+-Today | Wednesday, 14 October 2026 | Day | Work week | Week | Month | Schedule
++Today | Wednesday, 14 October 2026 | Day | Work week | Week | Two weeks | Month | Schedule
+ October 2026
+ Only work hours
+ M | T | W | T | F | S | S
 diff --git a/crates/ui-egui/src/tests/writing.rs b/crates/ui-egui/src/tests/writing.rs
 index 597e5d1..1687d89 100644
 --- a/crates/ui-egui/src/tests/writing.rs

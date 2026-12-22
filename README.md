@@ -2,8 +2,8 @@
 
 # MailCraft Çeviri
 
-[MailCraft](https://github.com/ZIDAN44/mailcraft) için üç ekleme: postayı yerinde Türkçeye
-çevirme, dikte ve emoji. Çeviri de dikte de bilgisayarın kendisinde yapılır; posta metni ve ses
+[MailCraft](https://github.com/ZIDAN44/mailcraft) için eklemeler: postayı yerinde Türkçeye
+çevirme, dikte, emoji ve takvimde iki kolaylık. Çeviri de dikte de bilgisayarın kendisinde yapılır; posta metni ve ses
 hiçbir yere gönderilmez.
 
 ## MailCraft kimin?
@@ -22,6 +22,7 @@ Yalnızca posta programını istiyorsanız aslını kurun: <https://github.com/Z
 - **Çevir:** açık postanın Türkçesi üstte, aslı altta görünür. Posta değişmez.
 - **Dikte:** mikrofon düğmesine basıp konuşun; sözler imlecin yerine yazılır, noktalama kendiliğinden konur. Enter bitirir.
 - **Emoji:** seçme listesi.
+- **Takvim:** 2 haftalık görünüm; bir kaydı soldaki küçük takvimin gününe sürükleyip bırakma.
 
 İndirme, kurma ve kullanma: **[resimli kullanım belgesi](belge/KULLANIM.md)**
 

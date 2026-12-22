@@ -85,9 +85,15 @@ MailCraft Çeviri'yi kapat, `yedek/MailCraft.app`'i Uygulamalar'a geri taşı. �
 - 0.46.1 (17 Aralık 2026): Microsoft ile giriş. Uygulama numarası `paket/microsoft-uygulama.txt` (gizli değil), kaydı geliştiricinin kendi Microsoft hesabında: "MailCraft için Çeviri ve Dikte", gizli anahtarı yok. Dönüş adresleri `http://localhost`, `http://127.0.0.1`, `http://127.0.0.1/`.
 - Bizim sürüm numaramız yamanın içindeki `Cargo.toml`'dadır; yamanın adı dayandığı MailCraft sürümüdür.
 
-## Durum: rafta (17 Aralık 2026)
+## Takvim (22 Aralık 2026, kullanıcı istedi)
 
-- Son sürüm: v0.46.1 (Windows x64 ve ARM, Mac, Linux). Yalnız bir sorun çıkarsa ya da kullanıcı isterse dokunulur.
+- 2 haftalık görünüm (`CalMode::TwoWeeks`): aylık görünümün çizimiyle iki satır; oklar 14 gün gider.
+- Kaydı soldaki küçük takvimin gününe sürükleyip bırakma (`panes/calendar/moving.rs`, `onto_small_month`); saati korunur. Görevler ve başkasının toplantıları sürüklenmez.
+- Sürüm 0.46.2.
+
+## Durum: rafta (22 Aralık 2026)
+
+- Son sürüm: v0.46.2 (Windows x64 ve ARM, Mac, Linux). Yalnız bir sorun çıkarsa ya da kullanıcı isterse dokunulur.
 - Denendi: 0.46.0'dan 0.46.1'e kendiliğinden güncelleme (Mac; Windows ARM, taşınabilir kopya), Windows'ta hazır ses kaydıyla dikte, Mac'te Hotmail girişi.
 - Denenmedi: Windows'ta gerçek mikrofonla dikte; `.msi` ve Linux paketlerinin kendiliğinden güncellenmesi; x64 Windows sürümü gerçek bilgisayarda.
 - Eklemelerimizin simgesi: `belge/resimler/simge.svg` (README ve belgede). Programın Hakkında sayfasında yok; sonraki sürüm çıkarsa eklenebilir.
