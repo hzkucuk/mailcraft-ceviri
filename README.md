@@ -28,6 +28,7 @@ Yalnızca posta programını istiyorsanız aslını kurun: <https://github.com/Z
 | **Takvimde 2 hafta** | İçinde bulunulan haftayla sonraki alt alta görünür. | 0.46.2 |
 | **Küçük takvime sürükleme** | Takvim kaydı, soldaki küçük takvimde istenen günün üstüne bırakılarak taşınır; saati değişmez. | 0.46.2 |
 | **Görevi sürükleme** | Takvimde görünen görev de küçük takvime bırakılır; son tarihi o gün olur. | 0.46.3 |
+| **13 günlük hafta** | Haftalık görünüm önceki cumadan başlar, sonraki çarşambaya kadar sürer: haftanın başına ve sonuna üçer gün eklenir. | 0.46.4 |
 
 Bunların dışında gördüğünüz her şey (posta, takvim, kişiler, görevler, notlar) MailCraft'ın kendisidir.
 Her sürümde neyin değiştiği [sürümler sayfasında](https://github.com/hzkucuk/mailcraft-ceviri/releases) yazar.

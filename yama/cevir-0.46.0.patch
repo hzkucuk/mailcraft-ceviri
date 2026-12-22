@@ -1,5 +1,5 @@
 diff --git a/Cargo.lock b/Cargo.lock
-index fab8a21..e2012dc 100644
+index fab8a21..020a20d 100644
 --- a/Cargo.lock
 +++ b/Cargo.lock
 @@ -4264,7 +4264,7 @@ dependencies = [
@@ -7,7 +7,7 @@ index fab8a21..e2012dc 100644
  [[package]]
  name = "mailcraft"
 -version = "0.46.0"
-+version = "0.46.3"
++version = "0.46.4"
  dependencies = [
   "arboard",
   "blake2 0.11.0",
@@ -16,7 +16,7 @@ index fab8a21..e2012dc 100644
  [[package]]
  name = "mailcraft-cli"
 -version = "0.46.0"
-+version = "0.46.3"
++version = "0.46.4"
  dependencies = [
   "chrono",
   "craft-control",
@@ -25,7 +25,7 @@ index fab8a21..e2012dc 100644
  [[package]]
  name = "mailcraft-engine"
 -version = "0.46.0"
-+version = "0.46.3"
++version = "0.46.4"
  dependencies = [
   "aes-gcm 0.11.1",
   "craft-plist",
@@ -34,7 +34,7 @@ index fab8a21..e2012dc 100644
  [[package]]
  name = "mailcraft-jmap"
 -version = "0.46.0"
-+version = "0.46.3"
++version = "0.46.4"
  dependencies = [
   "log",
   "mailcraft-mime",
@@ -43,7 +43,7 @@ index fab8a21..e2012dc 100644
  [[package]]
  name = "mailcraft-keys"
 -version = "0.46.0"
-+version = "0.46.3"
++version = "0.46.4"
  dependencies = [
   "core-foundation 0.10.1",
   "cryptoki",
@@ -52,7 +52,7 @@ index fab8a21..e2012dc 100644
  [[package]]
  name = "mailcraft-mapi"
 -version = "0.46.0"
-+version = "0.46.3"
++version = "0.46.4"
  dependencies = [
   "windows-registry 0.101.0",
   "winresource",
@@ -61,7 +61,7 @@ index fab8a21..e2012dc 100644
  [[package]]
  name = "mailcraft-mime"
 -version = "0.46.0"
-+version = "0.46.3"
++version = "0.46.4"
  dependencies = [
   "craft-odf",
   "craft-opc",
@@ -70,7 +70,7 @@ index fab8a21..e2012dc 100644
  [[package]]
  name = "mailcraft-model"
 -version = "0.46.0"
-+version = "0.46.3"
++version = "0.46.4"
  dependencies = [
   "chrono",
   "chrono-tz",
@@ -79,7 +79,7 @@ index fab8a21..e2012dc 100644
  [[package]]
  name = "mailcraft-net"
 -version = "0.46.0"
-+version = "0.46.3"
++version = "0.46.4"
  dependencies = [
   "blake2 0.11.0",
   "cfb",
@@ -88,7 +88,7 @@ index fab8a21..e2012dc 100644
  [[package]]
  name = "mailcraft-pgp"
 -version = "0.46.0"
-+version = "0.46.3"
++version = "0.46.4"
  dependencies = [
   "getrandom 0.4.4",
   "mailcraft-model",
@@ -97,7 +97,7 @@ index fab8a21..e2012dc 100644
  [[package]]
  name = "mailcraft-print"
 -version = "0.46.0"
-+version = "0.46.3"
++version = "0.46.4"
  dependencies = [
   "harfrust 0.16.2",
   "image",
@@ -106,7 +106,7 @@ index fab8a21..e2012dc 100644
  [[package]]
  name = "mailcraft-pst"
 -version = "0.46.0"
-+version = "0.46.3"
++version = "0.46.4"
  dependencies = [
   "craft-atomic",
   "log",
@@ -115,7 +115,7 @@ index fab8a21..e2012dc 100644
  [[package]]
  name = "mailcraft-smime"
 -version = "0.46.0"
-+version = "0.46.3"
++version = "0.46.4"
  dependencies = [
   "aes 0.9.4",
   "aes-gcm 0.11.1",
@@ -124,7 +124,7 @@ index fab8a21..e2012dc 100644
  [[package]]
  name = "mailcraft-store"
 -version = "0.46.0"
-+version = "0.46.3"
++version = "0.46.4"
  dependencies = [
   "craft-atomic",
   "dirs",
@@ -133,7 +133,7 @@ index fab8a21..e2012dc 100644
  [[package]]
  name = "mailcraft-ui-egui"
 -version = "0.46.0"
-+version = "0.46.3"
++version = "0.46.4"
  dependencies = [
   "accesskit_consumer",
   "craft-heif",
@@ -142,7 +142,7 @@ index fab8a21..e2012dc 100644
  [[package]]
  name = "mailcraft-web"
 -version = "0.46.0"
-+version = "0.46.3"
++version = "0.46.4"
  dependencies = [
   "eframe",
   "egui",
@@ -151,12 +151,12 @@ index fab8a21..e2012dc 100644
  [[package]]
  name = "xtask"
 -version = "0.46.0"
-+version = "0.46.3"
++version = "0.46.4"
  dependencies = [
   "icu_normalizer",
   "png",
 diff --git a/Cargo.toml b/Cargo.toml
-index 59ad97d..eb13d24 100644
+index 59ad97d..ae2fd33 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
 @@ -5,7 +5,7 @@ members = ["crates/*", "apps/*", "xtask"]
@@ -164,7 +164,7 @@ index 59ad97d..eb13d24 100644
  
  [workspace.package]
 -version = "0.46.0"
-+version = "0.46.3"
++version = "0.46.4"
  edition = "2024"
  license = "MIT OR Apache-2.0"
  rust-version = "1.98"
@@ -769,7 +769,7 @@ index 112348c..8168eb5 100644
              .params(r#"{"date"?: "YYYY-MM-DD"|"today", "step"?: number (days, weeks or months, as on screen)}"#),
          CommandSpec::new("calendar.events", "Events", "Calendar", |s, v| {
 diff --git a/crates/engine/src/cmd/printing/pim.rs b/crates/engine/src/cmd/printing/pim.rs
-index cec4790..af1f754 100644
+index cec4790..901cfb5 100644
 --- a/crates/engine/src/cmd/printing/pim.rs
 +++ b/crates/engine/src/cmd/printing/pim.rs
 @@ -344,7 +344,7 @@ impl Session {
@@ -806,6 +806,24 @@ index cec4790..af1f754 100644
                  for i in on(d) {
                      let at = if i.all_day { String::new() } else { format!("{} ", self.print_hm(i.start)) };
                      lines.push(vec![
+@@ -493,7 +498,7 @@ pub(in crate::cmd) fn commands() -> Vec<CommandSpec> {
+         .params(r#"{"query"?: string, "path": string}"#)
+         .asks(),
+         CommandSpec::new("calendar.exportPdf", "Save calendar as PDF", "Calendar › Print", |s, v| {
+-            let (first, end) = s.cal_days();
++            let (first, end) = s.cal_days_proper();
+             let from = day(v, "from", first)?;
+             let last = day(v, "to", end - 1)?;
+             if last < from {
+@@ -508,7 +513,7 @@ pub(in crate::cmd) fn commands() -> Vec<CommandSpec> {
+             write(s, v, &doc)
+         })
+         .params(
+-            r#"{"from"?: "YYYY-MM-DD", "to"?: "YYYY-MM-DD" (the last day; default: the days on screen), "style"?: "list" | "shown", "path": string}"#,
++            r#"{"from"?: "YYYY-MM-DD", "to"?: "YYYY-MM-DD" (the last day; default: the days on screen, of the week view its week), "style"?: "list" | "shown", "path": string}"#,
+         )
+         .asks(),
+     ]
 diff --git a/crates/engine/src/session/pim.rs b/crates/engine/src/session/pim.rs
 index 7cb7404..d58c0b6 100644
 --- a/crates/engine/src/session/pim.rs
@@ -820,28 +838,70 @@ index 7cb7404..d58c0b6 100644
      /// A day's hours across, a row for each calendar shown (Outlook's Schedule view, issue
      /// #141): when several people are free together.
 diff --git a/crates/engine/src/session/pim/agenda.rs b/crates/engine/src/session/pim/agenda.rs
-index 9551769..e119d2d 100644
+index 9551769..d517853 100644
 --- a/crates/engine/src/session/pim/agenda.rs
 +++ b/crates/engine/src/session/pim/agenda.rs
-@@ -60,7 +60,8 @@ impl Session {
+@@ -47,6 +47,10 @@ pub enum CalColor {
+     Rgb([u8; 3]),
+ }
+ 
++/// The days the week view shows before its week and after it: from the Friday before to the
++/// Wednesday after, where weeks start on Monday.
++pub const WEEK_MARGIN: i64 = 3;
++
+ /// How many colours the calendar palette has to choose from (`calendar.color`).
+ pub const CALENDAR_COLORS: u8 = 8;
+ 
+@@ -60,7 +64,9 @@ impl Session {
  
      /// The local days on screen: a day (the Schedule view's too), the work week (from its first
      /// worked day to its last, issue #185: `cal_day_list` has those alone), the week (from its
 -    /// first day, Monday unless another is chosen, issue #444) or the weeks of the month.
-+    /// first day, Monday unless another is chosen, issue #444), that week and the next, or the
++    /// first day, Monday unless another is chosen, issue #444, with [`WEEK_MARGIN`] days on each
++    /// side), that week and the next, or the
 +    /// weeks of the month.
      pub fn cal_days(&self) -> (i64, i64) {
          let d = self.cal_day();
          let week = |x: i64| self.clock.week_of(x);
-@@ -72,6 +73,7 @@ impl Session {
+@@ -71,7 +77,11 @@ impl Session {
+                 [only] => (only, only + 1),
                  [] => (week(d), week(d) + 5),
              },
-             CalMode::Week => (week(d), week(d) + 7),
+-            CalMode::Week => (week(d), week(d) + 7),
++            CalMode::Week => {
++                let margin = self.week_margin();
++                (week(d) - margin, week(d) + 7 + margin)
++            }
 +            CalMode::TwoWeeks => (week(d), week(d) + 14),
              CalMode::Month => {
                  let (y, m, _) = civil_from_days(d);
                  let first = week(days_from_civil(y, m, 1));
-@@ -106,6 +108,7 @@ impl Session {
+@@ -80,6 +90,24 @@ impl Session {
+         }
+     }
+ 
++    /// The local days [`Session::cal_days`] is about: in the week view its week alone, without
++    /// the days shown on each side of it. What's printed, and where a free time is looked for.
++    pub fn cal_days_proper(&self) -> (i64, i64) {
++        match self.cal_mode {
++            CalMode::Week => {
++                let first = self.clock.week_of(self.cal_day());
++                (first, first + 7)
++            }
++            _ => self.cal_days(),
++        }
++    }
++
++    /// The days the week view shows on each side of its week: none with calendars side by side,
++    /// each of which has all the days in a pane of its own (they'd run past the window's edge).
++    fn week_margin(&self) -> i64 {
++        if self.prefs.calendars_side_by_side && self.shown_calendars().len() > 1 { 0 } else { WEEK_MARGIN }
++    }
++
+     /// The Unix time a local day starts.
+     pub fn local_midnight(&self, day: i64) -> i64 {
+         self.clock.midnight(day)
+@@ -106,6 +134,7 @@ impl Session {
          d = match self.cal_mode {
              CalMode::Day | CalMode::Schedule => d + step,
              CalMode::WorkWeek | CalMode::Week => d + 7 * step,
@@ -849,6 +909,20 @@ index 9551769..e119d2d 100644
              CalMode::Month => {
                  let (y, m, day) = civil_from_days(d);
                  let total = i64::from(m) - 1 + step;
+diff --git a/crates/engine/src/session/pim/free_time.rs b/crates/engine/src/session/pim/free_time.rs
+index c27d7da..8d1e333 100644
+--- a/crates/engine/src/session/pim/free_time.rs
++++ b/crates/engine/src/session/pim/free_time.rs
+@@ -66,7 +66,8 @@ impl Session {
+             return Err(CmdError::Failed("Tick a calendar to show it here".into()));
+         }
+         let now = self.clock.now;
+-        let (d0, _) = self.cal_days();
++        // The week's own first day: from the days before it, the calendar went a week back.
++        let (d0, _) = self.cal_days_proper();
+         let anchor = match self.free_slot {
+             // The next starts after the one found, the one before before it.
+             Some((start, _)) => start + if back { 0 } else { STEP },
 diff --git a/crates/engine/src/session/pim/tasks.rs b/crates/engine/src/session/pim/tasks.rs
 index df839f2..c266368 100644
 --- a/crates/engine/src/session/pim/tasks.rs
@@ -870,11 +944,95 @@ index df839f2..c266368 100644
      fn task_whole(&self, uid: &str) -> Result<(), CmdError> {
          if self.task_partial(uid) {
              return Err(CmdError::Disabled("this task has occurrences changed on their own elsewhere: change it there".into()));
+diff --git a/crates/engine/src/tests/calendar/free_busy.rs b/crates/engine/src/tests/calendar/free_busy.rs
+index cd0716c..ec1d0bc 100644
+--- a/crates/engine/src/tests/calendar/free_busy.rs
++++ b/crates/engine/src/tests/calendar/free_busy.rs
+@@ -66,14 +66,15 @@ fn times_are_asked_for_while_the_calendar_shows_them() {
+     assert!(asked(&mut s).is_empty());
+     assert_eq!(s.free_busy_state(&account, &id), Some(FreeBusyState::Asking));
+ 
+-    // The calendar: Ana's times, from the Monday a week before the week shown to a week past it.
++    // The calendar: Ana's times, from the Monday a week before the days shown (Friday 30 October to
++    // Wednesday 11 November) to a week past them.
+     s.module = Module::Calendar;
+     s.tick();
+     let jobs = asked(&mut s);
+     assert_eq!(jobs.len(), 1, "{jobs:?}");
+     let (acc, people, from, to) = jobs[0].clone();
+     assert_eq!((acc.as_str(), people), (account.as_str(), vec![ANA.to_string()]));
+-    assert_eq!((from, to), (at("2026-10-26T00:00:00Z"), at("2026-11-16T00:00:00Z")));
++    assert_eq!((from, to), (at("2026-10-19T00:00:00Z"), at("2026-11-19T00:00:00Z")));
+     // Once, while the answer is awaited.
+     s.tick();
+     assert!(asked(&mut s).is_empty());
+@@ -187,7 +188,7 @@ fn the_scheduling_assistant_and_the_calendar_dont_take_each_others_times() {
+         drawn.push(ana_items(&s).len());
+     }
+     assert!(jobs <= 2, "asked {jobs} times");
+-    assert!(drawn.iter().all(|n| *n == 7), "the week's times, every frame: {drawn:?}");
++    assert!(drawn.iter().all(|n| *n == 13), "the week's times, every frame: {drawn:?}");
+     assert_eq!(s.free_busy_state(&account, &id), Some(FreeBusyState::Shown));
+     match s.guest_times(&account, ANA) {
+         GuestTimes::Known { from, to, .. } => assert!(from <= at("2026-12-14T00:00:00Z") && to >= at("2026-12-15T00:00:00Z")),
+diff --git a/crates/engine/src/tests/calendar/free_time.rs b/crates/engine/src/tests/calendar/free_time.rs
+index 39beabc..87717bf 100644
+--- a/crates/engine/src/tests/calendar/free_time.rs
++++ b/crates/engine/src/tests/calendar/free_time.rs
+@@ -89,7 +89,7 @@ fn a_colleagues_times_and_hours_count_too() {
+         error: None,
+         work: Some(work),
+     }];
+-    s.apply(Event::FreeBusy { account: account.clone(), from: at("2026-10-26T00:00:00Z"), to: at("2026-11-16T00:00:00Z"), answers });
++    s.apply(Event::FreeBusy { account: account.clone(), from: at("2026-10-19T00:00:00Z"), to: at("2026-11-19T00:00:00Z"), answers });
+     s.run("calendar.goto", &json!({"date": "2026-11-02"})).unwrap();
+     event(&mut s, "Review", "2026-11-02T10:00", "2026-11-02T15:30", "busy");
+     // Monday: 15:30 to 16:00 is the only half hour both are free and at work; an hour isn't.
+@@ -100,14 +100,14 @@ fn a_colleagues_times_and_hours_count_too() {
+     assert_eq!(r["unknown"], json!([]));
+ 
+     // Eight hours, which her day (08:00 to 16:00) holds and the user's own (08:00 to 17:00)
+-    // with it: none in her times, which end on the 16th, and the calendar goes there.
++    // with it: none in her times, which end on the 19th, and the calendar goes there.
+     event(&mut s, "Every day", "2026-11-03T12:00", "2026-11-03T13:00", "busy");
+     s.run("event.create", &json!({"summary": "Each day", "start": "2026-11-04T12:00", "end": "2026-11-04T13:00", "repeat": "daily"})).unwrap();
+     s.run("calendar.goto", &json!({"date": "2026-11-02"})).unwrap();
+     let r = s.run("calendar.findFree", &json!({"minutes": 480})).unwrap();
+     assert_eq!(r["found"], false, "{r}");
+-    assert_eq!(r["to"], "2026-11-16");
+-    assert_eq!(s.cal_day, Some(day("2026-11-16")), "on to where her times end, for them to be asked for");
++    assert_eq!(r["to"], "2026-11-19");
++    assert_eq!(s.cal_day, Some(day("2026-11-19")), "on to where her times end, for them to be asked for");
+     assert!(s.notices.iter().any(|n| n.text == crate::session::pim::NONE_YET), "{:?}", s.notices);
+ }
+ 
+@@ -116,7 +116,7 @@ fn a_colleagues_times_and_hours_count_too() {
+ fn someone_whose_times_cant_be_had_counts_as_free() {
+     let (mut s, account, _) = quiet("free-time-unknown");
+     let answers = vec![FreeBusyAnswer { email: ANA.into(), error: Some("doesn't share their free/busy time".into()), ..Default::default() }];
+-    s.apply(Event::FreeBusy { account, from: at("2026-10-26T00:00:00Z"), to: at("2026-11-16T00:00:00Z"), answers });
++    s.apply(Event::FreeBusy { account, from: at("2026-10-19T00:00:00Z"), to: at("2026-11-19T00:00:00Z"), answers });
+     s.run("calendar.goto", &json!({"date": "2026-11-02"})).unwrap();
+     let r = s.run("calendar.findFree", &json!({"minutes": 30})).unwrap();
+     assert_eq!(found(&r).0, "2026-11-02T08:00:00Z");
 diff --git a/crates/engine/src/tests/calendar/pim.rs b/crates/engine/src/tests/calendar/pim.rs
-index a301daf..ab6ca53 100644
+index a301daf..7e3c411 100644
 --- a/crates/engine/src/tests/calendar/pim.rs
 +++ b/crates/engine/src/tests/calendar/pim.rs
-@@ -505,6 +505,21 @@ fn reminders_come_snooze_and_go() {
+@@ -18,7 +18,11 @@ fn calendar_events_on_this_computer() {
+     s.run("calendar.view", &json!({"mode": "week"})).unwrap();
+     let week: Vec<Value> = s.run("calendar.events", &json!({})).unwrap().as_array().unwrap().clone();
+     let titles: Vec<&str> = week.iter().filter_map(|e| e["summary"].as_str()).collect();
+-    assert_eq!(titles.iter().filter(|t| **t == "Team stand-up").count(), 3, "Monday, Wednesday and Friday: {titles:?}");
++    assert_eq!(
++        titles.iter().filter(|t| **t == "Team stand-up").count(),
++        6,
++        "Monday, Wednesday and Friday, the Friday before, the Monday and Wednesday after: {titles:?}"
++    );
+     assert!(titles.contains(&"Storyboard review"));
+     let mix = week
+         .iter()
+@@ -505,6 +509,21 @@ fn reminders_come_snooze_and_go() {
      }
  }
  
@@ -896,6 +1054,62 @@ index a301daf..ab6ca53 100644
  /// The work week: Monday to Friday of the week the day is in, moving a week at a time.
  #[test]
  fn the_work_week_is_monday_to_friday() {
+diff --git a/crates/engine/src/tests/calendar/pim/printing.rs b/crates/engine/src/tests/calendar/pim/printing.rs
+index 52257ee..79e5328 100644
+--- a/crates/engine/src/tests/calendar/pim/printing.rs
++++ b/crates/engine/src/tests/calendar/pim/printing.rs
+@@ -155,7 +155,7 @@ fn a_task_and_the_task_list_print() {
+ fn the_calendars_days_print_as_a_list_and_as_shown() {
+     let mut s = sample_session("print-calendar");
+     s.run("calendar.view", &json!({"mode": "week"})).unwrap();
+-    let (from, to) = s.cal_days();
++    let (from, to) = s.cal_days_proper();
+     let doc = s.calendar_doc(from, to, false);
+     assert!(doc.title.contains('–'), "the week's first and last days: {}", doc.title);
+     let printed = rows(&doc);
+diff --git a/crates/engine/src/tests/calendar/work_time.rs b/crates/engine/src/tests/calendar/work_time.rs
+index 19a13ee..5d85522 100644
+--- a/crates/engine/src/tests/calendar/work_time.rs
++++ b/crates/engine/src/tests/calendar/work_time.rs
+@@ -44,9 +44,9 @@ fn the_work_week_shows_the_days_worked() {
+     s.run("calendar.goto", &json!({"step": 1})).unwrap();
+     assert_eq!(listed(&s), ["2026-10-26", "2026-10-28", "2026-10-30"], "a week on");
+ 
+-    // The week view keeps all seven.
++    // The week view keeps all seven, and three days on each side.
+     s.run("calendar.view", &json!({"mode": "week"})).unwrap();
+-    assert_eq!(s.cal_day_list().len(), 7);
++    assert_eq!(s.cal_day_list().len(), 13);
+ }
+ 
+ #[test]
+@@ -84,13 +84,14 @@ fn weeks_start_on_the_first_day_chosen() {
+     // Wednesday 2026-10-21.
+     s.run("calendar.goto", &json!({"date": "2026-10-21"})).unwrap();
+     s.run("calendar.view", &json!({"mode": "week"})).unwrap();
+-    assert_eq!(s.cal_days(), (day("2026-10-19"), day("2026-10-26")), "Monday first to start with");
++    assert_eq!(s.cal_days(), (day("2026-10-16"), day("2026-10-29")), "Monday first to start with, three days on each side");
+     assert_eq!(s.run("calendar.firstDay", &json!({"day": 6})).unwrap(), json!({"day": 6}));
+     assert_eq!(s.prefs.first_day, 6);
+-    assert_eq!(s.cal_days(), (day("2026-10-18"), day("2026-10-25")), "Sunday to Saturday");
++    assert_eq!(s.cal_days(), (day("2026-10-15"), day("2026-10-28")), "Sunday to Saturday, and three days on each side");
+     // On a Sunday, the week it starts.
+     s.run("calendar.goto", &json!({"date": "2026-10-25"})).unwrap();
+-    assert_eq!(s.cal_days(), (day("2026-10-25"), day("2026-11-01")));
++    assert_eq!(s.cal_days(), (day("2026-10-22"), day("2026-11-04")));
++    assert_eq!(s.cal_days_proper(), (day("2026-10-25"), day("2026-11-01")), "the week alone");
+     // October 2026 from the Sunday before its first, 27 September.
+     s.run("calendar.view", &json!({"mode": "month"})).unwrap();
+     assert_eq!(s.cal_days(), (day("2026-09-27"), day("2026-11-08")));
+@@ -105,7 +106,7 @@ fn weeks_start_on_the_first_day_chosen() {
+     }
+     s.run("calendar.firstDay", &json!({"day": 0})).unwrap();
+     s.run("calendar.view", &json!({"mode": "week"})).unwrap();
+-    assert_eq!(s.cal_days(), (day("2026-10-19"), day("2026-10-26")), "Monday first again");
++    assert_eq!(s.cal_days(), (day("2026-10-16"), day("2026-10-29")), "Monday first again");
+ }
+ 
+ /// An Exchange account (EWS), this computer at UTC, its jobs so far taken.
 diff --git a/crates/net/src/updates.rs b/crates/net/src/updates.rs
 index c563c4a..c71816c 100644
 --- a/crates/net/src/updates.rs
@@ -1019,6 +1233,28 @@ index 326a497..19fbb42 100644
              Action::SetLanguage(l) => {
                  if !self.session.org.language.as_ref().is_some_and(|g| g.locked) {
                      self.ui.language = l;
+diff --git a/crates/ui-egui/src/app/actions/printing.rs b/crates/ui-egui/src/app/actions/printing.rs
+index 5246806..96b8bac 100644
+--- a/crates/ui-egui/src/app/actions/printing.rs
++++ b/crates/ui-egui/src/app/actions/printing.rs
+@@ -61,7 +61,7 @@ impl MailApp {
+             }
+             PrintWhat::Tasks(query) => (tl!("Tasks").to_string(), "tasks.exportPdf", json!({"query": query})),
+             PrintWhat::Calendar { shown } => {
+-                let (from, to) = s.cal_days();
++                let (from, to) = s.cal_days_proper();
+                 let style = if *shown { "shown" } else { "list" };
+                 let day = mailcraft_engine::model::dates::day_string;
+                 let days = json!({"from": day(from), "to": day(to - 1), "style": style});
+@@ -97,7 +97,7 @@ impl MailApp {
+                 PrintWhat::Task(form) => s.task_doc(form),
+                 PrintWhat::Tasks(query) => Ok(s.tasks_doc(query)),
+                 PrintWhat::Calendar { shown } => {
+-                    let (from, to) = s.cal_days();
++                    let (from, to) = s.cal_days_proper();
+                     Ok(s.calendar_doc(from, to, *shown))
+                 }
+             };
 diff --git a/crates/ui-egui/src/app/chrome/ribbon/modules.rs b/crates/ui-egui/src/app/chrome/ribbon/modules.rs
 index 0bf65ef..1cf5022 100644
 --- a/crates/ui-egui/src/app/chrome/ribbon/modules.rs
@@ -1951,7 +2187,7 @@ index 0000000..c849bdf
 +    }
 +}
 diff --git a/crates/ui-egui/src/panes/calendar.rs b/crates/ui-egui/src/panes/calendar.rs
-index 33be4c4..0fd8752 100644
+index 33be4c4..b4da275 100644
 --- a/crates/ui-egui/src/panes/calendar.rs
 +++ b/crates/ui-egui/src/panes/calendar.rs
 @@ -1,5 +1,6 @@
@@ -1999,7 +2235,20 @@ index 33be4c4..0fd8752 100644
          CalMode::Day | CalMode::WorkWeek | CalMode::Week => days(s, st, ui, &items, s.cal_day_list(), acts),
          // In the header's margins (its "Only work hours" was 2 points from the pane's edge).
          CalMode::Schedule => {
-@@ -529,7 +534,10 @@ fn calendar_name(id: &str, name: &str) -> String {
+@@ -509,7 +514,11 @@ fn chip(ui: &mut Ui, t: &Tokens, rect: Rect, item: &AgendaItem, text: &str, mova
+     let down = if rect.height() < 2.0 * row { ((rect.height() - galley.size().y) / 2.0).max(1.0) } else { 4.0 };
+     // 6 points after the colour strip and 4 under the top (3 and 2, it was cramped).
+     let x = m.start(rect.min.x + 9.0 + lead, galley.size().x);
+-    ui.painter().with_clip_rect(rect.shrink(1.0)).galley(pos2(x, rect.min.y + down), galley, ink);
++    // Not even "…" fits (events side by side in a narrow window's week): the box alone, not a
++    // piece of it.
++    if galley.size().x <= rect.width() - lead - 10.0 {
++        ui.painter().with_clip_rect(rect.shrink(1.0)).galley(pos2(x, rect.min.y + down), galley, ink);
++    }
+     resp
+ }
+ 
+@@ -529,7 +538,10 @@ fn calendar_name(id: &str, name: &str) -> String {
      if id == mailcraft_engine::model::pim::LOCAL { tl!("Calendar").to_string() } else { crate::i18n::calendar(name).to_string() }
  }
  
@@ -2011,7 +2260,7 @@ index 33be4c4..0fd8752 100644
      let (_, shown_month, _) = civil_from_days(s.cal_day());
      let now = today(s);
      let area = ui.available_rect_before_wrap().shrink2(vec2(10.0, 4.0));
-@@ -537,10 +545,10 @@ fn month(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], d0: i64, ac
+@@ -537,10 +549,10 @@ fn month(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], d0: i64, ac
      let week_number_w = if s.prefs.calendar_week_numbers { WEEK_NUMBER_W } else { 0.0 };
      let days = Rect::from_min_size(area.min + vec2(week_number_w, 0.0), area.size() - vec2(week_number_w, 0.0));
      let cw = days.width() / 7.0;
@@ -2025,7 +2274,7 @@ index 33be4c4..0fd8752 100644
      // An event's box: a line of its text with room above and below (17 points cut the lower part
      // of the system font's letters off), and a little space under it.
      let row = ui.fonts_mut(|f| f.row_height(&theme::regular(crate::sizes::CAPTION)));
-@@ -558,7 +566,7 @@ fn month(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], d0: i64, ac
+@@ -558,7 +570,7 @@ fn month(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], d0: i64, ac
              t.dim,
          );
      }
@@ -2034,7 +2283,7 @@ index 33be4c4..0fd8752 100644
          if s.prefs.calendar_week_numbers {
              // On the line of its days' numbers, as the navigator's sit beside their days (halfway
              // down the row, it was below them).
-@@ -596,7 +604,7 @@ fn month(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], d0: i64, ac
+@@ -596,7 +608,7 @@ fn month(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], d0: i64, ac
              }
              let ink = if d == now {
                  t.on_accent
@@ -2043,7 +2292,7 @@ index 33be4c4..0fd8752 100644
                  t.text
              } else {
                  t.faint
-@@ -619,7 +627,7 @@ fn month(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], d0: i64, ac
+@@ -619,7 +631,7 @@ fn month(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], d0: i64, ac
              for (k, it) in todays.iter().take(shown).enumerate() {
                  let cr = mr.rect(Rect::from_min_size(at.min + vec2(3.0, 24.0 + pitch * k as f32), vec2(cw - 6.0, chip_h)));
                  let text = if it.all_day { title_of(it) } else { format!("{} {}", hm(it.start, s), title_of(it)) };
@@ -2052,7 +2301,7 @@ index 33be4c4..0fd8752 100644
                  if resp.clicked()
                      && let Some(a) = open(s, it)
                  {
-@@ -627,9 +635,11 @@ fn month(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], d0: i64, ac
+@@ -627,9 +639,11 @@ fn month(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], d0: i64, ac
                  }
                  // Dragged to another day (issue #192): the day under the pointer, its time of
                  // day kept.
@@ -2067,10 +2316,20 @@ index 33be4c4..0fd8752 100644
                      let first = day_of(it.start, s);
                      let by = if it.all_day { (to - d) * 86_400 } else { s.local_midnight(first + to - d) - s.local_midnight(first) };
 diff --git a/crates/ui-egui/src/panes/calendar/days.rs b/crates/ui-egui/src/panes/calendar/days.rs
-index 078ef11..f27b5b3 100644
+index 078ef11..ba64c5b 100644
 --- a/crates/ui-egui/src/panes/calendar/days.rs
 +++ b/crates/ui-egui/src/panes/calendar/days.rs
-@@ -215,14 +215,16 @@ fn all_day_strip(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], col
+@@ -82,7 +82,8 @@ pub(super) fn days(s: &Session, st: &mut UiState, ui: &mut Ui, items: &[AgendaIt
+     let cals: Vec<(String, String, String, CalColor)> = if s.prefs.calendars_side_by_side { s.shown_calendars() } else { Vec::new() };
+     let k = if cals.len() > 1 { cals.len() } else { 1 };
+     let gaps = PANE_GAP * (k - 1) as f32;
+-    let pane = ((full.width() - gutter - 16.0 - gaps) / k as f32).max(40.0 * n as f32);
++    // No wider for the days on each side of the week: the last ones ran past a small window's edge.
++    let pane = ((full.width() - gutter - 16.0 - gaps) / k as f32).max(40.0 * n.min(7) as f32);
+     let cw = pane / n as f32;
+     let cols = Columns { days, n, k, gutter, pane, cw, cals };
+     if k > 1 {
+@@ -215,14 +216,16 @@ fn all_day_strip(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], col
              pos2(strip.min.x + cols.day_x(a, j) + 2.0, strip.min.y + 3.0 + 20.0 * lane as f32),
              vec2(cols.cw * (b - a + 1) as f32 - 4.0, 18.0),
          );
@@ -2089,7 +2348,7 @@ index 078ef11..f27b5b3 100644
              // Where the end of it on its first day went (its right end, right to left).
              let first = m.rect(Rect::from_min_size(drag.top_left, r.size())).min.x;
              let to = cols.column_at(first + cols.cw / 2.0 - strip.min.x);
-@@ -396,7 +398,9 @@ fn timed_events(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], cols
+@@ -396,7 +399,9 @@ fn timed_events(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], cols
              }
              // Dragged to another time, or day (issue #192): the day under the pointer (shown in
              // its own calendar's pane), its time as far as its top went, in quarter hours.
@@ -3498,10 +3757,40 @@ index 985e57a..2eeb843 100644
 +    let order = ["Day", "Work week", "Week", "Two weeks", "Month", "Schedule"].map(x);
      assert!(order.windows(2).all(|w| w[0] < w[1]), "in the usual order: {order:?}");
  }
+diff --git a/crates/ui-egui/src/tests/calendar/dates.rs b/crates/ui-egui/src/tests/calendar/dates.rs
+index 23f88f7..ef4f5f6 100644
+--- a/crates/ui-egui/src/tests/calendar/dates.rs
++++ b/crates/ui-egui/src/tests/calendar/dates.rs
+@@ -347,7 +347,7 @@ fn the_days_heading_starts_with_a_capital() {
+     }
+     crate::i18n::set_current(crate::i18n::Lang::EN);
+     let heading = "Понедельник, 30 ноября 2026".to_string();
+-    assert_eq!(shown, [(heading.clone(), true), (heading, true), ("30 ноября – 6 декабря 2026".to_string(), true)]);
++    assert_eq!(shown, [(heading.clone(), true), (heading, true), ("27 ноября – 9 декабря 2026".to_string(), true)]);
+ }
+ 
+ /// A small month's weekday letters tell the days apart in every language: in Arabic they were all
 diff --git a/crates/ui-egui/src/tests/calendar/moving.rs b/crates/ui-egui/src/tests/calendar/moving.rs
-index cc2e88d..ff9f5e6 100644
+index cc2e88d..21bfcd0 100644
 --- a/crates/ui-egui/src/tests/calendar/moving.rs
 +++ b/crates/ui-egui/src/tests/calendar/moving.rs
+@@ -33,14 +33,14 @@ fn drag(ctx: &egui::Context, a: &mut MailApp, from: egui::Pos2, to: egui::Pos2,
+     texts(ctx, a, vec![]);
+ }
+ 
+-/// The calendar in `mode`, with events made on the second day shown: `made` gives each's
++/// The calendar in `mode`, with events made on the second day shown (of the week, its Tuesday): `made` gives each's
+ /// parameters but the day. Their uids, and what's drawn.
+ fn calendar_with(name: &str, mode: &str, made: &[Value]) -> (MailApp, egui::Context, Vec<String>, i64) {
+     let (mut a, _) = app(name);
+     let ctx = egui::Context::default();
+     a.run("view.calendar", json!({}));
+     a.run("calendar.view", json!({"mode": mode}));
+-    let day = a.session.cal_days().0 + if mode == "month" { 9 } else { 1 };
++    let day = a.session.cal_days_proper().0 + if mode == "month" { 9 } else { 1 };
+     let date = mailcraft_engine::model::dates::day_string(day);
+     let mut uids = Vec::new();
+     for p in made {
 @@ -366,3 +366,111 @@ fn the_calendar_runs_from_the_right_in_hebrew() {
      assert_eq!(when(&a, &uids[i]), (moved.0 + later, moved.1 + later), "a day later in the month");
      crate::i18n::set_current(crate::i18n::Lang::EN);
