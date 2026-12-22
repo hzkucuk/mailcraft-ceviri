@@ -17,12 +17,19 @@ bir sorunu önce buraya bildirin, MailCraft'ın kendi sayfasına değil.
 
 Yalnızca posta programını istiyorsanız aslını kurun: <https://github.com/ZIDAN44/mailcraft/releases>
 
-## Neler ekliyor?
+## Asıl MailCraft'ta olmayıp bizim eklediklerimiz
 
-- **Çevir:** açık postanın Türkçesi üstte, aslı altta görünür. Posta değişmez.
-- **Dikte:** mikrofon düğmesine basıp konuşun; sözler imlecin yerine yazılır, noktalama kendiliğinden konur. Enter bitirir.
-- **Emoji:** seçme listesi.
-- **Takvim:** 2 haftalık görünüm; bir kaydı soldaki küçük takvimin gününe sürükleyip bırakma.
+| Ekleme | Ne yapar? | Sürüm |
+|---|---|---|
+| **Çevir** | Açık postanın Türkçesi üstte, aslı altta görünür. Dili kendisi anlar; posta değişmez. | 0.45.0 |
+| **Dikte** | Mikrofona basıp konuşun; sözler imlecin yerine yazılır, noktalama kendiliğinden konur. Enter bitirir. | 0.45.0 |
+| **Emoji listesi** | Posta yazarken gülen yüze basıp seçilir. | 0.45.0 |
+| **Bilgisayara inen modeller** | Çeviri ve dikte Windows ve Linux'ta da bilgisayarın içinde çalışır. | 0.46.0 |
+| **Takvimde 2 hafta** | İçinde bulunulan haftayla sonraki alt alta görünür. | 0.46.2 |
+| **Küçük takvime sürükleme** | Takvim kaydı, soldaki küçük takvimde istenen günün üstüne bırakılarak taşınır; saati değişmez. | 0.46.2 |
+
+Bunların dışında gördüğünüz her şey (posta, takvim, kişiler, görevler, notlar) MailCraft'ın kendisidir.
+Her sürümde neyin değiştiği [sürümler sayfasında](https://github.com/hzkucuk/mailcraft-ceviri/releases) yazar.
 
 İndirme, kurma ve kullanma: **[resimli kullanım belgesi](belge/KULLANIM.md)**
 
