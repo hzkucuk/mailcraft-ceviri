@@ -91,7 +91,7 @@ MailCraft Çeviri'yi kapat, `yedek/MailCraft.app`'i Uygulamalar'a geri taşı. �
 - Kaydı soldaki küçük takvimin gününe sürükleyip bırakma (`panes/calendar/moving.rs`, `onto_small_month`); saati korunur. Başkasının toplantıları sürüklenmez.
 - Görevler de küçük takvime bırakılır (0.46.3): son tarih, başlangıç ve hatırlatma birlikte kayar (`task_moved`, `task.update` ile); büyük takvimde başka güne bırakılınca yerinde kalır.
 - Haftalık görünüm 13 gün (0.46.4): önceki cumadan sonraki çarşambaya (`WEEK_MARGIN`, `week_margin()`); takvimler yan yanayken 7 gün. Yazdırma ve boş saat arama yalnız asıl haftayı kullanır (`cal_days_proper()`).
-- Yeni etkinlik penceresi imleç başlıktayken açılır (0.46.5): `EventForm::focus_title`, yalnız bir kez. Görev penceresinde yok.
+- Yeni etkinlik ve yeni görev pencereleri imleç başlıktayken açılır (0.46.5): `EventForm` ve `TaskForm` içinde `focus_title`, yalnız bir kez.
 - Sürümler: 0.46.2, 0.46.3, 0.46.4, 0.46.5.
 
 ## Durum: rafta (25 Aralık 2026)

@@ -1365,6 +1365,39 @@ index f4fc371..8915138 100644
  }
  
  /// A field of several lines, the rest of the row wide.
+diff --git a/crates/ui-egui/src/dialogs/pim_dialogs/task.rs b/crates/ui-egui/src/dialogs/pim_dialogs/task.rs
+index 02a4197..270db50 100644
+--- a/crates/ui-egui/src/dialogs/pim_dialogs/task.rs
++++ b/crates/ui-egui/src/dialogs/pim_dialogs/task.rs
+@@ -23,6 +23,8 @@ pub struct TaskForm {
+     /// Its item on the server holds occurrences changed on their own: shown, not changed.
+     pub partial: bool,
+     pub title: String,
++    /// A new task's title takes the keyboard as the form opens, once.
++    pub focus_title: bool,
+     pub notes: String,
+     /// Local `YYYY-MM-DD`, or empty for none.
+     pub start: String,
+@@ -96,6 +98,7 @@ impl TaskForm {
+             list: shown.map(|l| l.1.clone()).unwrap_or_default(),
+             lists,
+             due: day_text(due),
++            focus_title: true,
+             hours12: s.clock.style.hours12,
+             dates: s.clock.style.order,
+             all_categories: all_categories(s, &[]),
+@@ -271,7 +274,10 @@ fn time_kept(ui: &mut Ui, t: &Tokens, day: &str, time: &str) {
+ pub fn task(ui: &mut Ui, f: &mut TaskForm, t: &Tokens, acts: &mut Vec<Action>) -> bool {
+     ui.set_width(crate::dialogs::form_width(ui, crate::sizes::DIALOG_L));
+     form_header(ui, t, Ok(Icon::Task), if f.uid.is_some() { "Task" } else { "New task" });
+-    title_field(ui, &mut f.title);
++    let title = title_field(ui, &mut f.title);
++    if std::mem::take(&mut f.focus_title) {
++        title.request_focus();
++    }
+     form_row(ui, t, true, Some(Icon::Calendar), "Start date", |ui| {
+         date_pick::date_field(ui, t, "task-start", &mut f.start, f.dates, Some(tl!("None")));
+         time_kept(ui, t, &f.start, &f.start_time);
 diff --git a/crates/ui-egui/src/i18n/ar.tsv b/crates/ui-egui/src/i18n/ar.tsv
 index cfa3ccf..ef4e8c7 100644
 --- a/crates/ui-egui/src/i18n/ar.tsv
@@ -4277,32 +4310,37 @@ index f927ba5..603fc73 100644
  Only work hours
  M | T | W | T | F | S | S
 diff --git a/crates/ui-egui/src/tests/windows/items.rs b/crates/ui-egui/src/tests/windows/items.rs
-index 71dd1e2..1e4074f 100644
+index 71dd1e2..0545500 100644
 --- a/crates/ui-egui/src/tests/windows/items.rs
 +++ b/crates/ui-egui/src/tests/windows/items.rs
-@@ -449,6 +449,27 @@ fn an_items_window_is_titled_by_its_name() {
+@@ -449,6 +449,32 @@ fn an_items_window_is_titled_by_its_name() {
      assert!(commands.contains(&egui::ViewportCommand::Title("Planning – Event".into())), "{commands:?}");
  }
  
-+/// A new event is typed into as it opens: its title has the keyboard without a click, and
-+/// doesn't take it back from a field picked after.
++/// A new event or task is typed into as it opens: its title has the keyboard without a click,
++/// and doesn't take it back from a field picked after.
 +#[test]
-+fn a_new_event_opens_with_the_keyboard_in_its_title() {
-+    let (app, ctx, out) = opened("item-window-title-focus", |a| Dialog::new_event(&a.session, None));
-+    let id = item_viewport("event");
-+    let pass = |events| item_pass(&ctx, &out, id, egui::vec2(640.0, 720.0), events, egui::ViewportInfo::default());
-+    let summary = || match MailApp::lock(&app).ui.item.as_ref() {
-+        Some(Dialog::Event(f)) => f.summary.clone(),
-+        _ => panic!("no event open"),
-+    };
-+    pass(vec![]);
-+    pass(vec![Event::Text("Planning".into())]);
-+    assert_eq!(summary(), "Planning");
-+    let key = |pressed| Event::Key { key: egui::Key::Tab, physical_key: None, pressed, repeat: false, modifiers: egui::Modifiers::NONE };
-+    pass(vec![key(true), key(false)]);
-+    pass(vec![]);
-+    pass(vec![Event::Text("x".into())]);
-+    assert_eq!(summary(), "Planning", "the next field keeps the keyboard");
++fn a_new_event_or_task_opens_with_the_keyboard_in_its_title() {
++    type Open = fn(&mut MailApp) -> Dialog;
++    let items: [(&str, Open); 2] = [("event", |a| Dialog::new_event(&a.session, None)), ("task", |a| Dialog::new_task(&a.session, None))];
++    for (kind, open) in items {
++        let (app, ctx, out) = opened(&format!("item-window-title-focus-{kind}"), open);
++        let id = item_viewport(kind);
++        let pass = |events| item_pass(&ctx, &out, id, egui::vec2(640.0, 720.0), events, egui::ViewportInfo::default());
++        let title = || match MailApp::lock(&app).ui.item.as_ref() {
++            Some(Dialog::Event(f)) => f.summary.clone(),
++            Some(Dialog::Task(f)) => f.title.clone(),
++            _ => panic!("no {kind} open"),
++        };
++        pass(vec![]);
++        pass(vec![Event::Text("Planning".into())]);
++        assert_eq!(title(), "Planning", "the {kind}'s title");
++        let key = |pressed| Event::Key { key: egui::Key::Tab, physical_key: None, pressed, repeat: false, modifiers: egui::Modifiers::NONE };
++        pass(vec![key(true), key(false)]);
++        pass(vec![]);
++        pass(vec![Event::Text("x".into())]);
++        assert_eq!(title(), "Planning", "the {kind}'s next field keeps the keyboard");
++    }
 +}
 +
  /// In the browser (and wherever the system draws one window only) an item stays a dialog in the
