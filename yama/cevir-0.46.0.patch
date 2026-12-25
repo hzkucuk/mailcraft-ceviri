@@ -1,5 +1,5 @@
 diff --git a/Cargo.lock b/Cargo.lock
-index fab8a21..020a20d 100644
+index fab8a21..1475a99 100644
 --- a/Cargo.lock
 +++ b/Cargo.lock
 @@ -4264,7 +4264,7 @@ dependencies = [
@@ -7,7 +7,7 @@ index fab8a21..020a20d 100644
  [[package]]
  name = "mailcraft"
 -version = "0.46.0"
-+version = "0.46.4"
++version = "0.46.5"
  dependencies = [
   "arboard",
   "blake2 0.11.0",
@@ -16,7 +16,7 @@ index fab8a21..020a20d 100644
  [[package]]
  name = "mailcraft-cli"
 -version = "0.46.0"
-+version = "0.46.4"
++version = "0.46.5"
  dependencies = [
   "chrono",
   "craft-control",
@@ -25,7 +25,7 @@ index fab8a21..020a20d 100644
  [[package]]
  name = "mailcraft-engine"
 -version = "0.46.0"
-+version = "0.46.4"
++version = "0.46.5"
  dependencies = [
   "aes-gcm 0.11.1",
   "craft-plist",
@@ -34,7 +34,7 @@ index fab8a21..020a20d 100644
  [[package]]
  name = "mailcraft-jmap"
 -version = "0.46.0"
-+version = "0.46.4"
++version = "0.46.5"
  dependencies = [
   "log",
   "mailcraft-mime",
@@ -43,7 +43,7 @@ index fab8a21..020a20d 100644
  [[package]]
  name = "mailcraft-keys"
 -version = "0.46.0"
-+version = "0.46.4"
++version = "0.46.5"
  dependencies = [
   "core-foundation 0.10.1",
   "cryptoki",
@@ -52,7 +52,7 @@ index fab8a21..020a20d 100644
  [[package]]
  name = "mailcraft-mapi"
 -version = "0.46.0"
-+version = "0.46.4"
++version = "0.46.5"
  dependencies = [
   "windows-registry 0.101.0",
   "winresource",
@@ -61,7 +61,7 @@ index fab8a21..020a20d 100644
  [[package]]
  name = "mailcraft-mime"
 -version = "0.46.0"
-+version = "0.46.4"
++version = "0.46.5"
  dependencies = [
   "craft-odf",
   "craft-opc",
@@ -70,7 +70,7 @@ index fab8a21..020a20d 100644
  [[package]]
  name = "mailcraft-model"
 -version = "0.46.0"
-+version = "0.46.4"
++version = "0.46.5"
  dependencies = [
   "chrono",
   "chrono-tz",
@@ -79,7 +79,7 @@ index fab8a21..020a20d 100644
  [[package]]
  name = "mailcraft-net"
 -version = "0.46.0"
-+version = "0.46.4"
++version = "0.46.5"
  dependencies = [
   "blake2 0.11.0",
   "cfb",
@@ -88,7 +88,7 @@ index fab8a21..020a20d 100644
  [[package]]
  name = "mailcraft-pgp"
 -version = "0.46.0"
-+version = "0.46.4"
++version = "0.46.5"
  dependencies = [
   "getrandom 0.4.4",
   "mailcraft-model",
@@ -97,7 +97,7 @@ index fab8a21..020a20d 100644
  [[package]]
  name = "mailcraft-print"
 -version = "0.46.0"
-+version = "0.46.4"
++version = "0.46.5"
  dependencies = [
   "harfrust 0.16.2",
   "image",
@@ -106,7 +106,7 @@ index fab8a21..020a20d 100644
  [[package]]
  name = "mailcraft-pst"
 -version = "0.46.0"
-+version = "0.46.4"
++version = "0.46.5"
  dependencies = [
   "craft-atomic",
   "log",
@@ -115,7 +115,7 @@ index fab8a21..020a20d 100644
  [[package]]
  name = "mailcraft-smime"
 -version = "0.46.0"
-+version = "0.46.4"
++version = "0.46.5"
  dependencies = [
   "aes 0.9.4",
   "aes-gcm 0.11.1",
@@ -124,7 +124,7 @@ index fab8a21..020a20d 100644
  [[package]]
  name = "mailcraft-store"
 -version = "0.46.0"
-+version = "0.46.4"
++version = "0.46.5"
  dependencies = [
   "craft-atomic",
   "dirs",
@@ -133,7 +133,7 @@ index fab8a21..020a20d 100644
  [[package]]
  name = "mailcraft-ui-egui"
 -version = "0.46.0"
-+version = "0.46.4"
++version = "0.46.5"
  dependencies = [
   "accesskit_consumer",
   "craft-heif",
@@ -142,7 +142,7 @@ index fab8a21..020a20d 100644
  [[package]]
  name = "mailcraft-web"
 -version = "0.46.0"
-+version = "0.46.4"
++version = "0.46.5"
  dependencies = [
   "eframe",
   "egui",
@@ -151,12 +151,12 @@ index fab8a21..020a20d 100644
  [[package]]
  name = "xtask"
 -version = "0.46.0"
-+version = "0.46.4"
++version = "0.46.5"
  dependencies = [
   "icu_normalizer",
   "png",
 diff --git a/Cargo.toml b/Cargo.toml
-index 59ad97d..ae2fd33 100644
+index 59ad97d..839fbec 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
 @@ -5,7 +5,7 @@ members = ["crates/*", "apps/*", "xtask"]
@@ -164,7 +164,7 @@ index 59ad97d..ae2fd33 100644
  
  [workspace.package]
 -version = "0.46.0"
-+version = "0.46.4"
++version = "0.46.5"
  edition = "2024"
  license = "MIT OR Apache-2.0"
  rust-version = "1.98"
@@ -1308,6 +1308,63 @@ index 9d02986..604abd0 100644
          if self.ui.dialog_for.is_some_and(|id| !live.contains(&id)) {
              self.ui.dialog_for = None;
          }
+diff --git a/crates/ui-egui/src/dialogs/pim_dialogs.rs b/crates/ui-egui/src/dialogs/pim_dialogs.rs
+index 9433d2e..4787e81 100644
+--- a/crates/ui-egui/src/dialogs/pim_dialogs.rs
++++ b/crates/ui-egui/src/dialogs/pim_dialogs.rs
+@@ -107,6 +107,8 @@ pub struct EventForm {
+     /// (issue #279).
+     pub calendar_was: Option<String>,
+     pub summary: String,
++    /// A new event's title takes the keyboard as the form opens, once.
++    pub focus_title: bool,
+     pub location: String,
+     pub description: String,
+     /// Local `YYYY-MM-DD`, and times as typed (shown on the clock File › Options sets).
+@@ -233,6 +235,7 @@ impl EventForm {
+         // colleague's listed first), as an event made without the form goes to.
+         let default = s.pim.get(&current).and_then(|p| p.default_calendar()).map(|c| c.id.clone());
+         EventForm {
++            focus_title: true,
+             calendar: calendars
+                 .iter()
+                 .position(|c| c.0 == current && default.as_ref() == Some(&c.1))
+@@ -606,7 +609,10 @@ pub fn event(ui: &mut Ui, f: &mut EventForm, s: &Session, t: &Tokens, acts: &mut
+ /// end's day too when it ends on another; an all-day one's first and last days), and how it
+ /// repeats.
+ fn when_rows(ui: &mut Ui, t: &Tokens, f: &mut EventForm) {
+-    title_field(ui, &mut f.summary);
++    let title = title_field(ui, &mut f.summary);
++    if std::mem::take(&mut f.focus_title) {
++        title.request_focus();
++    }
+     let start_before = typed_moment(&f.date, &f.start, f.all_day);
+     // Its end's day once it ends on another, or doesn't end after it starts (an end typed
+     // before the start: its day is what's wrong, or what's meant).
+diff --git a/crates/ui-egui/src/dialogs/pim_dialogs/form.rs b/crates/ui-egui/src/dialogs/pim_dialogs/form.rs
+index f4fc371..8915138 100644
+--- a/crates/ui-egui/src/dialogs/pim_dialogs/form.rs
++++ b/crates/ui-egui/src/dialogs/pim_dialogs/form.rs
+@@ -71,9 +71,9 @@ pub(super) fn field(ui: &mut Ui, value: &mut String, hint: &str, width: f32) ->
+ }
+ 
+ /// A form's title, in large letters across the form, and the space below it.
+-pub(super) fn title_field(ui: &mut Ui, value: &mut String) {
++pub(super) fn title_field(ui: &mut Ui, value: &mut String) -> egui::Response {
+     let w = ui.available_width();
+-    ui.add(
++    let r = ui.add(
+         crate::widgets::line_edit(value)
+             .hint_text(tl!("Add a title"))
+             .font(theme::semibold(crate::sizes::SUBTITLE))
+@@ -82,6 +82,7 @@ pub(super) fn title_field(ui: &mut Ui, value: &mut String) {
+             .margin(Margin::symmetric(10, 8)),
+     );
+     ui.add_space(12.0);
++    r
+ }
+ 
+ /// A field of several lines, the rest of the row wide.
 diff --git a/crates/ui-egui/src/i18n/ar.tsv b/crates/ui-egui/src/i18n/ar.tsv
 index cfa3ccf..ef4e8c7 100644
 --- a/crates/ui-egui/src/i18n/ar.tsv
@@ -4219,6 +4276,38 @@ index f927ba5..603fc73 100644
  October 2026
  Only work hours
  M | T | W | T | F | S | S
+diff --git a/crates/ui-egui/src/tests/windows/items.rs b/crates/ui-egui/src/tests/windows/items.rs
+index 71dd1e2..1e4074f 100644
+--- a/crates/ui-egui/src/tests/windows/items.rs
++++ b/crates/ui-egui/src/tests/windows/items.rs
+@@ -449,6 +449,27 @@ fn an_items_window_is_titled_by_its_name() {
+     assert!(commands.contains(&egui::ViewportCommand::Title("Planning – Event".into())), "{commands:?}");
+ }
+ 
++/// A new event is typed into as it opens: its title has the keyboard without a click, and
++/// doesn't take it back from a field picked after.
++#[test]
++fn a_new_event_opens_with_the_keyboard_in_its_title() {
++    let (app, ctx, out) = opened("item-window-title-focus", |a| Dialog::new_event(&a.session, None));
++    let id = item_viewport("event");
++    let pass = |events| item_pass(&ctx, &out, id, egui::vec2(640.0, 720.0), events, egui::ViewportInfo::default());
++    let summary = || match MailApp::lock(&app).ui.item.as_ref() {
++        Some(Dialog::Event(f)) => f.summary.clone(),
++        _ => panic!("no event open"),
++    };
++    pass(vec![]);
++    pass(vec![Event::Text("Planning".into())]);
++    assert_eq!(summary(), "Planning");
++    let key = |pressed| Event::Key { key: egui::Key::Tab, physical_key: None, pressed, repeat: false, modifiers: egui::Modifiers::NONE };
++    pass(vec![key(true), key(false)]);
++    pass(vec![]);
++    pass(vec![Event::Text("x".into())]);
++    assert_eq!(summary(), "Planning", "the next field keeps the keyboard");
++}
++
+ /// In the browser (and wherever the system draws one window only) an item stays a dialog in the
+ /// page.
+ #[test]
 diff --git a/crates/ui-egui/src/tests/writing.rs b/crates/ui-egui/src/tests/writing.rs
 index 597e5d1..1687d89 100644
 --- a/crates/ui-egui/src/tests/writing.rs

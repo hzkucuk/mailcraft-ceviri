@@ -171,6 +171,7 @@ Mikrofonun altındaki gülen yüze basın ve listeden seçin. Emoji, imlecin old
 ## 8. Takvimi kullanın
 
 - **Hafta** görünümü 13 gün gösterir: pazartesiden önceki cuma, cumartesi ve pazarla başlar, sonraki haftanın çarşambasında biter. Oklar yine birer hafta ilerler. Birden çok takvimi yan yana açtığınızda yalnız haftanın yedi günü görünür.
+- Yeni etkinlik penceresi açılınca imleç başlıktadır, doğrudan yazmaya başlayın.
 - **2 hafta** düğmesi, içinde bulunduğunuz haftayla sonrakini alt alta gösterir. Oklar ikişer hafta ilerler.
 - Bir kaydı başka güne almak için tutup soldaki küçük takvimde o günün üstüne bırakın. Saati değişmez. Vazgeçmek için bırakmadan **Esc**'ye basın.
 - Başka bir aya taşıyacaksanız önce küçük takvimin okuyla o aya geçin.
