@@ -18,8 +18,9 @@ ekledik.
 6. [Konuşarak yazın](#6-konuşarak-yazın)
 7. [Emoji ekleyin](#7-emoji-ekleyin)
 8. [Takvimi kullanın](#8-takvimi-kullanın)
-9. [Güncelleyin](#9-güncelleyin)
-10. [Bir sorun mu var?](#10-bir-sorun-mu-var)
+9. [Klasörde dosya saklayın](#9-klasörde-dosya-saklayın)
+10. [Güncelleyin](#10-güncelleyin)
+11. [Bir sorun mu var?](#11-bir-sorun-mu-var)
 
 ## 1. Bilgisayarınız uygun mu?
 
@@ -181,7 +182,17 @@ Başkasının düzenlediği toplantılar sürüklenmez.
 
 ![Takvimin 2 haftalık görünümü, solda küçük takvim](resimler/takvim.png)
 
-## 9. Güncelleyin
+## 9. Klasörde dosya saklayın
+
+Bilgisayarınızdaki bir dosyayı ya da klasörü soldaki posta klasörlerinden birinin üstüne bırakın.
+Dosya o klasörün altında durur; çift tıklayınca açılır, yazdığınız iletiye ya da başka bir klasöre
+sürüklenir, sağ tıklayınca kopyalanır ya da silinir. Kopyala ve yapıştır da aynı işi yapar.
+
+- Dosyalar yalnız bu bilgisayarda, hesabın veri dosyasının içinde saklanır; telefonda ya da web'de görünmez.
+- Açılan dosya salt okunur bir kopyadır. Değiştirirseniz başka yere kaydedip yeniden bırakın.
+- Silinen dosya geri gelmez.
+
+## 10. Güncelleyin
 
 Program yeni sürümü kendisi arar ve arka planda indirir. Hazır olunca pencerede bir çubuk çıkar:
 
@@ -201,7 +212,7 @@ Beklemeden denetlemek için **Dosya › Hakkında** sayfasında **Güncellemeler
 Kendiliğinden güncelleme 0.46.0 ile geldi. Sizdeki daha eskiyse yeni sürümü bir kez
 [2. adımdaki](#2-dosyayı-indirin) gibi kendiniz indirip kurun.
 
-## 10. Bir sorun mu var?
+## 11. Bir sorun mu var?
 
 | Gördüğünüz | Yapmanız gereken |
 |---|---|

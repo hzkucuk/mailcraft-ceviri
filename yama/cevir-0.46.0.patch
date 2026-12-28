@@ -1,5 +1,5 @@
 diff --git a/Cargo.lock b/Cargo.lock
-index fab8a21..70410c5 100644
+index fab8a21..3f7e504 100644
 --- a/Cargo.lock
 +++ b/Cargo.lock
 @@ -4264,7 +4264,7 @@ dependencies = [
@@ -7,7 +7,7 @@ index fab8a21..70410c5 100644
  [[package]]
  name = "mailcraft"
 -version = "0.46.0"
-+version = "0.46.6"
++version = "0.46.7"
  dependencies = [
   "arboard",
   "blake2 0.11.0",
@@ -16,7 +16,7 @@ index fab8a21..70410c5 100644
  [[package]]
  name = "mailcraft-cli"
 -version = "0.46.0"
-+version = "0.46.6"
++version = "0.46.7"
  dependencies = [
   "chrono",
   "craft-control",
@@ -25,7 +25,7 @@ index fab8a21..70410c5 100644
  [[package]]
  name = "mailcraft-engine"
 -version = "0.46.0"
-+version = "0.46.6"
++version = "0.46.7"
  dependencies = [
   "aes-gcm 0.11.1",
   "craft-plist",
@@ -34,7 +34,7 @@ index fab8a21..70410c5 100644
  [[package]]
  name = "mailcraft-jmap"
 -version = "0.46.0"
-+version = "0.46.6"
++version = "0.46.7"
  dependencies = [
   "log",
   "mailcraft-mime",
@@ -43,7 +43,7 @@ index fab8a21..70410c5 100644
  [[package]]
  name = "mailcraft-keys"
 -version = "0.46.0"
-+version = "0.46.6"
++version = "0.46.7"
  dependencies = [
   "core-foundation 0.10.1",
   "cryptoki",
@@ -52,7 +52,7 @@ index fab8a21..70410c5 100644
  [[package]]
  name = "mailcraft-mapi"
 -version = "0.46.0"
-+version = "0.46.6"
++version = "0.46.7"
  dependencies = [
   "windows-registry 0.101.0",
   "winresource",
@@ -61,7 +61,7 @@ index fab8a21..70410c5 100644
  [[package]]
  name = "mailcraft-mime"
 -version = "0.46.0"
-+version = "0.46.6"
++version = "0.46.7"
  dependencies = [
   "craft-odf",
   "craft-opc",
@@ -70,7 +70,7 @@ index fab8a21..70410c5 100644
  [[package]]
  name = "mailcraft-model"
 -version = "0.46.0"
-+version = "0.46.6"
++version = "0.46.7"
  dependencies = [
   "chrono",
   "chrono-tz",
@@ -79,7 +79,7 @@ index fab8a21..70410c5 100644
  [[package]]
  name = "mailcraft-net"
 -version = "0.46.0"
-+version = "0.46.6"
++version = "0.46.7"
  dependencies = [
   "blake2 0.11.0",
   "cfb",
@@ -88,7 +88,7 @@ index fab8a21..70410c5 100644
  [[package]]
  name = "mailcraft-pgp"
 -version = "0.46.0"
-+version = "0.46.6"
++version = "0.46.7"
  dependencies = [
   "getrandom 0.4.4",
   "mailcraft-model",
@@ -97,7 +97,7 @@ index fab8a21..70410c5 100644
  [[package]]
  name = "mailcraft-print"
 -version = "0.46.0"
-+version = "0.46.6"
++version = "0.46.7"
  dependencies = [
   "harfrust 0.16.2",
   "image",
@@ -106,7 +106,7 @@ index fab8a21..70410c5 100644
  [[package]]
  name = "mailcraft-pst"
 -version = "0.46.0"
-+version = "0.46.6"
++version = "0.46.7"
  dependencies = [
   "craft-atomic",
   "log",
@@ -115,7 +115,7 @@ index fab8a21..70410c5 100644
  [[package]]
  name = "mailcraft-smime"
 -version = "0.46.0"
-+version = "0.46.6"
++version = "0.46.7"
  dependencies = [
   "aes 0.9.4",
   "aes-gcm 0.11.1",
@@ -124,39 +124,44 @@ index fab8a21..70410c5 100644
  [[package]]
  name = "mailcraft-store"
 -version = "0.46.0"
-+version = "0.46.6"
++version = "0.46.7"
  dependencies = [
   "craft-atomic",
   "dirs",
-@@ -4548,7 +4548,7 @@ dependencies = [
+@@ -4544,11 +4544,12 @@ dependencies = [
+  "serde",
+  "serde_json",
+  "thiserror 2.0.21",
++ "unicode-normalization",
+ ]
  
  [[package]]
  name = "mailcraft-ui-egui"
 -version = "0.46.0"
-+version = "0.46.6"
++version = "0.46.7"
  dependencies = [
   "accesskit_consumer",
   "craft-heif",
-@@ -4570,7 +4570,7 @@ dependencies = [
+@@ -4570,7 +4571,7 @@ dependencies = [
  
  [[package]]
  name = "mailcraft-web"
 -version = "0.46.0"
-+version = "0.46.6"
++version = "0.46.7"
  dependencies = [
   "eframe",
   "egui",
-@@ -9474,7 +9474,7 @@ checksum = "e450f9b2ed1dff33c94c12589a87338689467b9c4f5d8a5710bd09a847d2c8a7"
+@@ -9474,7 +9475,7 @@ checksum = "e450f9b2ed1dff33c94c12589a87338689467b9c4f5d8a5710bd09a847d2c8a7"
  
  [[package]]
  name = "xtask"
 -version = "0.46.0"
-+version = "0.46.6"
++version = "0.46.7"
  dependencies = [
   "icu_normalizer",
   "png",
 diff --git a/Cargo.toml b/Cargo.toml
-index 59ad97d..1278f5c 100644
+index 59ad97d..dac9c17 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
 @@ -5,7 +5,7 @@ members = ["crates/*", "apps/*", "xtask"]
@@ -164,12 +169,52 @@ index 59ad97d..1278f5c 100644
  
  [workspace.package]
 -version = "0.46.0"
-+version = "0.46.6"
++version = "0.46.7"
  edition = "2024"
  license = "MIT OR Apache-2.0"
  rust-version = "1.98"
+diff --git a/apps/mailcraft-web/src/backend.rs b/apps/mailcraft-web/src/backend.rs
+index da5de7b..4cce918 100644
+--- a/apps/mailcraft-web/src/backend.rs
++++ b/apps/mailcraft-web/src/backend.rs
+@@ -664,6 +664,10 @@ impl Backend for WebBackend {
+                 let failed = paths.into_iter().map(|p| (p, DESKTOP_FILES.to_string())).collect();
+                 emit(sh, Event::MessagesFiled { account, folder, added: 0, failed })
+             }
++            Job::KeepFiles { account, folder, paths, .. } => {
++                let failed = paths.into_iter().map(|p| (p, DESKTOP_FILES.to_string())).collect();
++                emit(sh, Event::FilesKept { account, folder, added: 0, failed })
++            }
+             Job::ReadMessageFile { path } => emit(sh, Event::MessageFileRead { path, raw: Err(DESKTOP_FILES.into()) }),
+             // No import runs here to stop; nothing is left of one to keep.
+             Job::StopImport { .. } => {}
+diff --git a/apps/mailcraft-web/src/backend/jobs.rs b/apps/mailcraft-web/src/backend/jobs.rs
+index 6bc6246..ad811fc 100644
+--- a/apps/mailcraft-web/src/backend/jobs.rs
++++ b/apps/mailcraft-web/src/backend/jobs.rs
+@@ -178,6 +178,7 @@ pub(super) async fn job(sh: &Rcs, id: &str, j: Job) {
+         | Job::RereadDataFile { .. }
+         | Job::InspectDataFile { .. }
+         | Job::FileMessages { .. }
++        | Job::KeepFiles { .. }
+         | Job::ReadMessageFile { .. }
+         | Job::StopImport { .. }
+         | Job::KeepImport { .. }
+diff --git a/apps/mailcraft/Cargo.toml b/apps/mailcraft/Cargo.toml
+index c9e4b57..757cc7b 100644
+--- a/apps/mailcraft/Cargo.toml
++++ b/apps/mailcraft/Cargo.toml
+@@ -107,7 +107,7 @@ fmv-macos-events = "=0.1.0"
+ objc2 = { version = "0.6.4", default-features = false, features = ["std"] }
+ # The Dock's count of unread mail (issue #93), as the window's title has it; the part of each screen
+ # windows may use (`window/work_areas.rs`).
+-objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std", "NSApplication", "NSResponder", "NSDockTile", "NSScreen", "objc2-core-foundation"] }
++objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std", "NSApplication", "NSResponder", "NSDockTile", "NSEvent", "NSScreen", "objc2-core-foundation"] }
+ objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSString", "NSArray", "NSEnumerator", "NSGeometry"] }
+ muda = { version = "0.22", default-features = false }
+ # OpenGL, for a Mac whose graphics have no Metal (issue #373; `window/graphics.rs`): eframe's glow
 diff --git a/apps/mailcraft/src/desktop.rs b/apps/mailcraft/src/desktop.rs
-index eccdabe..ca6100f 100644
+index eccdabe..8f93251 100644
 --- a/apps/mailcraft/src/desktop.rs
 +++ b/apps/mailcraft/src/desktop.rs
 @@ -6,13 +6,17 @@ use super::*;
@@ -190,7 +235,33 @@ index eccdabe..ca6100f 100644
  pub(crate) mod tray;
  pub(crate) mod ui_font;
  pub(super) mod video;
-@@ -339,6 +343,24 @@ impl Services for Desktop {
+@@ -55,6 +59,8 @@ pub(crate) struct Desktop {
+     /// The folder of the last file picked or saved: the next file dialog opens there (attaching
+     /// several files from one folder, saving attachments beside each other), as figcraft's do.
+     pub(crate) last_dir: Option<PathBuf>,
++    /// The clipboard messages and attachments are copied to as files.
++    pub(crate) copied: Option<arboard::Clipboard>,
+     /// The threads slow work runs on (decoding pictures).
+     pub(crate) lanes: lanes::Lanes,
+     /// The window draws its own title bar (Windows, issue #22), and what keeps it borderless.
+@@ -130,6 +136,16 @@ impl Services for Desktop {
+         winsafe::GetCursorPos().ok().map(|p| [p.x, p.y])
+     }
+ 
++    #[cfg(target_os = "windows")]
++    fn files_pointer(&mut self, _scale: f32) -> Option<[f32; 2]> {
++        winsafe::GetCursorPos().ok().map(|p| [p.x as f32, p.y as f32])
++    }
++
++    #[cfg(target_os = "macos")]
++    fn files_pointer(&mut self, scale: f32) -> Option<[f32; 2]> {
++        crate::window::work_areas::cursor(scale)
++    }
++
+     fn clock(&self) -> (i64, i32) {
+         let now = chrono::Local::now();
+         (now.timestamp(), now.offset().local_minus_utc())
+@@ -339,6 +355,24 @@ impl Services for Desktop {
      fn tend_background(&mut self) {
          self.lanes.tend();
      }
@@ -215,6 +286,21 @@ index eccdabe..ca6100f 100644
      fn pick_folder(&mut self) -> Option<PathBuf> {
          let folder = Self::modal(|| self.dialog(&words("Save attachments to")).pick_folder());
          self.used(folder, true)
+@@ -422,6 +456,14 @@ impl Services for Desktop {
+         image::DynamicImage::ImageRgba8(rgba).write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png).ok()?;
+         Some(png)
+     }
++    fn copy_files(&mut self, files: &[PathBuf]) -> Result<(), String> {
++        // Kept: on Linux what's copied is there only as long as its clipboard is.
++        if self.copied.is_none() {
++            self.copied = Some(arboard::Clipboard::new().map_err(|e| e.to_string())?);
++        }
++        let Some(clipboard) = self.copied.as_mut() else { return Ok(()) };
++        clipboard.set().file_list(files).map_err(|e| e.to_string())
++    }
+     fn clipboard_files(&mut self) -> Vec<PathBuf> {
+         crate::clipboard_files()
+     }
 diff --git a/apps/mailcraft/src/desktop/dictate.rs b/apps/mailcraft/src/desktop/dictate.rs
 new file mode 100644
 index 0000000..c1a903c
@@ -748,6 +834,140 @@ index 0219106..364bcb5 100644
           [ $ok -eq 0 ] && rm -rf {b}.old && mv {b} {b}.old && {{ mv {b}.new {b} && put=1 || mv {b}.old {b}; }}; }}; \
           rm -rf {b}.new {b}.old; [ $put -eq 1 ] && rm -f {d}"
      )
+diff --git a/apps/mailcraft/src/window/work_areas.rs b/apps/mailcraft/src/window/work_areas.rs
+index 7bc6f3a..acf7c3c 100644
+--- a/apps/mailcraft/src/window/work_areas.rs
++++ b/apps/mailcraft/src/window/work_areas.rs
+@@ -39,6 +39,16 @@ pub(crate) fn list() -> Vec<egui::Rect> {
+         .collect()
+ }
+ 
++/// The cursor's place, in winit's pixels for a window drawn at `scale`: down from the top of the
++/// primary screen, as its windows' places are.
++#[cfg(target_os = "macos")]
++pub(crate) fn cursor(scale: f32) -> Option<[f32; 2]> {
++    let mtm = objc2_foundation::MainThreadMarker::new()?;
++    let primary = objc2_app_kit::NSScreen::screens(mtm).firstObject()?.frame().size.height;
++    let at = objc2_app_kit::NSEvent::mouseLocation();
++    Some([at.x as f32 * scale, (primary - at.y) as f32 * scale])
++}
++
+ /// None said: the window keeps room for a panel.
+ #[cfg(not(any(windows, target_os = "macos")))]
+ pub(crate) fn list() -> Vec<egui::Rect> {
+diff --git a/crates/engine/src/cmd/compose.rs b/crates/engine/src/cmd/compose.rs
+index 9ed8f32..8866167 100644
+--- a/crates/engine/src/cmd/compose.rs
++++ b/crates/engine/src/cmd/compose.rs
+@@ -399,35 +399,45 @@ pub(super) fn attach_messages(s: &mut Session, v: &Value) -> CmdResult {
+         }
+         None => s.selection.clone(),
+     };
+-    if keys.is_empty() {
+-        return Err(CmdError::Disabled("select the messages to attach".into()));
+-    }
+-    if keys.len() > ATTACH_MESSAGES_MAX {
+-        return Err(CmdError::Failed(format!("at most {ATTACH_MESSAGES_MAX} messages are attached at once")));
+-    }
+-    let mut found: Vec<OutAttachment> = Vec::new();
+-    let mut size = s.composing_mut().map(|c| compose_size(c))?;
+-    for key in &keys {
+-        let subject = s.summary(key).map(|m| m.subject.trim().to_string()).unwrap_or_default();
+-        let shown = if subject.is_empty() { "a message".to_string() } else { format!("“{subject}”") };
+-        let data = s
+-            .store
+-            .as_ref()
+-            .and_then(|st| st.read_body(key))
+-            .ok_or_else(|| CmdError::Failed(format!("{shown} is still downloading: open it, then try again")))?;
+-        size = size.saturating_add(data.len());
+-        if size > ATTACH_MAX {
+-            return Err(CmdError::Failed(format!("attachments are limited to {ATTACH_MAX_MB} MB in total")));
+-        }
+-        let name = title_filename(&format!("{}.eml", if subject.is_empty() { "message" } else { subject.as_str() }));
+-        found.push(OutAttachment { name, mime: "message/rfc822".into(), data, ..Default::default() });
+-    }
++    let before = s.composing_mut().map(|c| compose_size(c))?;
++    let found = s.message_files(&keys, Some(before))?;
+     let names: Vec<String> = found.iter().map(|a| a.name.clone()).collect();
+     let c = s.composing_mut()?;
+     c.attachments.extend(found);
+     Ok(json!({"attached": names, "count": c.attachments.len()}))
+ }
+ 
++impl Session {
++    /// The messages `keys` as files: each an `.eml` named by its subject. `before`: what the message they're attached
++    /// to holds already, which with them stays under [`ATTACH_MAX`] (none: they're only copied).
++    pub fn message_files(&self, keys: &[mailcraft_model::MessageKey], before: Option<usize>) -> Result<Vec<OutAttachment>, CmdError> {
++        if keys.is_empty() {
++            return Err(CmdError::Disabled("select the messages to attach".into()));
++        }
++        if keys.len() > ATTACH_MESSAGES_MAX {
++            return Err(CmdError::Failed(format!("at most {ATTACH_MESSAGES_MAX} messages are attached at once")));
++        }
++        let mut found: Vec<OutAttachment> = Vec::new();
++        let mut size = before.unwrap_or_default();
++        for key in keys {
++            let subject = self.summary(key).map(|m| m.subject.trim().to_string()).unwrap_or_default();
++            let shown = if subject.is_empty() { "a message".to_string() } else { format!("“{subject}”") };
++            let data = self
++                .store
++                .as_ref()
++                .and_then(|st| st.read_body(key))
++                .ok_or_else(|| CmdError::Failed(format!("{shown} is still downloading: open it, then try again")))?;
++            size = size.saturating_add(data.len());
++            if before.is_some() && size > ATTACH_MAX {
++                return Err(CmdError::Failed(format!("attachments are limited to {ATTACH_MAX_MB} MB in total")));
++            }
++            let name = title_filename(&format!("{}.eml", if subject.is_empty() { "message" } else { subject.as_str() }));
++            found.push(OutAttachment { name, mime: "message/rfc822".into(), data, ..Default::default() });
++        }
++        Ok(found)
++    }
++}
++
+ /// Place a picture in the text. With `"insert": false` the mark isn't added to the text (the
+ /// editor puts it at the cursor itself).
+ pub(super) fn insert_picture(s: &mut Session, v: &Value) -> CmdResult {
+diff --git a/crates/engine/src/cmd/files.rs b/crates/engine/src/cmd/files.rs
+index efed98d..e3ef4c8 100644
+--- a/crates/engine/src/cmd/files.rs
++++ b/crates/engine/src/cmd/files.rs
+@@ -28,7 +28,7 @@ pub(super) fn commands() -> Vec<CommandSpec> {
+             .asks(),
+         CommandSpec::new("file.addToFolder", "Add message files to a folder", "Folder pane (files dropped on a folder)", add_to_folder)
+             .on_shown_folder()
+-            .params(r#"{"paths": [string] (.eml and Outlook .msg files), "folder"?: string (the folder open), "account"?: string}"#)
++            .params(r#"{"paths": [string] (.eml and Outlook .msg files go in as messages; any other file, or a folder of files, is kept with the folder on this computer), "folder"?: string (the folder open), "account"?: string, "within"?: number (a folder of files kept there: all go into it as files)}"#)
+             // It reads a file on this computer: asked about every time, naming it (found in the
+             // sixteenth review: one that read a file could be let run without asking).
+             .asks(),
+@@ -47,7 +47,8 @@ pub fn is_mail_file(path: &str) -> bool {
+     Kind::by_name(path).is_some()
+ }
+ 
+-/// Message files put into a folder (issue #38): the open one unless another is named. The files
++/// Files put into a folder: the open one unless another is named. Message files go in as
++/// messages (issue #38); any other is kept with the folder ([`Session::kept_files`]). They
+ /// are read and filed by the network layer ([`Job::FileMessages`]); the folder shows them once
+ /// it's read again, and [`Session::filed`] says how many went in.
+ fn add_to_folder(s: &mut Session, v: &Value) -> CmdResult {
+@@ -81,7 +82,15 @@ fn add_to_folder(s: &mut Session, v: &Value) -> CmdResult {
+         return Err(CmdError::Params(format!("no folder `{folder}` to add them to")));
+     }
+     let n = paths.len();
+-    s.jobs.push(Job::FileMessages { account: account.clone(), folder: folder.clone(), paths });
++    // Into a folder of files kept there, message files are files too.
++    let within = v.get("within").and_then(Value::as_u64);
++    let (messages, files): (Vec<String>, Vec<String>) = paths.into_iter().partition(|p| within.is_none() && is_message_file(p));
++    if !messages.is_empty() {
++        s.jobs.push(Job::FileMessages { account: account.clone(), folder: folder.clone(), paths: messages });
++    }
++    if !files.is_empty() {
++        s.jobs.push(Job::KeepFiles { account: account.clone(), folder: folder.clone(), within, paths: files });
++    }
+     Ok(json!({"account": account, "folder": folder, "files": n}))
+ }
+ 
 diff --git a/crates/engine/src/cmd/pim.rs b/crates/engine/src/cmd/pim.rs
 index 112348c..8168eb5 100644
 --- a/crates/engine/src/cmd/pim.rs
@@ -824,6 +1044,137 @@ index cec4790..901cfb5 100644
          )
          .asks(),
      ]
+diff --git a/crates/engine/src/session.rs b/crates/engine/src/session.rs
+index 4de9803..7a39e4f 100644
+--- a/crates/engine/src/session.rs
++++ b/crates/engine/src/session.rs
+@@ -407,6 +407,8 @@ pub struct Session {
+     /// Message files put into folders (issue #38), for the window to say: what each drop did,
+     /// taken as said ([`Session::take_filed`]).
+     pub filed: Vec<Filed>,
++    /// The files kept with each account's mail folders ([`Session::kept_files`]).
++    pub(crate) kept: HashMap<String, Vec<mailcraft_store::KeptFile>>,
+     /// A message file the network layer read (an Outlook `.msg`) to show, as `file.open` answers
+     /// one it reads itself; taken as shown.
+     pub opened_file: Option<CmdResult>,
+diff --git a/crates/engine/src/session/changing.rs b/crates/engine/src/session/changing.rs
+index a4c7698..700e212 100644
+--- a/crates/engine/src/session/changing.rs
++++ b/crates/engine/src/session/changing.rs
+@@ -566,6 +566,7 @@ impl Session {
+                     }
+                 }
+                 self.organizing_follows_folder(account, from, to, delimiter);
++                self.kept_follow_folder(account, from, to, delimiter);
+                 // Its place in the user's order too (issue #183).
+                 self.order_follows_folder(account, from, Some(to), delimiter);
+                 self.folds_follow_folder(account, from, Some(to), delimiter);
+diff --git a/crates/engine/src/session/events.rs b/crates/engine/src/session/events.rs
+index b9d7d7b..de9ffdf 100644
+--- a/crates/engine/src/session/events.rs
++++ b/crates/engine/src/session/events.rs
+@@ -89,6 +89,7 @@ impl Session {
+                 self.import_discarded(&account, error)
+             }
+             Event::Imported { account, messages, skipped, done, error, report } => {
++                self.kept.remove(&account);
+                 self.imported(&account, messages, skipped, done, error, report.as_deref())
+             }
+             Event::DataFileInspected { path, facts } => self.data_file_inspected(&path, facts),
+@@ -97,6 +98,12 @@ impl Session {
+                     self.filed.push(Filed { account, folder, added, failed });
+                 }
+             }
++            Event::FilesKept { account, folder, added, failed } => {
++                self.kept.remove(&account);
++                if self.filed.len() < 100 {
++                    self.filed.push(Filed { account, folder, added, failed });
++                }
++            }
+             Event::CopiesFiled { account, folder, done, failed, moved } => self.copies_filed(&account, &folder, done, failed, moved),
+             Event::IdentitiesFound { account, found, error } => self.identities_found(&account, found, error),
+             Event::MessageFileRead { path, raw } => self.message_file_read(&path, raw),
+diff --git a/crates/engine/src/session/mailboxes.rs b/crates/engine/src/session/mailboxes.rs
+index 4b9fe74..45b1ddb 100644
+--- a/crates/engine/src/session/mailboxes.rs
++++ b/crates/engine/src/session/mailboxes.rs
+@@ -7,6 +7,7 @@ mod across;
+ mod echo;
+ mod folder_order;
+ mod folding;
++mod kept;
+ mod nav;
+ mod patch;
+ mod row_buttons;
+diff --git a/crates/engine/src/session/mailboxes/kept.rs b/crates/engine/src/session/mailboxes/kept.rs
+new file mode 100644
+index 0000000..40723ff
+--- /dev/null
++++ b/crates/engine/src/session/mailboxes/kept.rs
+@@ -0,0 +1,63 @@
++//! The user's own files kept with mail folders, on this computer ([`mailcraft_store::KeptFile`]).
++
++use mailcraft_store::{KeptFile, KeptIn};
++
++use super::*;
++
++impl Session {
++    /// The files kept with an account's mail folders: folders first, by name.
++    pub fn kept_files(&self, account: &str) -> &[KeptFile] {
++        self.kept.get(account).map(Vec::as_slice).unwrap_or_default()
++    }
++
++    /// Whether an account's kept files changed and are still to be read again.
++    pub fn kept_unread(&self, account: &str) -> bool {
++        !self.kept.contains_key(account)
++    }
++
++    /// The lists of kept files read for the accounts that have none read yet (each frame asks:
++    /// an account may come in many ways), and those of accounts gone let go of.
++    pub fn read_kept(&mut self) {
++        let Some(store) = &self.store else { return };
++        let accounts = &self.accounts;
++        self.kept.retain(|id, _| accounts.iter().any(|a| a.config.id == *id));
++        for a in accounts {
++            let id = &a.config.id;
++            if !self.kept.contains_key(id) {
++                let files = store.kept_files(id).unwrap_or_else(|e| {
++                    log::warn!("{id}: its kept files: {e}");
++                    Vec::new()
++                });
++                self.kept.insert(id.clone(), files);
++            }
++        }
++    }
++
++    /// A kept file moved to another mail folder, kept folder or account.
++    pub fn move_kept(&mut self, account: &str, id: u64, to: KeptIn<'_>) -> Result<(), String> {
++        let Some(store) = &self.store else { return Ok(()) };
++        let done = store.move_kept(account, id, to);
++        self.kept.remove(account);
++        self.kept.remove(to.account);
++        done
++    }
++
++    /// A kept file deleted for good, with what's in it.
++    pub fn remove_kept(&mut self, account: &str, id: u64) -> Result<(), String> {
++        let Some(store) = &self.store else { return Ok(()) };
++        let done = store.remove_kept(account, id);
++        self.kept.remove(account);
++        done
++    }
++
++    /// Kept files follow the mail folder they're with to its new name or place.
++    pub(in crate::session) fn kept_follow_folder(&mut self, account: &str, from: &str, to: &str, delimiter: Option<char>) {
++        let any = self.kept.get(account).is_none_or(|l| l.iter().any(|f| mailcraft_model::is_within(&f.folder, from, delimiter)));
++        if any && let Some(store) = &self.store {
++            if let Err(e) = store.kept_follow_folder(account, from, to, delimiter) {
++                log::warn!("{account}: its kept files stay with the folder's old name: {e}");
++            }
++            self.kept.remove(account);
++        }
++    }
++}
 diff --git a/crates/engine/src/session/pim.rs b/crates/engine/src/session/pim.rs
 index 7cb7404..d58c0b6 100644
 --- a/crates/engine/src/session/pim.rs
@@ -944,6 +1295,18 @@ index df839f2..c266368 100644
      fn task_whole(&self, uid: &str) -> Result<(), CmdError> {
          if self.task_partial(uid) {
              return Err(CmdError::Disabled("this task has occurrences changed on their own elsewhere: change it there".into()));
+diff --git a/crates/engine/src/session/startup.rs b/crates/engine/src/session/startup.rs
+index cfbc4a3..1869571 100644
+--- a/crates/engine/src/session/startup.rs
++++ b/crates/engine/src/session/startup.rs
+@@ -56,6 +56,7 @@ impl Session {
+             clock,
+             notices: Vec::new(),
+             filed: Vec::new(),
++            kept: HashMap::new(),
+             opened_file: None,
+             opened_files: Vec::new(),
+             undo: Vec::new(),
 diff --git a/crates/engine/src/tests/calendar/free_busy.rs b/crates/engine/src/tests/calendar/free_busy.rs
 index cd0716c..ec1d0bc 100644
 --- a/crates/engine/src/tests/calendar/free_busy.rs
@@ -1110,6 +1473,47 @@ index 19a13ee..5d85522 100644
  }
  
  /// An Exchange account (EWS), this computer at UTC, its jobs so far taken.
+diff --git a/crates/model/src/job.rs b/crates/model/src/job.rs
+index a5b12b8..93cbd86 100644
+--- a/crates/model/src/job.rs
++++ b/crates/model/src/job.rs
+@@ -230,6 +230,9 @@ pub enum Job {
+     /// are, Outlook's `.msg` made standard messages (issue #38). Answered by
+     /// [`Event::MessagesFiled`].
+     FileMessages { account: String, folder: String, paths: Vec<String> },
++    /// Keep files, and folders of files, with a mail folder of the account, on this computer
++    /// (`within`: in that folder of them). Answered by [`Event::FilesKept`].
++    KeepFiles { account: String, folder: String, within: Option<u64>, paths: Vec<String> },
+     /// Put copies of messages kept here (each by its key, with the flags it's to have) into a
+     /// folder of the account, on its server (issue #82: mail copied there, or moved there from
+     /// another account). Their sources are read from the cache. Answered by
+@@ -443,6 +446,7 @@ impl Job {
+             | Job::FetchCalendar { account, .. }
+             | Job::ImportPst { account, .. }
+             | Job::FileMessages { account, .. }
++            | Job::KeepFiles { account, .. }
+             | Job::FindIdentities { account }
+             | Job::FileCopies { account, .. }
+             | Job::RereadDataFile { account, .. }
+diff --git a/crates/model/src/job/event.rs b/crates/model/src/job/event.rs
+index 88fd461..49b080c 100644
+--- a/crates/model/src/job/event.rs
++++ b/crates/model/src/job/event.rs
+@@ -285,6 +285,14 @@ pub enum Event {
+         added: usize,
+         failed: Vec<(String, String)>,
+     },
++    /// What [`Job::KeepFiles`] did: how many are kept with the folder, and those that aren't
++    /// (their names, and why).
++    FilesKept {
++        account: String,
++        folder: String,
++        added: usize,
++        failed: Vec<(String, String)>,
++    },
+     /// The addresses the account's server says its mail is sent from ([`Job::FindIdentities`]),
+     /// the account's own among them maybe; or why they couldn't be asked for.
+     IdentitiesFound {
 diff --git a/crates/net/src/updates.rs b/crates/net/src/updates.rs
 index c563c4a..c71816c 100644
 --- a/crates/net/src/updates.rs
@@ -1164,11 +1568,704 @@ index c6c3e87..a7050b5 100644
      // The project's key (made 2026-11-27); its secret half is the release workflow's
      // `MAILCRAFT_UPDATE_KEY`.
      "RWQ8EKag3Naj3gC0lqpZDefK16t00l/3VO185Ey2T3i/gvy8TRqbJnye",
+diff --git a/crates/net/src/worker/account/changes.rs b/crates/net/src/worker/account/changes.rs
+index f1c6242..3f9cb98 100644
+--- a/crates/net/src/worker/account/changes.rs
++++ b/crates/net/src/worker/account/changes.rs
+@@ -181,6 +181,7 @@ impl Worker {
+             | Job::SignIn { .. }
+             | Job::AllowDirectory { .. }
+             | Job::ImportPst { .. }
++            | Job::KeepFiles { .. }
+             | Job::ReadMessageFile { .. }
+             | Job::RereadDataFile { .. }
+             | Job::InspectDataFile { .. }
+diff --git a/crates/net/src/worker/data_files/imports/filing/tests.rs b/crates/net/src/worker/data_files/imports/filing/tests.rs
+index 5b9e34b..641dae3 100644
+--- a/crates/net/src/worker/data_files/imports/filing/tests.rs
++++ b/crates/net/src/worker/data_files/imports/filing/tests.rs
+@@ -151,3 +151,21 @@ fn copies_of_mail_kept_here_go_into_a_server_folder() {
+     assert_eq!(kept.messages.len(), 1, "the folder read again");
+     assert!(kept.messages[0].flags.seen && kept.messages[0].flags.flagged);
+ }
++
++/// Any other file, and a folder of files, is kept with the folder on this computer: nothing of it
++/// goes to the server, which needn't be connected.
++#[test]
++fn other_files_are_kept_here_and_not_on_the_server() {
++    let store = crate::fake::store("keep-files");
++    let mut pool = Pool::new(store.clone(), std::sync::Arc::new(MemoryCredentials::default()));
++    let dir = std::env::temp_dir().join(format!("mailcraft-keep-files-{}", std::process::id()));
++    std::fs::create_dir_all(dir.join("Belgeler")).unwrap();
++    std::fs::write(dir.join("Belgeler/bir.txt"), b"bir").unwrap();
++    let paths = ["Belgeler", "yok.pdf"].iter().map(|n| dir.join(n).to_string_lossy().into_owned()).collect();
++    pool.submit(Job::KeepFiles { account: "a1".into(), folder: "INBOX".into(), within: None, paths });
++    let seen = until(&pool, "kept", |e| matches!(e, Event::FilesKept { .. }));
++    let Some(Event::FilesKept { added, failed, .. }) = seen.last() else { panic!() };
++    assert_eq!((*added, failed.iter().map(|(n, _)| n.as_str()).collect::<Vec<_>>()), (1, vec!["yok.pdf"]));
++    assert_eq!(store.kept_files("a1").unwrap().len(), 2);
++    let _ = std::fs::remove_dir_all(dir);
++}
+diff --git a/crates/net/src/worker/routing.rs b/crates/net/src/worker/routing.rs
+index d2f4b7a..d67d80d 100644
+--- a/crates/net/src/worker/routing.rs
++++ b/crates/net/src/worker/routing.rs
+@@ -104,6 +104,7 @@ impl Pool {
+                 }
+             }
+             // On this thread, before the start with the password it's for (issue #260).
++            Job::KeepFiles { account, folder, within, paths } => self.keep_files(account, folder, within, paths),
+             Job::Remember { account, on } => self.creds.remember(&account, on),
+             Job::Remove { account } => self.remove_account(&account, false),
+             Job::StartOver { account } => self.remove_account(&account, true),
+@@ -143,6 +144,22 @@ impl Pool {
+         }
+     }
+ 
++    /// Files kept with a mail folder, read on a thread of their own: they may be big, and no
++    /// server is asked, so an account that's syncing or offline takes them as well.
++    fn keep_files(&self, account: String, folder: String, within: Option<u64>, paths: Vec<String>) {
++        let (store, sink) = (self.store.clone(), self.sink.clone());
++        let (id, at, names) = (account.clone(), folder.clone(), paths.clone());
++        let spawned = std::thread::Builder::new().name("keep-files".into()).spawn(move || {
++            let to = mailcraft_store::KeptIn { account: &account, folder: &folder, within };
++            let (added, failed) = store.keep_files(to, &paths);
++            sink.emit(Event::FilesKept { account, folder, added, failed });
++        });
++        if let Err(e) = spawned {
++            let failed = names.iter().map(|p| (mailcraft_model::file_name(p).to_string(), e.to_string())).collect();
++            self.sink.emit(Event::FilesKept { account: id, folder: at, added: 0, failed });
++        }
++    }
++
+     /// Stop `account`'s Send / Receive (empty: every account's) where it can be stopped: its
+     /// threads see the flag between two messages or two folders. Only one at work: a flag raised
+     /// on a thread that waits would stop the next look it makes by itself.
+diff --git a/crates/store/Cargo.toml b/crates/store/Cargo.toml
+index 6f1d689..0e96578 100644
+--- a/crates/store/Cargo.toml
++++ b/crates/store/Cargo.toml
+@@ -35,6 +35,8 @@ flate2 = { version = "1", default-features = false, features = ["rust_backend"]
+ miniz_oxide = "0.9"
+ # The Documents folder (where "MailCraft Files" goes), wherever the system has put it.
+ dirs = "7"
++# Names of files kept with mail as macOS may give them ("u" and its dots apart), put together.
++unicode-normalization = "0.1"
+ 
+ [features]
+ # The data files' caches count their use (`Store::cache_use`), for measuring: the import bench.
+diff --git a/crates/store/src/kept_files.rs b/crates/store/src/kept_files.rs
+new file mode 100644
+index 0000000..508000b
+--- /dev/null
++++ b/crates/store/src/kept_files.rs
+@@ -0,0 +1,440 @@
++//! Files of the user's own kept with an account's mail folders: any file, or a folder of files,
++//! dropped on a mail folder. They're in the account's data file with its mail (under `files`),
++//! never on its server: `files.json` lists them, and each one's bytes are under its number, in
++//! parts of [`PART`], so one of gigabytes is never held whole.
++//!
++//! What a file holds is written first and the list after it, so a file that couldn't be read to
++//! its end, or a crash part-way, never leaves half a file in the list.
++
++use std::collections::{HashMap, HashSet};
++#[cfg(not(target_arch = "wasm32"))]
++use std::io::{Read, Write};
++
++use crate::*;
++
++const LIST: &str = "files.json";
++/// How much of a file is kept under one name.
++const PART: usize = 2 << 20;
++/// The most files and folders one folder dropped brings in, and how deep they go.
++const MAX_ENTRIES: usize = 50_000;
++const MAX_DEPTH: usize = 64;
++
++/// A file, or a folder of files, kept with a mail folder ([`Store::kept_files`]).
++#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
++pub struct KeptFile {
++    pub id: u64,
++    /// The mail folder it's with (its path).
++    pub folder: String,
++    /// The kept folder it's in; none: directly with the mail folder.
++    #[serde(default)]
++    pub within: Option<u64>,
++    pub name: String,
++    #[serde(default)]
++    pub dir: bool,
++    #[serde(default)]
++    pub size: u64,
++    /// How many parts its bytes are in.
++    #[serde(default)]
++    parts: u64,
++}
++
++#[derive(Clone, Debug, Default, Serialize, Deserialize)]
++struct List {
++    /// The last number given to a file.
++    last: u64,
++    files: Vec<KeptFile>,
++}
++
++impl List {
++    fn get(&self, id: u64) -> Option<&KeptFile> {
++        self.files.iter().find(|f| f.id == id)
++    }
++
++    /// Whether `name` is taken beside what's in `within` of `folder` (but by `but`).
++    fn taken(&self, folder: &str, within: Option<u64>, name: &str, but: Option<u64>) -> bool {
++        let name = name.to_lowercase();
++        self.files.iter().any(|f| f.within == within && f.folder == folder && Some(f.id) != but && f.name.to_lowercase() == name)
++    }
++
++    /// `name`, numbered when it's taken there ("plan (2).pdf").
++    fn free_name(&self, folder: &str, within: Option<u64>, name: &str, dir: bool, but: Option<u64>) -> String {
++        if !self.taken(folder, within, name, but) {
++            return name.to_string();
++        }
++        let (stem, ext) = match name.rsplit_once('.') {
++            Some((s, e)) if !dir && !s.is_empty() => (s, format!(".{e}")),
++            _ => (name, String::new()),
++        };
++        (2u64..).map(|n| format!("{stem} ({n}){ext}")).find(|n| !self.taken(folder, within, n, but)).unwrap_or_else(|| name.to_string())
++    }
++
++    /// `id` and everything in it.
++    fn with_inside(&self, id: u64) -> HashSet<u64> {
++        let mut inside: HashMap<u64, Vec<u64>> = HashMap::new();
++        for f in &self.files {
++            if let Some(w) = f.within {
++                inside.entry(w).or_default().push(f.id);
++            }
++        }
++        let (mut out, mut waiting) = (HashSet::new(), vec![id]);
++        while let Some(id) = waiting.pop() {
++            if out.insert(id) {
++                waiting.extend(inside.remove(&id).unwrap_or_default());
++            }
++        }
++        out
++    }
++
++    /// Read from a file, which may be another's: a file in no folder there is, or in itself, is
++    /// with its mail folder, so each is seen somewhere and nothing goes round in a circle.
++    fn settled(mut self) -> List {
++        let within: HashMap<u64, Option<u64>> = self.files.iter().map(|f| (f.id, f.within)).collect();
++        let dirs: HashSet<u64> = self.files.iter().filter(|f| f.dir).map(|f| f.id).collect();
++        for f in &mut self.files {
++            let (mut up, mut steps) = (f.within, 0usize);
++            while let Some(id) = up {
++                steps = steps.saturating_add(1);
++                if steps > MAX_DEPTH || !dirs.contains(&id) {
++                    f.within = None;
++                    break;
++                }
++                up = within.get(&id).copied().flatten();
++            }
++            f.name = plain_name(&f.name);
++            self.last = self.last.max(f.id);
++        }
++        self
++    }
++}
++
++/// A name with nothing in it that leads elsewhere, or that a file can't be called.
++fn plain_name(name: &str) -> String {
++    let odd = |c: char| c.is_control() || matches!(c, '/' | '\\') || (cfg!(windows) && matches!(c, '<' | '>' | ':' | '"' | '|' | '?' | '*'));
++    let v: String = name.chars().map(|c| if odd(c) { '_' } else { c }).collect();
++    if v.trim_matches(['.', ' ']).is_empty() { "_".into() } else { v }
++}
++
++/// Where kept files go: a mail folder of an account, or a kept folder in it.
++#[derive(Clone, Copy, Debug)]
++pub struct KeptIn<'a> {
++    pub account: &'a str,
++    pub folder: &'a str,
++    pub within: Option<u64>,
++}
++
++type Said<T> = std::result::Result<T, String>;
++
++fn said(e: impl std::fmt::Display) -> String {
++    e.to_string()
++}
++
++impl Store {
++    fn list_path(&self, account: &str) -> PathBuf {
++        self.account_dir(account).join(LIST)
++    }
++
++    fn part_path(&self, account: &str, id: u64, part: u64) -> PathBuf {
++        self.account_dir(account).join("files").join(id.to_string()).join(format!("{part:08}"))
++    }
++
++    /// The list, an error when it can't be read (never taken as empty: the next change would
++    /// write over it).
++    fn kept_list(&self, account: &str) -> Result<List> {
++        let Some(bytes) = self.load_account_doc_bytes(account, LIST)? else { return Ok(List::default()) };
++        serde_json::from_slice::<List>(&bytes)
++            .map(List::settled)
++            .map_err(|source| StoreError::Json { path: self.list_path(account).display().to_string(), source })
++    }
++
++    /// The list written and the parts of files no longer in it gone, together.
++    fn save_kept(&self, account: &str, list: &List, gone: &[&KeptFile]) -> Result<()> {
++        let path = self.list_path(account);
++        let parts: Vec<PathBuf> = gone.iter().flat_map(|f| (0..f.parts).map(|n| self.part_path(account, f.id, n))).collect();
++        self.files.replace(&self.account_dir(account), Some((&path, &to_json(&path, list)?)), &parts, true)
++    }
++
++    /// The files kept with an account's mail folders, as they're shown: folders first, by name.
++    pub fn kept_files(&self, account: &str) -> Result<Vec<KeptFile>> {
++        let mut files = self.kept_list(account)?.files;
++        files.sort_by_cached_key(|f| (!f.dir, f.name.to_lowercase()));
++        Ok(files)
++    }
++
++    /// Keep the files and folders at `paths` in `to`: how many went in, and those that didn't,
++    /// with why. A folder goes in with all that's in it, or not at all.
++    #[cfg(not(target_arch = "wasm32"))]
++    pub fn keep_files(&self, to: KeptIn<'_>, paths: &[String]) -> (usize, Vec<(String, String)>) {
++        let (mut added, mut failed) = (0usize, Vec::new());
++        for path in paths {
++            match self.keep_one(to, Path::new(path)) {
++                Ok(()) => added = added.saturating_add(1),
++                Err(e) => failed.push((mailcraft_model::file_name(path).to_string(), e)),
++            }
++        }
++        (added, failed)
++    }
++
++    #[cfg(not(target_arch = "wasm32"))]
++    fn keep_one(&self, to: KeptIn<'_>, path: &Path) -> Said<()> {
++        // Held in memory until MailCraft closes: the user's file would be gone with it.
++        if self.is_online_only(to.account) {
++            return Err("this account keeps nothing on this computer".into());
++        }
++        let seen = self.removals(to.account);
++        let mut found = found_at(path)?;
++        let first = {
++            let _one = lock(&self.keeping);
++            let mut list = self.kept_list(to.account).map_err(said)?;
++            let first = list.last.saturating_add(1);
++            list.last = list.last.saturating_add(found.len() as u64);
++            self.save_kept(to.account, &list, &[]).map_err(said)?;
++            first
++        };
++        for (n, f) in found.iter_mut().enumerate() {
++            f.0.id = first.saturating_add(n as u64);
++            f.0.within = f.0.within.map(|w| first.saturating_add(w));
++            f.0.folder = to.folder.to_string();
++        }
++        let mut written = Ok(());
++        for (f, from) in found.iter_mut().filter(|(f, _)| !f.dir) {
++            let mut file = match fs::File::open(&*from).map_err(|e| format!("{}: {e}", f.name)) {
++                Ok(file) => file,
++                Err(e) => {
++                    written = Err(e);
++                    break;
++                }
++            };
++            written = self.write_parts(to.account, seen, f, &mut |buf| Read::by_ref(&mut file).take(PART as u64).read_to_end(buf).map(|_| ()));
++            if written.is_err() {
++                break;
++            }
++        }
++        let new: Vec<KeptFile> = found.into_iter().map(|(f, _)| f).collect();
++        let listed = written.and_then(|()| {
++            self.seal(to.account).map_err(said)?;
++            self.while_kept(to.account, seen, || self.list_new(to, new.clone())).unwrap_or_else(|| Err("the account was removed".into()))
++        });
++        if listed.is_err() && self.removals(to.account) == seen {
++            self.drop_parts(to.account, &new);
++        }
++        listed
++    }
++
++    /// `f`'s bytes, as `read` gives them a part at a time (an empty one: no more).
++    fn write_parts(&self, account: &str, seen: u64, f: &mut KeptFile, read: &mut dyn FnMut(&mut Vec<u8>) -> io::Result<()>) -> Said<()> {
++        let packs = self.packs(account);
++        loop {
++            let mut buf = Vec::new();
++            read(&mut buf).map_err(|e| format!("{}: {e}", f.name))?;
++            if buf.is_empty() {
++                return Ok(());
++            }
++            let len = buf.len() as u64;
++            let item = (self.part_path(account, f.id, f.parts), Store::prepare(packs, buf));
++            // Counted first: one that failed part-way is taken away with the rest.
++            f.parts = f.parts.saturating_add(1);
++            f.size = f.size.saturating_add(len);
++            self.while_kept(account, seen, || self.files.write_prepared(vec![item], false))
++                .unwrap_or_else(|| Err(io_err(Path::new(account))(io::Error::other("the account was removed"))))
++                .map_err(said)?;
++        }
++    }
++
++    /// New files, their bytes written, into the list (the first of them named beside what's there).
++    fn list_new(&self, to: KeptIn<'_>, mut new: Vec<KeptFile>) -> Said<()> {
++        let _one = lock(&self.keeping);
++        let mut list = self.kept_list(to.account).map_err(said)?;
++        // The kept folder may have been moved to another mail folder, or gone, meanwhile.
++        let into = to.within.and_then(|w| list.get(w)).filter(|d| d.dir).map(|d| (d.folder.clone(), d.id));
++        let folder = into.as_ref().map_or_else(|| to.folder.to_string(), |(f, _)| f.clone());
++        for f in &mut new {
++            f.folder.clone_from(&folder);
++        }
++        if let Some(f) = new.first_mut() {
++            f.within = into.map(|(_, id)| id);
++            f.name = list.free_name(&folder, f.within, &f.name, f.dir, None);
++        }
++        list.files.extend(new);
++        self.save_kept(to.account, &list, &[]).map_err(said)
++    }
++
++    fn drop_parts(&self, account: &str, files: &[KeptFile]) {
++        let parts: Vec<PathBuf> = files.iter().flat_map(|f| (0..f.parts).map(|n| self.part_path(account, f.id, n))).collect();
++        if let Err(e) = self.files.replace(&self.account_dir(account), None, &parts, false) {
++            log::warn!("{account}: parts of a file not kept are left: {e}");
++        }
++    }
++
++    /// Kept file `id` moved to `to`, with what's in it: another mail folder, kept folder or
++    /// account.
++    pub fn move_kept(&self, account: &str, id: u64, to: KeptIn<'_>) -> Said<()> {
++        if to.account != account {
++            return self.move_kept_across(account, id, to);
++        }
++        let _one = lock(&self.keeping);
++        let mut list = self.kept_list(account).map_err(said)?;
++        let Some(f) = list.get(id).cloned() else { return Err("it's gone".into()) };
++        let moving = list.with_inside(id);
++        if to.within.is_some_and(|w| moving.contains(&w)) {
++            return Err("a folder can't go inside itself".into());
++        }
++        if to.within.is_some_and(|w| !list.get(w).is_some_and(|d| d.dir)) {
++            return Err("the folder is gone".into());
++        }
++        let name = list.free_name(to.folder, to.within, &f.name, f.dir, Some(id));
++        for f in list.files.iter_mut().filter(|f| moving.contains(&f.id)) {
++            f.folder = to.folder.to_string();
++            if f.id == id {
++                f.within = to.within;
++                f.name.clone_from(&name);
++            }
++        }
++        self.save_kept(account, &list, &[]).map_err(said)
++    }
++
++    /// Copied into the other account's data file, and only once it's all there taken from this one.
++    fn move_kept_across(&self, account: &str, id: u64, to: KeptIn<'_>) -> Said<()> {
++        if self.is_online_only(to.account) {
++            return Err("this account keeps nothing on this computer".into());
++        }
++        let seen = self.removals(to.account);
++        let list = self.kept_list(account).map_err(said)?;
++        let moving = list.with_inside(id);
++        // The one moved first: it's the one named, and put, where they go.
++        let mut old: Vec<&KeptFile> = list.files.iter().filter(|f| moving.contains(&f.id)).collect();
++        old.sort_by_key(|f| f.id != id);
++        if old.first().is_none_or(|f| f.id != id) {
++            return Err("it's gone".into());
++        }
++        let first = {
++            let _one = lock(&self.keeping);
++            let mut theirs = self.kept_list(to.account).map_err(said)?;
++            let first = theirs.last.saturating_add(1);
++            theirs.last = theirs.last.saturating_add(old.len() as u64);
++            self.save_kept(to.account, &theirs, &[]).map_err(said)?;
++            first
++        };
++        let ids: HashMap<u64, u64> = old.iter().zip(first..).map(|(f, n)| (f.id, n)).collect();
++        let mut new: Vec<KeptFile> = Vec::with_capacity(old.len());
++        let mut done = Ok(());
++        for f in &old {
++            let within = f.within.and_then(|w| ids.get(&w).copied());
++            let mut copy = KeptFile { id: ids.get(&f.id).copied().unwrap_or_default(), within, size: 0, parts: 0, ..(*f).clone() };
++            let mut part = 0u64;
++            done = self.write_parts(to.account, seen, &mut copy, &mut |buf| {
++                if part < f.parts {
++                    *buf = self.files.read(&self.part_path(account, f.id, part))?;
++                    part = part.saturating_add(1);
++                }
++                Ok(())
++            });
++            new.push(copy);
++            if done.is_err() {
++                break;
++            }
++        }
++        let done = done.and_then(|()| self.seal(to.account).map_err(said)).and_then(|()| self.list_new(to, new.clone()));
++        if done.is_err() {
++            self.drop_parts(to.account, &new);
++            return done;
++        }
++        self.remove_kept(account, id)
++    }
++
++    /// Kept file `id` deleted for good, with what's in it.
++    pub fn remove_kept(&self, account: &str, id: u64) -> Said<()> {
++        let _one = lock(&self.keeping);
++        let mut list = self.kept_list(account).map_err(said)?;
++        let going = list.with_inside(id);
++        let (gone, left): (Vec<KeptFile>, Vec<KeptFile>) = std::mem::take(&mut list.files).into_iter().partition(|f| going.contains(&f.id));
++        list.files = left;
++        self.save_kept(account, &list, &gone.iter().collect::<Vec<_>>()).map_err(said)
++    }
++
++    /// A mail folder renamed or moved, with the folders in it: the files kept with them go along.
++    pub fn kept_follow_folder(&self, account: &str, from: &str, to: &str, delimiter: Option<char>) -> Result<()> {
++        let _one = lock(&self.keeping);
++        let mut list = self.kept_list(account)?;
++        let mut moved = false;
++        for f in &mut list.files {
++            if let Some(new) = mailcraft_model::rebase_path(&f.folder, from, to, delimiter) {
++                f.folder = new;
++                moved = true;
++            }
++        }
++        if moved { self.save_kept(account, &list, &[]) } else { Ok(()) }
++    }
++
++    /// Kept file `id` written into the folder `dir` on disk, for another program, with what's in
++    /// it: where it is.
++    #[cfg(not(target_arch = "wasm32"))]
++    pub fn kept_out(&self, account: &str, id: u64, dir: &Path) -> Said<PathBuf> {
++        let list = self.kept_list(account).map_err(said)?;
++        let top = list.get(id).ok_or("it's gone")?;
++        let mut inside: HashMap<u64, Vec<&KeptFile>> = HashMap::new();
++        for f in &list.files {
++            if let Some(w) = f.within {
++                inside.entry(w).or_default().push(f);
++            }
++        }
++        let made = dir.join(&top.name);
++        let mut waiting = vec![(top, made.clone())];
++        fs::create_dir_all(dir).map_err(said)?;
++        while let Some((f, at)) = waiting.pop() {
++            if f.dir {
++                fs::create_dir_all(&at).map_err(said)?;
++                waiting.extend(inside.remove(&f.id).unwrap_or_default().into_iter().map(|f| (f, at.join(&f.name))));
++                continue;
++            }
++            let mut out = fs::File::create(&at).map_err(said)?;
++            for n in 0..f.parts {
++                let part = self.files.read(&self.part_path(account, f.id, n)).map_err(|e| format!("{}: {e}", f.name))?;
++                out.write_all(&part).map_err(said)?;
++            }
++        }
++        Ok(made)
++    }
++}
++
++/// The file at `path`, or the folder and all in it: each with where it is, numbered by its place
++/// here (`within` too). What a link inside a folder points to isn't followed (it could lead
++/// anywhere, or round in a circle).
++#[cfg(not(target_arch = "wasm32"))]
++fn found_at(path: &Path) -> Said<Vec<(KeptFile, PathBuf)>> {
++    use unicode_normalization::UnicodeNormalization;
++    // Names as macOS may give them ("u" and its dots apart), put together.
++    let named = |p: &Path| plain_name(&p.file_name().unwrap_or_default().to_string_lossy().nfc().collect::<String>());
++    let one = |p: &Path, dir: bool, within: Option<u64>| {
++        (KeptFile { id: 0, folder: String::new(), within, name: named(p), dir, size: 0, parts: 0 }, p.to_path_buf())
++    };
++    let kind = fs::metadata(path).map_err(said)?;
++    if !kind.is_dir() && !kind.is_file() {
++        return Err("not a file".into());
++    }
++    let mut found = vec![one(path, kind.is_dir(), None)];
++    let mut waiting = if kind.is_dir() { vec![(path.to_path_buf(), 0u64, 1usize)] } else { Vec::new() };
++    while let Some((dir, at, depth)) = waiting.pop() {
++        if depth >= MAX_DEPTH {
++            return Err("too many folders inside each other".into());
++        }
++        for e in fs::read_dir(&dir).map_err(|e| format!("{}: {e}", dir.display()))? {
++            let e = e.map_err(said)?;
++            let kind = e.file_type().map_err(said)?;
++            // Finder's own notes, no file of the user's.
++            if (!kind.is_dir() && !kind.is_file()) || e.file_name() == ".DS_Store" {
++                continue;
++            }
++            if found.len() >= MAX_ENTRIES {
++                return Err(format!("more than {MAX_ENTRIES} files in it"));
++            }
++            if kind.is_dir() {
++                waiting.push((e.path(), found.len() as u64, depth.saturating_add(1)));
++            }
++            found.push(one(&e.path(), kind.is_dir(), Some(at)));
++        }
++    }
++    Ok(found)
++}
++
++#[cfg(test)]
++mod tests;
+diff --git a/crates/store/src/kept_files/tests.rs b/crates/store/src/kept_files/tests.rs
+new file mode 100644
+index 0000000..37ba3a3
+--- /dev/null
++++ b/crates/store/src/kept_files/tests.rs
+@@ -0,0 +1,103 @@
++use super::*;
++
++fn temp(name: &str) -> PathBuf {
++    let dir = std::env::temp_dir().join(format!("mailcraft-kept-{name}-{}", std::process::id()));
++    let _ = fs::remove_dir_all(&dir);
++    fs::create_dir_all(&dir).unwrap();
++    dir
++}
++
++fn at<'a>(account: &'a str, folder: &'a str, within: Option<u64>) -> KeptIn<'a> {
++    KeptIn { account, folder, within }
++}
++
++fn names(s: &Store, account: &str) -> Vec<(String, String, bool)> {
++    s.kept_files(account).unwrap().into_iter().map(|f| (f.folder, f.name, f.within.is_some())).collect()
++}
++
++/// A file, and a folder of files as a folder, are kept in the account's data file, and come out as
++/// they went in, after it's opened again too.
++#[test]
++fn files_are_kept_whole_in_the_data_file() {
++    let dir = temp("whole");
++    let from = dir.join("from");
++    fs::create_dir_all(from.join("Belgeler/alt")).unwrap();
++    // Bigger than one part, and nothing that compresses to little.
++    let big: Vec<u8> = (0u32..1_400_000).flat_map(|n| n.wrapping_mul(2_654_435_761).to_le_bytes()).collect();
++    fs::write(from.join("o\u{308}zet.pdf"), &big).unwrap();
++    fs::write(from.join("Belgeler/bir.txt"), b"bir").unwrap();
++    fs::write(from.join("Belgeler/alt/bos.txt"), b"").unwrap();
++    let paths: Vec<String> = ["o\u{308}zet.pdf", "Belgeler", "yok.txt"].iter().map(|n| from.join(n).to_string_lossy().into_owned()).collect();
++    let open = || Store::open_packed(dir.join("root"), dir.join("files")).unwrap();
++    {
++        let s = open();
++        let (added, failed) = s.keep_files(at("a", "INBOX", None), &paths);
++        assert_eq!((added, failed.len(), failed[0].0.as_str()), (2, 1, "yok.txt"));
++    }
++    // In the data file, and nowhere else.
++    assert!(!dir.join("root/a").exists());
++    let s = open();
++    let kept = s.kept_files("a").unwrap();
++    assert_eq!(kept.iter().map(|f| f.name.as_str()).collect::<Vec<_>>(), ["alt", "Belgeler", "bir.txt", "bos.txt", "\u{f6}zet.pdf"]);
++    let id = |n: &str| kept.iter().find(|f| f.name == n).unwrap().id;
++    assert_eq!(kept.iter().find(|f| f.name == "\u{f6}zet.pdf").unwrap().size, big.len() as u64);
++    let out = dir.join("out");
++    assert_eq!(fs::read(s.kept_out("a", id("\u{f6}zet.pdf"), &out).unwrap()).unwrap(), big);
++    let folder = s.kept_out("a", id("Belgeler"), &out).unwrap();
++    assert_eq!(fs::read(folder.join("bir.txt")).unwrap(), b"bir");
++    assert_eq!(fs::read(folder.join("alt/bos.txt")).unwrap(), b"");
++    let _ = fs::remove_dir_all(dir);
++}
++
++/// Moving, deleting and a mail folder's new name: what's inside goes along, two of one name both
++/// stay, and a folder never goes into itself.
++#[test]
++fn kept_files_move_with_what_is_in_them() {
++    let dir = temp("move");
++    fs::create_dir_all(dir.join("D/E")).unwrap();
++    fs::write(dir.join("D/x.txt"), b"x").unwrap();
++    let path = vec![dir.join("D").to_string_lossy().into_owned()];
++    let s = Store::open_packed(dir.join("root"), dir.join("files")).unwrap();
++    for _ in 0..2 {
++        assert_eq!(s.keep_files(at("a", "Is", None), &path), (1, vec![]));
++    }
++    let id = |n: &str| s.kept_files("a").unwrap().iter().find(|f| f.name == n).unwrap().id;
++    let (first, second) = (id("D"), id("D (2)"));
++    let e = s.kept_files("a").unwrap().iter().find(|f| f.within == Some(first) && f.dir).unwrap().id;
++    assert!(s.move_kept("a", first, at("a", "Is", Some(e))).is_err());
++    s.move_kept("a", second, at("a", "Is", Some(first))).unwrap();
++    s.kept_follow_folder("a", "Is", "Yeni", Some('/')).unwrap();
++    assert!(s.kept_files("a").unwrap().iter().all(|f| f.folder == "Yeni"));
++    // Into another account, whole.
++    s.move_kept("a", first, at("b", "INBOX", None)).unwrap();
++    assert!(s.kept_files("a").unwrap().is_empty());
++    assert_eq!(names(&s, "b").len(), 6);
++    let kept = s.kept_files("b").unwrap();
++    let top = kept.iter().find(|f| f.within.is_none()).unwrap();
++    let out = s.kept_out("b", top.id, &dir.join("out")).unwrap();
++    assert_eq!(fs::read(out.join("D (2)/x.txt")).unwrap(), b"x");
++    s.remove_kept("b", top.id).unwrap();
++    assert!(names(&s, "b").is_empty());
++    assert!(s.files.main.walk(&s.account_dir("b").join("files")).is_empty(), "their bytes too");
++    let _ = fs::remove_dir_all(dir);
++}
++
++/// A list that can't be read is never written over, and one from a file made to go round in a
++/// circle, or to climb out, doesn't.
++#[test]
++fn a_damaged_list_is_left_alone() {
++    let dir = temp("damaged");
++    fs::write(dir.join("f.txt"), b"f").unwrap();
++    let path = vec![dir.join("f.txt").to_string_lossy().into_owned()];
++    let s = Store::open_packed(dir.join("root"), dir.join("files")).unwrap();
++    s.save_account_doc_bytes("a", LIST, b"{not json").unwrap();
++    assert_eq!(s.keep_files(at("a", "INBOX", None), &path).0, 0);
++    assert_eq!(s.load_account_doc_bytes("a", LIST).unwrap().unwrap(), b"{not json");
++    let round = br#"{"last":0,"files":[{"id":1,"folder":"I","within":2,"name":"../../a","dir":true},{"id":2,"folder":"I","within":1,"name":"..","dir":true}]}"#;
++    s.save_account_doc_bytes("a", LIST, round).unwrap();
++    let kept = s.kept_files("a").unwrap();
++    assert!(kept.iter().any(|f| f.within.is_none()) && kept.iter().all(|f| !f.name.contains('/') && f.name != ".."));
++    s.set_online_only("b", true).unwrap();
++    assert_eq!(s.keep_files(at("b", "INBOX", None), &path).0, 0, "it would be gone as MailCraft closes");
++    let _ = fs::remove_dir_all(dir);
++}
+diff --git a/crates/store/src/lib.rs b/crates/store/src/lib.rs
+index bd2aa0a..e5a7598 100644
+--- a/crates/store/src/lib.rs
++++ b/crates/store/src/lib.rs
+@@ -19,7 +19,9 @@
+ //! outlast the page.
+ #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
+ 
++mod kept_files;
+ pub mod location;
++pub use kept_files::{KeptFile, KeptIn};
+ #[cfg(not(target_arch = "wasm32"))]
+ mod packed;
+ pub mod search;
+@@ -187,6 +189,8 @@ pub struct Store {
+     files: Routed,
+     /// Serializes read-modify-write of ops.json between the UI-side pool and account threads.
+     changes: Arc<Mutex<()>>,
++    /// The lists of files kept with mail folders, changed one at a time ([`Store::keep_files`]).
++    keeping: Arc<Mutex<()>>,
+     /// How many message sources were read ([`Store::reads`]).
+     reads: Arc<std::sync::atomic::AtomicU64>,
+     /// The accounts whose search index is being written ([`search::Writer`]), and whether the
+@@ -226,6 +230,7 @@ impl Store {
+             files: Routed::new(&root, files),
+             root,
+             changes: Arc::default(),
++            keeping: Arc::default(),
+             reads: Arc::default(),
+             search_writers: Arc::default(),
+             removals: Arc::default(),
 diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
-index a4c8e53..c88ee39 100644
+index a4c8e53..a91850a 100644
 --- a/crates/ui-egui/src/app.rs
 +++ b/crates/ui-egui/src/app.rs
-@@ -57,6 +57,9 @@ impl MailApp {
+@@ -21,7 +21,7 @@ use crate::*;
+ pub(crate) use chrome::{activity, caption, send_receive};
+ use chrome::{bars, ribbon, search_box};
+ pub(crate) use data_files::{compacting, importing};
+-use files::dropped;
++use files::{dropped, kept};
+ 
+ pub use actions::{Action, PrintWhat};
+ pub use agents::{AGENTS_OFF, AgentAnswer, AgentLogLine, AgentOutcome, Agents};
+@@ -29,9 +29,10 @@ pub use alt_code::alt_codes;
+ pub(crate) use bodies::Bodies;
+ pub use boot::BootCard;
+ pub use control_click::control_click;
+-pub(crate) use dropped::pasted_plain;
+ pub use dropped::{ClipboardRead, clipboard_keys};
++pub(crate) use dropped::{files_at, files_in, over_folder, pasted_plain};
+ pub use frame::FramePart;
++pub use kept::{Kept, KeptDo};
+ pub use keys::{EditItem, browser_claims_key, edit_item_input, window_close_input};
+ pub(crate) use keys::{Pane, close_on_cmd_w, own_menu, text_box_menu};
+ pub use ribbon::RibbonTab;
+@@ -57,6 +58,9 @@ impl MailApp {
      pub fn new(session: Session, backend: Box<dyn Backend>, mut services: Box<dyn Services>) -> MailApp {
          let seen = session.notices.len();
          let has_files = !services.downloads();
@@ -1178,7 +2275,7 @@ index a4c8e53..c88ee39 100644
          let keeps_running = services.keeps_running();
          let at_sign_in = services.starts_at_sign_in();
          let mail_app = services.is_mail_app();
-@@ -91,6 +94,9 @@ impl MailApp {
+@@ -91,6 +95,9 @@ impl MailApp {
              .collect();
          let ui = UiState {
              has_files,
@@ -1188,7 +2285,7 @@ index a4c8e53..c88ee39 100644
              keeps_running,
              at_sign_in,
              mail_app,
-@@ -229,6 +235,9 @@ impl MailApp {
+@@ -229,6 +236,9 @@ impl MailApp {
              // A message opened by a command (a script's, a conversation's row in the reading
              // pane) is brought into view in the list: it could be opened out of sight.
              Ok(_) if id == "list.open" => self.ui.scroll_to_focus = true,
@@ -1199,10 +2296,24 @@ index a4c8e53..c88ee39 100644
              // it's said: nothing asked first, as a message deleted.
              Ok(v) if id == "folder.empty" && v.get("to").is_some() => {
 diff --git a/crates/ui-egui/src/app/actions.rs b/crates/ui-egui/src/app/actions.rs
-index 326a497..19fbb42 100644
+index 326a497..4ec2250 100644
 --- a/crates/ui-egui/src/app/actions.rs
 +++ b/crates/ui-egui/src/app/actions.rs
-@@ -224,6 +224,12 @@ pub enum Action {
+@@ -162,6 +162,13 @@ pub enum Action {
+     SignatureFile,
+     /// The text's right-click Paste: files on the clipboard are attached.
+     PasteFiles,
++    /// The selected messages copied as files (one that keeps a file, that file).
++    CopyMessages,
++    /// Files on the clipboard put into this folder (its account and path).
++    /// (and the kept folder in it, when it's that one's).
++    PasteInto(String, String, Option<u64>),
++    /// Something done with one of the user's own files kept in the folder pane.
++    Kept(super::Kept),
+     /// Choose the interface language (`auto` or a code).
+     SetLanguage(String),
+     /// Open the signature editor for an account (`insert`: from a message, putting it in).
+@@ -224,6 +231,12 @@ pub enum Action {
      /// Show one message formatted (true) or as plain text, whatever the setting for all mail
      /// says (that stays as it is).
      ShowFormatted(MessageKey, bool),
@@ -1215,7 +2326,7 @@ index 326a497..19fbb42 100644
      /// Forget a move asked for.
      CancelDataMove,
  }
-@@ -438,6 +444,27 @@ impl MailApp {
+@@ -438,6 +451,27 @@ impl MailApp {
                  self.ui.mail_app = self.services.is_mail_app();
              }
              Action::ShowFormatted(key, on) => self.ui.shown_as.set(&key, on, self.session.prefs.show_html),
@@ -1243,6 +2354,16 @@ index 326a497..19fbb42 100644
              Action::SetLanguage(l) => {
                  if !self.session.org.language.as_ref().is_some_and(|g| g.locked) {
                      self.ui.language = l;
+@@ -514,6 +548,9 @@ impl MailApp {
+             Action::SignaturePicture { paste } => self.signature_picture(paste),
+             Action::SignatureFile => self.signature_file(),
+             Action::PasteFiles => self.paste_files(),
++            Action::CopyMessages => self.copy_messages(),
++            Action::PasteInto(account, folder, within) => self.paste_into(&account, &folder, within),
++            Action::Kept(k) => self.kept(k),
+             Action::AttachFiles => self.attach_files(),
+         }
+     }
 diff --git a/crates/ui-egui/src/app/actions/printing.rs b/crates/ui-egui/src/app/actions/printing.rs
 index 5246806..96b8bac 100644
 --- a/crates/ui-egui/src/app/actions/printing.rs
@@ -1265,6 +2386,90 @@ index 5246806..96b8bac 100644
                      Ok(s.calendar_doc(from, to, *shown))
                  }
              };
+diff --git a/crates/ui-egui/src/app/actions/saving.rs b/crates/ui-egui/src/app/actions/saving.rs
+index 804c07a..9c69f8a 100644
+--- a/crates/ui-egui/src/app/actions/saving.rs
++++ b/crates/ui-egui/src/app/actions/saving.rs
+@@ -110,9 +110,14 @@ impl MailApp {
+     /// file for the system's drag and drop. Two of the same name keep it, the second in a folder
+     /// of its own (`open/2`), rather than one written over the other.
+     pub(super) fn drag_out(&mut self, v: Vec<usize>) {
+-        if !self.services.can_drag_out() {
+-            return;
++        if self.services.can_drag_out() {
++            self.ui.drag_out = self.attachment_files(v);
+         }
++    }
++
++    /// Attachments `v` of the message shown, each written as a file for another app
++    /// ([`Self::drag_out`]).
++    fn attachment_files(&mut self, v: Vec<usize>) -> Vec<PathBuf> {
+         let mut names: Vec<String> = Vec::new();
+         let mut files = Vec::new();
+         for i in v {
+@@ -123,7 +128,61 @@ impl MailApp {
+                 files.push(path);
+             }
+         }
+-        self.ui.drag_out = files;
++        files
++    }
++
++    /// Copy: the attachments selected, while they have the keyboard, else the selected messages.
++    pub(crate) fn copy_as_files(&mut self) {
++        let picked = self.ui.attachment_selected.clone().filter(|_| self.ui.attachments_active).map(|(_, v)| v).unwrap_or_default();
++        if picked.is_empty() {
++            self.copy_messages();
++        } else {
++            let files = self.attachment_files(picked);
++            self.copied(&files);
++        }
++    }
++
++    /// Where the next copy handed to another app goes: each in a folder of its own, as an app may
++    /// still read what was copied before.
++    pub(crate) fn copy_dir(&mut self) -> Result<PathBuf, String> {
++        let dir = crate::scratch_dir("open").ok_or_else(|| tl!("There's no folder to put the attachment in for another app").to_string())?;
++        self.ui.copies = self.ui.copies.saturating_add(1);
++        Ok(dir.join(format!("copy-{}-{}", std::process::id(), self.ui.copies)))
++    }
++
++    /// The selected messages on the clipboard as files: pasted into a message they're attached,
++    /// into a folder put there, in a file manager saved.
++    pub(super) fn copy_messages(&mut self) {
++        if self.session.selection.is_empty() {
++            return;
++        }
++        let made = self.session.message_files(&self.session.selection, None).map_err(|e| e.to_string());
++        let written = made.and_then(|found| {
++            let dir = self.copy_dir()?;
++            let mut files = Vec::with_capacity(found.len());
++            for (i, f) in found.iter().enumerate() {
++                let name = mailcraft_engine::mime::sanitize_filename(&f.name);
++                // Two of one name both keep it.
++                let twin = files.iter().any(|p: &PathBuf| p.file_name().is_some_and(|n| n.to_string_lossy().to_lowercase() == name.to_lowercase()));
++                let dir = if twin { dir.join(i.to_string()) } else { dir.clone() };
++                let path = dir.join(name);
++                std::fs::create_dir_all(&dir).and_then(|()| std::fs::write(&path, &f.data)).map_err(|e| e.to_string())?;
++                files.push(path);
++            }
++            Ok(files)
++        });
++        match written {
++            Ok(files) => self.copied(&files),
++            Err(e) => self.session.notice(e, true),
++        }
++    }
++
++    fn copied(&mut self, files: &[PathBuf]) {
++        if !files.is_empty()
++            && let Err(e) = self.services.copy_files(files)
++        {
++            self.session.notice(e, true);
++        }
+     }
+ 
+     /// An attachment downloaded (the browser's, to save or open it).
 diff --git a/crates/ui-egui/src/app/chrome/caption.rs b/crates/ui-egui/src/app/chrome/caption.rs
 index acb9e28..8701d45 100644
 --- a/crates/ui-egui/src/app/chrome/caption.rs
@@ -1320,8 +2525,485 @@ index 0bf65ef..1cf5022 100644
          (CalMode::Month, Icon::ViewMonth, "Month", "month"),
          (CalMode::Schedule, Icon::ViewSchedule, "Schedule", "schedule"),
      ] {
+diff --git a/crates/ui-egui/src/app/files.rs b/crates/ui-egui/src/app/files.rs
+index f4674e9..bc5c74b 100644
+--- a/crates/ui-egui/src/app/files.rs
++++ b/crates/ui-egui/src/app/files.rs
+@@ -3,4 +3,5 @@
+ 
+ mod backup;
+ pub(super) mod dropped;
++pub(super) mod kept;
+ mod lists;
+diff --git a/crates/ui-egui/src/app/files/dropped.rs b/crates/ui-egui/src/app/files/dropped.rs
+index d81493b..f351c68 100644
+--- a/crates/ui-egui/src/app/files/dropped.rs
++++ b/crates/ui-egui/src/app/files/dropped.rs
+@@ -1,7 +1,8 @@
+ //! Files from the desktop: copied in a file manager and pasted into a message (attached, as
+ //! Outlook attaches them), or dropped on the main window where nothing is being written (a new
+ //! message with them attached, as Outlook starts one; message files, `.eml` and Outlook's `.msg`,
+-//! go into the folder open instead, as Outlook files them, issue #38). Files dropped on a message
++//! go into the folder open instead, as Outlook files them, issue #38; any file dropped on a folder,
++//! or on the list of the one open, is kept there). Files dropped on a message
+ //! being written are its own (`reading::compose`).
+ 
+ use crate::*;
+@@ -15,6 +16,38 @@ fn real_files(paths: impl IntoIterator<Item = PathBuf>) -> Vec<PathBuf> {
+     paths.into_iter().filter(|p| p.is_absolute() && p.is_file()).take(MAX_FILES).collect()
+ }
+ 
++/// [`real_files`], and folders: what a mail folder takes.
++fn real_paths(paths: impl IntoIterator<Item = PathBuf>) -> Vec<PathBuf> {
++    paths.into_iter().filter(|p| p.is_absolute() && p.exists()).take(MAX_FILES).collect()
++}
++
++/// [`real_paths`], each folder as the files in it: what a message takes (as many as are taken at
++/// once; a link isn't followed).
++pub(crate) fn files_in(paths: impl IntoIterator<Item = PathBuf>) -> Vec<PathBuf> {
++    let mut out = Vec::new();
++    let mut waiting: Vec<(PathBuf, usize)> = real_paths(paths).into_iter().map(|p| (p, 0)).collect();
++    waiting.reverse();
++    while let Some((p, depth)) = waiting.pop() {
++        if out.len() >= MAX_FILES || depth > 32 {
++            break;
++        }
++        if !p.is_dir() {
++            out.push(p);
++            continue;
++        }
++        let mut inside: Vec<PathBuf> = std::fs::read_dir(&p)
++            .into_iter()
++            .flatten()
++            .flatten()
++            .filter(|e| e.file_name() != ".DS_Store" && e.file_type().is_ok_and(|k| !k.is_symlink()))
++            .map(|e| e.path())
++            .collect();
++        inside.sort();
++        waiting.extend(inside.into_iter().rev().map(|p| (p, depth + 1)));
++    }
++    out
++}
++
+ /// Set while the text of a message being written has the keyboard in a window: Ctrl+V there looks
+ /// for files first ([`clipboard_keys`]).
+ fn files_wanted(viewport: egui::ViewportId) -> egui::Id {
+@@ -76,7 +109,7 @@ pub fn clipboard_keys(ctx: &egui::Context, raw: &mut egui::RawInput, clipboard:
+         } else if key == Key::Copy || (m.command_only() && key == Key::C) || (windows && m.ctrl && key == Key::Insert) {
+             out.push(egui::Event::Copy);
+         } else if key == Key::Paste || (m.command_only() && key == Key::V) || (windows && m.shift && key == Key::Insert) {
+-            let files: Vec<PathBuf> = if wanted { real_files(clipboard.files()) } else { Vec::new() };
++            let files: Vec<PathBuf> = if wanted { real_paths(clipboard.files()) } else { Vec::new() };
+             if files.is_empty() {
+                 out.extend(clipboard.paste());
+             } else {
+@@ -108,12 +141,12 @@ pub(crate) fn pasted_files(ctx: &egui::Context, services: &mut dyn Services, s:
+     ctx.data_mut(|d| d.insert_temp(wanted, focused));
+     let keyed: Vec<PathBuf> = ctx.data_mut(|d| d.remove_temp::<Vec<PathBuf>>(files_id)).unwrap_or_default();
+     if !keyed.is_empty() {
+-        return keyed;
++        return files_in(keyed);
+     }
+     if !focused || !ctx.input(|i| i.events.iter().any(|e| matches!(e, egui::Event::Paste(_) | egui::Event::PasteImage(_)))) {
+         return Vec::new();
+     }
+-    let files = real_files(services.clipboard_files());
++    let files = files_in(services.clipboard_files());
+     if !files.is_empty() {
+         ctx.input_mut(|i| i.events.retain(|e| !matches!(e, egui::Event::Paste(_) | egui::Event::PasteImage(_))));
+     }
+@@ -126,24 +159,190 @@ pub(crate) fn no_files_wanted(ctx: &egui::Context) {
+     ctx.data_mut(|d| d.insert_temp(id, false));
+ }
+ 
++/// Where files held over a window, or let go on it, are kept for the frame ([`files_at`]).
++fn files_at_id(viewport: egui::ViewportId) -> egui::Id {
++    egui::Id::unique("files-from-desktop-at").with(viewport)
++}
++
++/// Where files dragged from another app are over this window, held or let go this frame, when the
++/// system says.
++pub(crate) fn files_at(ctx: &egui::Context) -> Option<egui::Pos2> {
++    let id = files_at_id(ctx.viewport_id());
++    ctx.data(|d| d.get_temp(id))
++}
++
++/// The folder under them ([`over_folder`]).
++fn over_folder_id() -> egui::Id {
++    egui::Id::unique("files-from-desktop-over-folder")
++}
++
++/// Files from the desktop are over this folder's row this frame (or a kept folder's in it).
++pub(crate) fn over_folder(ctx: &egui::Context, account: &str, folder: &str, within: Option<u64>) {
++    ctx.data_mut(|d| d.insert_temp(over_folder_id(), (account.to_string(), folder.to_string(), within)));
++}
++
+ impl MailApp {
+     /// The main window's files from the desktop: pasted into a message written in it, or dropped
+     /// on it with none being written there (a new message with them attached). While files are
+     /// held over it, it says so.
+     pub(crate) fn files_from_desktop(&mut self, ctx: &egui::Context, acts: &mut Vec<Action>) {
+         let inline = self.session.module == Module::Mail && self.session.compose.as_ref().is_some_and(|c| compose_inline(c, ctx));
+-        if inline {
++        let picked = crate::panes::nav::picked(ctx).filter(|_| self.session.module == Module::Mail && self.ui.dialog.is_none());
++        if picked.is_some() || self.list_has_keys(ctx, inline) {
++            let viewport = ctx.viewport_id();
++            let (wanted, files_id) = (files_wanted(viewport), files_pasted(viewport));
++            let keyed = ctx.data_mut(|d| {
++                d.insert_temp(wanted, true);
++                d.remove_temp::<Vec<PathBuf>>(files_id)
++            });
++            if let Some(files) = keyed.filter(|f| !f.is_empty()) {
++                let mut to = json!({"paths": files.iter().map(|p| p.to_string_lossy()).collect::<Vec<_>>()});
++                if let Some(p) = picked {
++                    to["account"] = p.account.into();
++                    to["folder"] = p.folder.into();
++                    to["within"] = p.within.into();
++                }
++                acts.push(Action::Run("file.addToFolder", to));
++            }
++        } else if inline {
+             for p in pasted_files(ctx, self.services.as_mut(), &self.session) {
+                 acts.push(Action::Run("compose.attach", json!({"path": p.to_string_lossy()})));
+             }
+-            return;
++        } else {
++            no_files_wanted(ctx);
+         }
+-        no_files_wanted(ctx);
++        // (Named before the data is held: asking for the window's id there waits for itself.)
++        let at_id = files_at_id(ctx.viewport_id());
++        ctx.data_mut(|d| {
++            d.remove::<egui::Pos2>(at_id);
++            d.remove::<(String, String, Option<u64>)>(over_folder_id());
++        });
+         // Somewhere else to put them first: the File page, a dialog, no account yet.
+         if self.session.module != Module::Mail || self.ui.backstage.is_some() || self.ui.dialog.is_some() || self.session.accounts.is_empty() {
+             return;
+         }
+         let (held, dropped) = ctx.input(|i| (i.raw.hovered_files.clone(), i.raw.dropped_files.clone()));
++        if held.is_empty() && dropped.is_empty() {
++            return;
++        }
++        // Where they are, when the system says: what's under them takes them, once it's drawn
++        // ([`Self::settle_files`]).
++        if let Some(at) = self.files_place(ctx) {
++            ctx.data_mut(|d| d.insert_temp(at_id, at));
++            self.ui.files_let_go = dropped.iter().map(|f| f.path().to_path_buf()).collect();
++            // Nothing tells of the pointer moving while another app has the drag.
++            ctx.request_repaint();
++            return;
++        }
++        if inline {
++            return;
++        }
++        self.take_files(ctx, &held, &dropped.iter().map(|f| f.path().to_path_buf()).collect::<Vec<_>>(), acts);
++    }
++
++    /// Whether Copy and Paste are the message list's: nothing else has the keyboard (`inline`: a
++    /// message is written beside it, whose they are unless a row was clicked).
++    fn list_has_keys(&self, ctx: &egui::Context, inline: bool) -> bool {
++        if self.session.module != Module::Mail || self.ui.backstage.is_some() || self.ui.dialog.is_some() || self.session.accounts.is_empty() {
++            return false;
++        }
++        match ctx.memory(|m| m.focused()) {
++            Some(id) => self.ui.row_keyboard == Some(id),
++            None => !inline,
++        }
++    }
++
++    /// Copy pressed with nothing else to take it (text selected in a message has by now): the
++    /// attachments selected, or the messages, go on the clipboard as files.
++    pub(crate) fn copy_keys(&mut self, ctx: &egui::Context) {
++        if ctx.viewport_id() != egui::ViewportId::ROOT || !ctx.input(|i| i.events.contains(&egui::Event::Copy)) {
++            return;
++        }
++        if let Some(p) = crate::panes::nav::picked(ctx).filter(|_| self.session.module == Module::Mail && self.ui.dialog.is_none()) {
++            self.kept(super::kept::Kept { account: p.account, id: p.id, what: super::kept::KeptDo::Copy });
++            return;
++        }
++        let inline = self.session.compose.as_ref().is_some_and(|c| compose_inline(c, ctx));
++        let text = ctx.plugin_opt::<egui::text_selection::LabelSelectionState>().is_some_and(|p| p.lock().has_selection());
++        if !text && (self.ui.attachments_active || self.list_has_keys(ctx, inline)) {
++            self.copy_as_files();
++        }
++    }
++
++    /// Paste in a folder's menu: files copied go into it.
++    pub(crate) fn paste_into(&mut self, account: &str, folder: &str, within: Option<u64>) {
++        let paths = real_paths(self.services.clipboard_files());
++        if !paths.is_empty() {
++            let paths: Vec<_> = paths.iter().map(|p| p.to_string_lossy()).collect();
++            self.run("file.addToFolder", json!({"account": account, "folder": folder, "within": within, "paths": paths}));
++        }
++    }
++
++    /// Where files dragged over the main window from another app are, in its points.
++    fn files_place(&mut self, ctx: &egui::Context) -> Option<egui::Pos2> {
++        let (scale, ppp) = (ctx.native_pixels_per_point()?, ctx.pixels_per_point());
++        let window = ctx.input(|i| i.viewport().inner_rect)?;
++        let [x, y] = self.services.files_pointer(scale)?;
++        (ppp > 0.0).then(|| egui::pos2(x / ppp, y / ppp) - window.min.to_vec2())
++    }
++
++    /// The panes drawn: files held over a folder in the folder pane, or over the list of the
++    /// folder open, go into it when they're let go, and it says so (a folder of files too); over a message being written they're attached to it; anywhere else they go as
++    /// [`Self::take_files`] says.
++    pub(crate) fn settle_files(&mut self, ctx: &egui::Context, acts: &mut Vec<Action>) {
++        let let_go = std::mem::take(&mut self.ui.files_let_go);
++        let Some(at) = files_at(ctx) else { return };
++        let over = ctx.data(|d| d.get_temp::<(String, String, Option<u64>)>(over_folder_id())).or_else(|| {
++            let listed = self.ui.panes.iter().any(|(p, r)| *p == Pane::List && r.contains(at));
++            match &self.session.view {
++                mailcraft_engine::View::Folder { account, folder } if listed && self.session.search.is_none() => {
++                    Some((account.clone(), folder.clone(), None))
++                }
++                _ => None,
++            }
++        });
++        let into = over.and_then(|(a, f, w)| {
++            let named = w.and_then(|w| self.session.kept_files(&a).iter().find(|k| k.id == w)).map(|k| k.name.clone());
++            // (One kept with a folder that's gone takes no more.)
++            self.session.folder(&a, &f).filter(|f| f.selectable).map(|f| (a, f.path.clone(), w, named.unwrap_or_else(|| crate::i18n::folder(f))))
++        });
++        let held = ctx.input(|i| i.raw.hovered_files.clone());
++        if let Some((account, folder, within, name)) = into {
++            if !held.is_empty() {
++                self.files_card(ctx, tf!("Drop to add them to {folder}", folder = name), false);
++            }
++            let paths: Vec<String> = real_paths(let_go).iter().map(|p| p.to_string_lossy().to_string()).collect();
++            if !paths.is_empty() {
++                acts.push(Action::Run("file.addToFolder", json!({"account": account, "folder": folder, "within": within, "paths": paths})));
++            }
++            return;
++        }
++        if self.session.compose.as_ref().is_some_and(|c| compose_inline(c, ctx)) {
++            for p in files_in(let_go) {
++                acts.push(Action::Run("compose.attach", json!({"path": p.to_string_lossy()})));
++            }
++            return;
++        }
++        self.take_files(ctx, &held, &let_go, acts);
++    }
++
++    /// What files let go will do, said over the window; `edge`: anywhere in it.
++    fn files_card(&self, ctx: &egui::Context, says: String, edge: bool) {
++        let rect = ctx.content_rect();
++        let t = self.ui.tokens;
++        let p = ctx.layer_painter(egui::LayerId::new(egui::Order::Foreground, egui::Id::unique("files-held-over")));
++        if edge {
++            p.rect_stroke(rect.shrink(3.0), f32::from(crate::sizes::CONTROL_RADIUS), egui::Stroke::new(2.0, t.accent), egui::StrokeKind::Inside);
++        }
++        let g = p.layout_no_wrap(says, theme::regular(crate::sizes::BODY), t.text);
++        let card = egui::Rect::from_center_size(rect.center(), g.size() + vec2(32.0, 20.0));
++        p.rect(card, 8.0, t.surface, egui::Stroke::new(1.0, t.accent), egui::StrokeKind::Inside);
++        p.galley(card.center() - g.size() / 2.0, g, t.text);
++    }
++
++    /// Files held over the window, or let go on it, wherever they are: message files go into the
++    /// folder open, others are attached to a new message.
++    fn take_files(&mut self, ctx: &egui::Context, held: &[egui::HoveredFile], dropped: &[PathBuf], acts: &mut Vec<Action>) {
+         // Message files go into the folder open, as Outlook files them; others are attached.
+         let open = match &self.session.view {
+             mailcraft_engine::View::Folder { account, folder } => {
+@@ -158,16 +357,9 @@ impl MailApp {
+                 Some((_, name)) => tf!("Drop to add them to {folder}", folder = name),
+                 None => tl!("Drop to attach them to a new message").to_string(),
+             };
+-            let rect = ctx.content_rect();
+-            let t = self.ui.tokens;
+-            let p = ctx.layer_painter(egui::LayerId::new(egui::Order::Foreground, egui::Id::unique("files-held-over")));
+-            p.rect_stroke(rect.shrink(3.0), f32::from(crate::sizes::CONTROL_RADIUS), egui::Stroke::new(2.0, t.accent), egui::StrokeKind::Inside);
+-            let g = p.layout_no_wrap(says, theme::regular(crate::sizes::BODY), t.text);
+-            let card = egui::Rect::from_center_size(rect.center(), g.size() + vec2(32.0, 20.0));
+-            p.rect(card, 8.0, t.surface, egui::Stroke::new(1.0, t.accent), egui::StrokeKind::Inside);
+-            p.galley(card.center() - g.size() / 2.0, g, t.text);
++            self.files_card(ctx, says, true);
+         }
+-        let files: Vec<String> = real_files(dropped.iter().map(|f| f.path().to_path_buf())).iter().map(|p| p.to_string_lossy().to_string()).collect();
++        let files: Vec<String> = real_files(dropped.to_vec()).iter().map(|p| p.to_string_lossy().to_string()).collect();
+         let (messages, files): (Vec<String>, Vec<String>) =
+             files.into_iter().partition(|f| open.is_some() && mailcraft_engine::cmd::is_message_file(f));
+         if !messages.is_empty() {
+@@ -189,6 +381,13 @@ impl MailApp {
+         for f in self.session.take_filed() {
+             let folder = self.session.folder(&f.account, &f.folder).map(crate::i18n::folder).unwrap_or_else(|| f.folder.clone());
+             if f.added > 0 {
++                // Seen where they went: its files are under it in the folder pane.
++                if !self.session.kept_files(&f.account).is_empty() || self.session.kept_unread(&f.account) {
++                    let key = crate::panes::nav::folder_key(&f.account, &f.folder);
++                    if self.session.prefs.collapsed.contains(&key) {
++                        self.run("view.collapse", json!({"key": key, "collapsed": false}));
++                    }
++                }
+                 self.session.notice(tf!("Added to {folder}: {n}", folder = folder, n = f.added), false);
+             }
+             for (file, why) in f.failed.iter().take(3) {
+@@ -211,7 +410,7 @@ impl MailApp {
+     /// The text's right-click Paste in a message: files copied in a file manager are attached
+     /// (the text paste that follows is called off), as Outlook attaches them.
+     pub(crate) fn paste_files(&mut self) {
+-        let files = real_files(self.services.clipboard_files());
++        let files = files_in(self.services.clipboard_files());
+         if files.is_empty() {
+             return;
+         }
+diff --git a/crates/ui-egui/src/app/files/kept.rs b/crates/ui-egui/src/app/files/kept.rs
+new file mode 100644
+index 0000000..7b31e85
+--- /dev/null
++++ b/crates/ui-egui/src/app/files/kept.rs
+@@ -0,0 +1,112 @@
++//! What's done with the user's own files kept in the folder pane (`panes/nav/kept.rs`): opened,
++//! copied, attached, moved, dragged out and deleted.
++
++use mailcraft_engine::store::KeptIn;
++
++use super::dropped::files_in;
++use crate::panes::nav::{DragKept, picked};
++use crate::*;
++
++/// Something done with a kept file: its account and number.
++pub struct Kept {
++    pub account: String,
++    pub id: u64,
++    pub what: KeptDo,
++}
++
++pub enum KeptDo {
++    /// With the app for its kind: a copy, which that app can't save over (nothing would bring
++    /// what's saved in it back).
++    Open,
++    /// On the clipboard, as a file copied in a file manager.
++    Copy,
++    /// To the message being written.
++    Attach,
++    /// To the system's drag and drop.
++    DragOut,
++    /// For good (it's been asked).
++    Delete,
++    Move {
++        account: String,
++        folder: String,
++        within: Option<u64>,
++    },
++}
++
++impl MailApp {
++    pub(crate) fn kept(&mut self, k: Kept) {
++        let Kept { account, id, what } = k;
++        let done = match what {
++            KeptDo::Delete => self.session.remove_kept(&account, id),
++            KeptDo::Move { account: to, folder, within } => {
++                // Where it is already: nothing to do (and no "(2)").
++                let same = self.session.kept_files(&account).iter().any(|f| f.id == id && f.folder == folder && f.within == within);
++                if same && to == account { Ok(()) } else { self.session.move_kept(&account, id, KeptIn { account: &to, folder: &folder, within }) }
++            }
++            what => self.kept_out(&account, id).and_then(|path| self.kept_as_file(what, path)),
++        };
++        if let Err(e) = done {
++            self.session.notice(e, true);
++        }
++    }
++
++    #[cfg(not(target_arch = "wasm32"))]
++    fn kept_out(&mut self, account: &str, id: u64) -> Result<PathBuf, String> {
++        let dir = self.copy_dir()?;
++        self.session.store.as_ref().ok_or_else(String::new)?.kept_out(account, id, &dir)
++    }
++
++    #[cfg(target_arch = "wasm32")]
++    fn kept_out(&mut self, _account: &str, _id: u64) -> Result<PathBuf, String> {
++        Err(tl!("There's no folder to put the attachment in for another app").to_string())
++    }
++
++    fn kept_as_file(&mut self, what: KeptDo, path: PathBuf) -> Result<(), String> {
++        match what {
++            KeptDo::Open => {
++                if let Ok(m) = std::fs::metadata(&path) {
++                    let mut p = m.permissions();
++                    p.set_readonly(true);
++                    if let Err(e) = std::fs::set_permissions(&path, p) {
++                        log::warn!("a kept file opened can be written to: {e}");
++                    }
++                }
++                self.services.open_path(&path)
++            }
++            KeptDo::Copy => self.services.copy_files(&[path]),
++            KeptDo::DragOut => {
++                self.ui.drag_out = vec![path];
++                Ok(())
++            }
++            _ => {
++                for p in files_in([path]) {
++                    self.run("compose.attach", json!({"path": p.to_string_lossy()}));
++                }
++                Ok(())
++            }
++        }
++    }
++
++    /// A kept file dragged out of the window goes on as the system's own drag: into a file
++    /// manager, or a message in a window of its own.
++    pub(crate) fn kept_leaves(&mut self, ctx: &egui::Context) {
++        if !self.ui.can_drag_out || !egui::DragAndDrop::has_payload_of_type::<DragKept>(ctx) {
++            return;
++        }
++        let away = ctx.input(|i| i.pointer.primary_down() && i.pointer.latest_pos().is_some_and(|p| !i.content_rect().contains(p)));
++        if away && let Some(d) = egui::DragAndDrop::take_payload::<DragKept>(ctx) {
++            self.kept(Kept { account: d.account.clone(), id: d.id, what: KeptDo::DragOut });
++        }
++    }
++
++    /// Delete pressed on a kept file: it's that one's, asked first, never the mail selected
++    /// beside it. Whether it was.
++    pub(crate) fn delete_picked(&mut self, ctx: &egui::Context) -> bool {
++        let Some(p) = picked(ctx) else { return false };
++        let name = self.session.kept_files(&p.account).iter().find(|f| f.id == p.id).map(|f| f.name.clone());
++        if let Some(name) = name {
++            self.open_over_this(Dialog::DeleteKept { account: p.account, id: p.id, name });
++        }
++        true
++    }
++}
+diff --git a/crates/ui-egui/src/app/frame.rs b/crates/ui-egui/src/app/frame.rs
+index e86dd82..00fb3c0 100644
+--- a/crates/ui-egui/src/app/frame.rs
++++ b/crates/ui-egui/src/app/frame.rs
+@@ -325,6 +325,7 @@ impl MailApp {
+             ctx.request_repaint();
+             return None;
+         }
++        self.session.read_kept();
+         self.apply_language(&ctx);
+         motion::set_enabled(&ctx, self.session.prefs.animations);
+         crate::pim_dialogs::set_today(&ctx, mailcraft_engine::model::dates::today(&self.session.clock), self.session.clock.first_day);
+@@ -705,6 +706,9 @@ impl MailApp {
+     /// the main window tells of calendar reminders.
+     fn end_frame(&mut self, ui: &mut Ui, mut acts: Vec<Action>) {
+         let ctx = ui.ctx().clone();
++        self.settle_files(&ctx, &mut acts);
++        self.kept_leaves(&ctx);
++        self.copy_keys(&ctx);
+         let t = self.ui.tokens;
+         self.recheck_names(&mut acts);
+         self.refresh_dialog(&ctx);
+diff --git a/crates/ui-egui/src/app/keys.rs b/crates/ui-egui/src/app/keys.rs
+index d05b133..edba1d4 100644
+--- a/crates/ui-egui/src/app/keys.rs
++++ b/crates/ui-egui/src/app/keys.rs
+@@ -293,6 +293,9 @@ impl MailApp {
+         if moves_focus(id) && ctx.memory(|m| m.focused()).is_some_and(|f| Some(f) != self.ui.row_keyboard) {
+             return true;
+         }
++        if id == "mail.delete" && self.delete_picked(ctx) {
++            return true;
++        }
+         if id == "mail.delete" && self.ask_before_deleting() {
+             return true;
+         }
 diff --git a/crates/ui-egui/src/app/state.rs b/crates/ui-egui/src/app/state.rs
-index 5ed67ee..c1a8fd6 100644
+index 5ed67ee..01c4fd4 100644
 --- a/crates/ui-egui/src/app/state.rs
 +++ b/crates/ui-egui/src/app/state.rs
 @@ -152,6 +152,14 @@ pub struct UiState {
@@ -1339,10 +3021,15 @@ index 5ed67ee..c1a8fd6 100644
      /// The preview a plain click on a chip waits to show, and when: once the double-click time
      /// is out, as a double-click only opens the file (a click's preview showed behind it).
      pub attachment_click: Option<(MessageKey, usize, f64)>,
-@@ -202,6 +210,8 @@ pub struct UiState {
+@@ -202,6 +210,13 @@ pub struct UiState {
      pub(crate) toast_undo: Option<(usize, u64, usize)>,
      pub(crate) seen_notices: usize,
      pub(crate) scroll_to_focus: bool,
++    /// Files let go over the main window this frame, taken once the panes are drawn, which say
++    /// what's under them ([`super::files::dropped`]).
++    pub(crate) files_let_go: Vec<PathBuf>,
++    /// How many times messages were copied as files: each time's have a folder of their own.
++    pub(crate) copies: u32,
 +    /// Send / Receive was asked for: the message list goes to its top, where new mail comes in.
 +    pub(crate) list_to_top: bool,
      /// When the list's focus last moved by the keyboard: the row it's on takes the keyboard once
@@ -1361,6 +3048,65 @@ index 9d02986..604abd0 100644
          if self.ui.dialog_for.is_some_and(|id| !live.contains(&id)) {
              self.ui.dialog_for = None;
          }
+diff --git a/crates/ui-egui/src/dialogs.rs b/crates/ui-egui/src/dialogs.rs
+index 6adc90f..3d4f5c1 100644
+--- a/crates/ui-egui/src/dialogs.rs
++++ b/crates/ui-egui/src/dialogs.rs
+@@ -187,6 +187,12 @@ pub enum Dialog {
+         folder: String,
+         name: String,
+     },
++    /// One of the user's own files, kept with a mail folder, deleted for good.
++    DeleteKept {
++        account: String,
++        id: u64,
++        name: String,
++    },
+     /// Open someone else's calendar by their address (Outlook's Open Calendar).
+     OpenSharedCalendar {
+         email: String,
+@@ -428,6 +434,7 @@ fn body(ui: &mut Ui, d: &mut Dialog, s: &Session, pics: &mut crate::reading::Pic
+         | Dialog::MoveFolder { .. }
+         | Dialog::DeleteFolder { .. }
+         | Dialog::FolderProperties { .. }
++        | Dialog::DeleteKept { .. }
+         | Dialog::ConfirmEmpty { .. } => folders::draw(ui, d, s, t, acts),
+         Dialog::NewCategory { .. } | Dialog::Categories => categories::draw(ui, d, s, t, acts),
+         Dialog::Rules | Dialog::EditRule(..) | Dialog::SearchFolder(..) | Dialog::QuickStep(..) | Dialog::Toolbar(..) | Dialog::Keys(..) => {
+diff --git a/crates/ui-egui/src/dialogs/folders.rs b/crates/ui-egui/src/dialogs/folders.rs
+index e4bf77d..4c1a87a 100644
+--- a/crates/ui-egui/src/dialogs/folders.rs
++++ b/crates/ui-egui/src/dialogs/folders.rs
+@@ -245,6 +245,17 @@ pub(super) fn draw(ui: &mut Ui, d: &mut Dialog, s: &Session, t: &Tokens, acts: &
+             }
+             !cancel
+         }
++        Dialog::DeleteKept { account, id, name } => {
++            ui.set_width(crate::sizes::DIALOG_S);
++            title(ui, t, &tf!("Delete “{name}”?", name = name));
++            ui.label(RichText::new(tl!("Deleted for good: it can't be undone")).color(t.dim));
++            let (ok, cancel) = danger_buttons(ui, t, "Delete", true);
++            if ok {
++                acts.push(Action::Kept(crate::app::Kept { account: account.clone(), id: *id, what: crate::app::KeptDo::Delete }));
++                return false;
++            }
++            !cancel
++        }
+         Dialog::ConfirmEmpty { account, folder, name } => {
+             ui.set_width(crate::sizes::DIALOG_S);
+             title(ui, t, &tf!("Empty “{folder}”?", folder = name));
+diff --git a/crates/ui-egui/src/dialogs/kinds.rs b/crates/ui-egui/src/dialogs/kinds.rs
+index ce11259..6d39e7f 100644
+--- a/crates/ui-egui/src/dialogs/kinds.rs
++++ b/crates/ui-egui/src/dialogs/kinds.rs
+@@ -115,6 +115,7 @@ impl Dialog {
+                 Dialog::ConfirmDelete { .. }
+                     | Dialog::ConfirmDeleteContact { .. }
+                     | Dialog::ConfirmEmpty { .. }
++                    | Dialog::DeleteKept { .. }
+                     | Dialog::DeleteFolder { .. }
+                     | Dialog::RemoveAccount { .. }
+                     | Dialog::StopImport { .. }
 diff --git a/crates/ui-egui/src/dialogs/pim_dialogs.rs b/crates/ui-egui/src/dialogs/pim_dialogs.rs
 index 9433d2e..4787e81 100644
 --- a/crates/ui-egui/src/dialogs/pim_dialogs.rs
@@ -2728,6 +4474,429 @@ index 36e316a..71057dc 100644
          ui.set_height(total + if has_footer { FOOTER_H } else { 0.0 });
          let origin = ui.min_rect().min;
          let width = ui.available_width();
+diff --git a/crates/ui-egui/src/panes/list/row.rs b/crates/ui-egui/src/panes/list/row.rs
+index e317189..6374503 100644
+--- a/crates/ui-egui/src/panes/list/row.rs
++++ b/crates/ui-egui/src/panes/list/row.rs
+@@ -666,6 +666,9 @@ impl MessageRow<'_> {
+             ui.separator();
+             item(ui, acts, tl!("Move to…"), Action::Dialog(Dialog::move_to()));
+             item(ui, acts, tl!("Copy to…"), Action::Dialog(Dialog::copy_to()));
++            if !cfg!(target_arch = "wasm32") {
++                item(ui, acts, tl!("Copy"), Action::CopyMessages);
++            }
+             item(ui, acts, tl!("Report junk"), Action::Run("mail.junk", json!({})));
+             crate::menus::submenu(ui, tl!("Junk"), |ui| crate::junk_menu(ui, s, acts));
+             item(ui, acts, tl!("Ignore"), Action::Run("mail.ignore", json!({})));
+diff --git a/crates/ui-egui/src/panes/nav.rs b/crates/ui-egui/src/panes/nav.rs
+index cddb546..ae421d8 100644
+--- a/crates/ui-egui/src/panes/nav.rs
++++ b/crates/ui-egui/src/panes/nav.rs
+@@ -16,9 +16,11 @@ use crate::theme::{self, Tokens};
+ use crate::{Action, Dialog};
+ 
+ mod folder_rows;
++mod kept;
+ mod mailboxes;
+ mod rows;
+ use folder_rows::{dropped_mail, folder_row};
++pub(crate) use kept::{DragKept, picked};
+ use mailboxes::{move_items, section_drag, shared_section};
+ use rows::{CORNER, Count, RowIs, corner_inset, corner_row, corner_top, row, section_header};
+ 
+@@ -51,7 +53,7 @@ fn dropped<P: std::any::Any + Send + Sync>(resp: &egui::Response) -> Option<std:
+ }
+ 
+ /// The key a folder is collapsed under (see `Prefs::collapsed`).
+-fn folder_key(account: &str, path: &str) -> String {
++pub(crate) fn folder_key(account: &str, path: &str) -> String {
+     format!("folder:{account}/{path}")
+ }
+ 
+@@ -63,6 +65,8 @@ struct Tree<'a> {
+     parents: std::collections::HashSet<&'a str>,
+     /// The account's folders collapsed (`Prefs::collapsed`'s `folder:{account}/{path}`).
+     collapsed: std::collections::HashSet<&'a str>,
++    /// The user's own files kept with its folders.
++    kept: kept::Shelf<'a>,
+ }
+ 
+ impl<'a> Tree<'a> {
+@@ -74,7 +78,7 @@ impl<'a> Tree<'a> {
+             .iter()
+             .filter_map(|k| k.strip_prefix("folder:").and_then(|k| k.strip_prefix(id)).and_then(|k| k.strip_prefix('/')))
+             .collect();
+-        Tree { parents: a.folders.iter().flat_map(Folder::ancestors).collect(), collapsed }
++        Tree { parents: a.folders.iter().flat_map(Folder::ancestors).collect(), collapsed, kept: kept::Shelf::new(s.kept_files(id)) }
+     }
+ 
+     /// Whether a folder is inside a collapsed one.
+@@ -82,9 +86,9 @@ impl<'a> Tree<'a> {
+         !self.collapsed.is_empty() && f.ancestors().any(|up| self.collapsed.contains(up))
+     }
+ 
+-    /// For a folder with folders in it, whether it's collapsed.
++    /// For a folder with folders or files in it, whether it's collapsed.
+     fn collapse(&self, f: &Folder) -> Option<bool> {
+-        self.parents.contains(f.path.as_str()).then(|| self.collapsed.contains(f.path.as_str()))
++        (self.parents.contains(f.path.as_str()) || self.kept.has(&f.path)).then(|| self.collapsed.contains(f.path.as_str()))
+     }
+ }
+ 
+@@ -329,8 +333,13 @@ pub fn show(s: &Session, t: &Tokens, ui: &mut Ui, minimize: bool, acts: &mut Vec
+                     if tree.hidden(f) {
+                         continue;
+                     }
+-                    folder_row(s, t, ui, acts, f, f.depth() + 1, false, tree.collapse(f));
++                    let collapse = tree.collapse(f);
++                    folder_row(s, t, ui, acts, f, f.depth() + 1, false, collapse);
++                    if collapse == Some(false) {
++                        tree.kept.rows(t, ui, acts, &a.config.id, &f.path, f.depth() + 2);
++                    }
+                 }
++                tree.kept.left_over(t, ui, acts, a);
+                 // The folders its import will bring in, not in yet.
+                 crate::app::importing::outline(s, t, ui, &a.config.id, &a.folders);
+                 ui.add_space(6.0);
+diff --git a/crates/ui-egui/src/panes/nav/folder_rows.rs b/crates/ui-egui/src/panes/nav/folder_rows.rs
+index de6c515..97b0c89 100644
+--- a/crates/ui-egui/src/panes/nav/folder_rows.rs
++++ b/crates/ui-egui/src/panes/nav/folder_rows.rs
+@@ -24,6 +24,16 @@ pub(super) fn dropped_mail(ui: &Ui, account: &str, folder: &str) -> Action {
+     Action::Run(if copy { "mail.copy" } else { "mail.move" }, json!({"folder": folder, "account": account}))
+ }
+ 
++/// Whether files dragged from the desktop are over the row `resp`.
++pub(super) fn files_over(ui: &Ui, resp: &egui::Response) -> bool {
++    crate::app::files_at(ui.ctx()).is_some_and(|at| resp.rect.intersect(ui.clip_rect()).contains(at))
++}
++
++/// The row `resp` says it takes what's held over it.
++pub(super) fn takes_it(ui: &Ui, t: &Tokens, resp: &egui::Response) {
++    ui.painter().rect_stroke(resp.rect, f32::from(crate::sizes::CONTROL_RADIUS), egui::Stroke::new(2.0, t.accent), egui::StrokeKind::Inside);
++}
++
+ /// How long mail or a folder is held over a collapsed folder before it opens (issue #437).
+ const OPEN_WHEN_HELD: f64 = 1.0;
+ 
+@@ -31,8 +41,11 @@ const OPEN_WHEN_HELD: f64 = 1.0;
+ /// enough to open it (issue #437, as Outlook opens a folder to drop into one inside it). The
+ /// time it came over is kept while it's there; one away, or a row not drawn in the pass before
+ /// (scrolled out), starts again.
+-fn held_over(ui: &Ui, resp: &egui::Response, path: &str) -> bool {
+-    let over = resp.dnd_hover_payload::<DragKeys>().is_some() || resp.dnd_hover_payload::<DragFolder>().is_some_and(|p| p.path != path);
++pub(super) fn held_over(ui: &Ui, resp: &egui::Response, path: &str) -> bool {
++    let over = files_over(ui, resp)
++        || resp.dnd_hover_payload::<DragKeys>().is_some()
++        || resp.dnd_hover_payload::<DragKept>().is_some()
++        || resp.dnd_hover_payload::<DragFolder>().is_some_and(|p| p.path != path);
+     let id = resp.id.with("held-over");
+     if !over {
+         ui.data_mut(|d| d.remove::<(f64, u64)>(id));
+@@ -96,7 +109,20 @@ pub(super) fn folder_row(
+     let user_folder = !f.is_fixed();
+     // Drafts says how many it holds, as Outlook's (a saved draft is never unread).
+     let count = if f.look() == FolderRole::Drafts { Count::Items(f.total) } else { Count::Unread(unread) };
+-    let resp = row(ui, t, role_icon(f.look()), &name, count, depth, RowIs { selected, drop_ok: f.selectable, draggable: user_folder && !favorite });
++    let resp = row(
++        ui,
++        t,
++        role_icon(f.look()),
++        &name,
++        count,
++        depth,
++        RowIs { selected, drop_ok: f.selectable, draggable: user_folder && !favorite, picked: false },
++    );
++    // Files from the desktop held over it, or let go: they go into it.
++    if f.selectable && files_over(ui, &resp) {
++        crate::app::over_folder(ui.ctx(), &f.account, &f.path, None);
++        takes_it(ui, t, &resp);
++    }
+     // All its mail and its unread, on hover (issue #441), as new Outlook says them.
+     let resp = if f.total > 0 { resp.on_hover_text(crate::list::items(f.total, unread)) } else { resp };
+     if let Some(collapsed) = collapse {
+@@ -126,6 +152,11 @@ pub(super) fn folder_row(
+     if f.selectable && dropped::<DragKeys>(&resp).is_some() {
+         acts.push(dropped_mail(ui, &f.account, &f.path));
+     }
++    if f.selectable
++        && let Some(d) = dropped::<DragKept>(&resp)
++    {
++        acts.push(super::kept::moved(&d, &f.account, &f.path, None));
++    }
+     // A folder over one of the user's: at its edges, put beside it (a line says where); over
+     // the middle, inside it.
+     let orderable = mailcraft_engine::model::is_orderable(f) && !favorite;
+@@ -163,6 +194,11 @@ pub(super) fn folder_row(
+             acts.push(Action::Run("folder.sync", json!({})));
+             ui.close();
+         }
++        // Files copied in a file manager, or here ([`Action::CopyMessages`]).
++        if f.selectable && !cfg!(target_arch = "wasm32") && ui.button(tl!("Paste")).clicked() {
++            acts.push(Action::PasteInto(account.clone(), path.clone(), None));
++            ui.close();
++        }
+         // That folder, all of it, where it is: it isn't opened (issue #197).
+         if ui.button(tl!("Mark all as read")).clicked() {
+             acts.push(Action::Run("mail.markAllRead", json!({"account": account, "folder": path})));
+diff --git a/crates/ui-egui/src/panes/nav/kept.rs b/crates/ui-egui/src/panes/nav/kept.rs
+new file mode 100644
+index 0000000..f3696f5
+--- /dev/null
++++ b/crates/ui-egui/src/panes/nav/kept.rs
+@@ -0,0 +1,198 @@
++//! The user's own files in the folder pane: under the mail folder each is kept with, a folder of
++//! them opening and closing as a mail folder does. They're dragged onto another folder, onto a
++//! message being written (attached) or out of the window (a copy).
++
++use std::collections::{BTreeMap, HashMap, HashSet};
++
++use mailcraft_engine::store::KeptFile;
++
++use super::rows::{Count, RowIs, row};
++use super::*;
++use crate::app::{Kept, KeptDo};
++
++/// What a kept file dragged carries.
++#[derive(Clone)]
++pub(crate) struct DragKept {
++    pub(crate) account: String,
++    pub(crate) id: u64,
++}
++
++/// The kept file a click put the keyboard on, as last drawn.
++#[derive(Clone)]
++pub(crate) struct Picked {
++    row: egui::Id,
++    pub(crate) account: String,
++    pub(crate) id: u64,
++    /// Where files pasted there go: into it, or beside it.
++    pub(crate) folder: String,
++    pub(crate) within: Option<u64>,
++}
++
++fn picked_id() -> egui::Id {
++    egui::Id::unique("nav-kept-picked")
++}
++
++/// The kept file with the keyboard.
++pub(crate) fn picked(ctx: &egui::Context) -> Option<Picked> {
++    let p = ctx.data(|d| d.get_temp::<Picked>(picked_id()))?;
++    ctx.memory(|m| m.has_focus(p.row)).then_some(p)
++}
++
++fn open_id() -> egui::Id {
++    egui::Id::unique("nav-kept-open")
++}
++
++/// An account's kept files, by the mail folder and the kept folder they're in.
++pub(super) struct Shelf<'a>(HashMap<(&'a str, Option<u64>), Vec<&'a KeptFile>>);
++
++impl<'a> Shelf<'a> {
++    pub(super) fn new(files: &'a [KeptFile]) -> Shelf<'a> {
++        let mut by: HashMap<_, Vec<_>> = HashMap::new();
++        for f in files {
++            by.entry((f.folder.as_str(), f.within)).or_default().push(f);
++        }
++        Shelf(by)
++    }
++
++    /// Whether any are with the mail folder.
++    pub(super) fn has(&self, folder: &str) -> bool {
++        !self.0.is_empty() && self.0.contains_key(&(folder, None))
++    }
++
++    /// The files with a mail folder, `depth` in.
++    pub(super) fn rows(&self, t: &Tokens, ui: &mut Ui, acts: &mut Vec<Action>, account: &str, folder: &str, depth: usize) {
++        if self.has(folder) {
++            let mut open = ui.data(|d| d.get_temp::<HashSet<(String, u64)>>(open_id())).unwrap_or_default();
++            let before = open.len();
++            self.inside(t, ui, acts, account, (folder, None), depth, &mut open);
++            if open.len() != before {
++                ui.data_mut(|d| d.insert_temp(open_id(), open));
++                ui.ctx().request_repaint();
++            }
++        }
++    }
++
++    /// The files with folders the account no longer has (deleted, or renamed by another mail
++    /// app), after its folders: none is ever out of sight.
++    pub(super) fn left_over(&self, t: &Tokens, ui: &mut Ui, acts: &mut Vec<Action>, a: &mailcraft_engine::AccountState) {
++        if self.0.is_empty() || a.folders.is_empty() {
++            return;
++        }
++        let gone: BTreeMap<&str, ()> =
++            self.0.keys().filter(|(p, w)| w.is_none() && !a.folders.iter().any(|f| f.path == *p)).map(|(p, _)| (*p, ())).collect();
++        for path in gone.into_keys() {
++            let was = Folder { path: path.into(), delimiter: a.folders.iter().find_map(|f| f.delimiter), ..Folder::default() };
++            row(ui, t, Icon::Folder, &was.display_name(), Count::Unread(0), 1, RowIs::default());
++            self.rows(t, ui, acts, &a.config.id, path, 2);
++        }
++    }
++
++    fn inside(
++        &self,
++        t: &Tokens,
++        ui: &mut Ui,
++        acts: &mut Vec<Action>,
++        account: &str,
++        at: (&str, Option<u64>),
++        depth: usize,
++        open: &mut HashSet<(String, u64)>,
++    ) {
++        for f in self.0.get(&at).into_iter().flatten() {
++            let key = (account.to_string(), f.id);
++            let shown = f.dir && open.contains(&key);
++            // Its row is its own wherever it comes in the pane: the keyboard stays on it.
++            let toggled = ui.push_id(("kept", account, f.id), |ui| kept_row(t, ui, acts, account, f, depth, shown)).inner;
++            if toggled {
++                if shown {
++                    open.remove(&key);
++                } else {
++                    open.insert(key);
++                }
++            }
++            if shown {
++                self.inside(t, ui, acts, account, (at.0, Some(f.id)), depth.saturating_add(1), open);
++            }
++        }
++    }
++}
++
++/// One kept file's row; whether a folder's was opened or closed.
++fn kept_row(t: &Tokens, ui: &mut Ui, acts: &mut Vec<Action>, account: &str, f: &KeptFile, depth: usize, shown: bool) -> bool {
++    let ext = f.name.rsplit_once('.').map(|(_, e)| e.to_ascii_lowercase()).unwrap_or_default();
++    let icon = match ext.as_str() {
++        _ if f.dir => Icon::Folder,
++        "png" | "jpg" | "jpeg" | "gif" | "webp" | "heic" | "bmp" | "tif" | "tiff" => Icon::Image,
++        _ => Icon::File,
++    };
++    let focused = ui.data(|d| d.get_temp::<egui::Id>(ui.scope_id().with("row"))).is_some_and(|id| ui.memory(|m| m.has_focus(id)));
++    let resp = row(ui, t, icon, &f.name, Count::Unread(0), depth, RowIs { draggable: true, picked: focused, ..RowIs::default() });
++    ui.data_mut(|d| d.insert_temp(ui.scope_id().with("row"), resp.id));
++    let act = |what: KeptDo| Action::Kept(Kept { account: account.to_string(), id: f.id, what });
++    if resp.clicked() || resp.secondary_clicked() {
++        resp.request_focus();
++    }
++    let into = if f.dir { Some(f.id) } else { f.within };
++    if resp.has_focus() {
++        let picked = Picked { row: resp.id, account: account.to_string(), id: f.id, folder: f.folder.clone(), within: into };
++        ui.data_mut(|d| d.insert_temp(picked_id(), picked));
++    }
++    let mut toggled = false;
++    if f.dir {
++        let m = crate::bidi::Mirror::new(resp.rect);
++        let x = resp.rect.min.x + 10.0 + depth as f32 * super::rows::sizes(ui).indent - 14.0;
++        let chev = m.rect(egui::Rect::from_min_size(egui::pos2(x, resp.rect.center().y - 6.0), vec2(12.0, 12.0)));
++        icons::paint(ui.painter(), chev, if shown { Icon::ChevronDown } else { m.closed() }, t.dim);
++        toggled = resp.clicked();
++        // Files from the desktop, or another kept one, go into it.
++        let from_desktop = super::folder_rows::files_over(ui, &resp);
++        if from_desktop {
++            crate::app::over_folder(ui.ctx(), account, &f.folder, Some(f.id));
++        }
++        if from_desktop || resp.dnd_hover_payload::<DragKept>().is_some_and(|d| d.id != f.id || d.account != account) {
++            super::folder_rows::takes_it(ui, t, &resp);
++        }
++        if !shown && super::folder_rows::held_over(ui, &resp, "") {
++            toggled = true;
++        }
++        if let Some(d) = dropped::<DragKept>(&resp)
++            && (d.id != f.id || d.account != account)
++        {
++            acts.push(moved(&d, account, &f.folder, Some(f.id)));
++        }
++    } else if resp.double_clicked() || (resp.clicked() && ui.input(|i| i.key_pressed(egui::Key::Enter))) {
++        acts.push(act(KeptDo::Open));
++    }
++    if resp.drag_started() {
++        resp.dnd_set_drag_payload(DragKept { account: account.to_string(), id: f.id });
++    }
++    if resp.dragged() {
++        ui.ctx().set_cursor_icon(egui::CursorIcon::Grabbing);
++    }
++    let resp = if f.dir { resp } else { resp.on_hover_text(format!("{} ({})", f.name, crate::widgets::human_bytes(f.size))) };
++    crate::menus::right_click(&resp, |ui| {
++        if !f.dir && ui.button(tl!("Open")).clicked() {
++            acts.push(act(KeptDo::Open));
++            ui.close();
++        }
++        if ui.button(tl!("Copy")).clicked() {
++            acts.push(act(KeptDo::Copy));
++            ui.close();
++        }
++        if f.dir && ui.button(tl!("Paste")).clicked() {
++            acts.push(Action::PasteInto(account.to_string(), f.folder.clone(), Some(f.id)));
++            ui.close();
++        }
++        ui.separator();
++        if ui.button(RichText::new(tl!("Delete")).color(t.danger)).clicked() {
++            acts.push(Action::Dialog(Dialog::DeleteKept { account: account.to_string(), id: f.id, name: f.name.clone() }));
++            ui.close();
++        }
++    });
++    toggled
++}
++
++/// The kept file dragged, let go over a folder.
++pub(super) fn moved(d: &DragKept, account: &str, folder: &str, within: Option<u64>) -> Action {
++    let what = KeptDo::Move { account: account.to_string(), folder: folder.to_string(), within };
++    Action::Kept(Kept { account: d.account.clone(), id: d.id, what })
++}
+diff --git a/crates/ui-egui/src/panes/nav/mailboxes.rs b/crates/ui-egui/src/panes/nav/mailboxes.rs
+index 351ca6f..cf7843c 100644
+--- a/crates/ui-egui/src/panes/nav/mailboxes.rs
++++ b/crates/ui-egui/src/panes/nav/mailboxes.rs
+@@ -29,7 +29,11 @@ pub(super) fn shared_section(
+         if tree.hidden(f) {
+             continue;
+         }
+-        folder_row(s, t, ui, acts, f, f.depth(), false, tree.collapse(f));
++        let collapse = tree.collapse(f);
++        folder_row(s, t, ui, acts, f, f.depth(), false, collapse);
++        if collapse == Some(false) {
++            tree.kept.rows(t, ui, acts, &a.config.id, &f.path, f.depth() + 1);
++        }
+     }
+     ui.add_space(6.0);
+ }
+diff --git a/crates/ui-egui/src/panes/nav/rows.rs b/crates/ui-egui/src/panes/nav/rows.rs
+index 08d5161..e0805e6 100644
+--- a/crates/ui-egui/src/panes/nav/rows.rs
++++ b/crates/ui-egui/src/panes/nav/rows.rs
+@@ -100,6 +100,8 @@ pub(super) struct RowIs {
+     pub(super) selected: bool,
+     pub(super) drop_ok: bool,
+     pub(super) draggable: bool,
++    /// Lit, though it isn't the folder shown: a file with the keyboard.
++    pub(super) picked: bool,
+ }
+ 
+ impl RowIs {
+@@ -111,7 +113,7 @@ impl RowIs {
+ 
+ /// One row (its label as shown, translated); returns its response.
+ pub(super) fn row(ui: &mut Ui, t: &Tokens, icon: Icon, label: &str, count: Count, depth: usize, is: RowIs) -> egui::Response {
+-    let RowIs { selected, drop_ok, draggable } = is;
++    let RowIs { selected, drop_ok, draggable, picked } = is;
+     let size = sizes(ui);
+     let h = size.row;
+     let unread = if let Count::Unread(n) = count { n } else { 0 };
+@@ -132,9 +134,12 @@ pub(super) fn row(ui: &mut Ui, t: &Tokens, icon: Icon, label: &str, count: Count
+             resp.scroll_to_me(None);
+         }
+     }
+-    let hovering_drop = drop_ok && (resp.dnd_hover_payload::<DragKeys>().is_some() || resp.dnd_hover_payload::<DragFolder>().is_some());
++    let hovering_drop = drop_ok
++        && (resp.dnd_hover_payload::<DragKeys>().is_some()
++            || resp.dnd_hover_payload::<DragFolder>().is_some()
++            || resp.dnd_hover_payload::<DragKept>().is_some());
+     let ctx = ui.ctx().clone();
+-    let sel = crate::motion::toward(&ctx, resp.id.with("selected"), selected, crate::motion::NORMAL);
++    let sel = crate::motion::toward(&ctx, resp.id.with("selected"), selected || picked, crate::motion::NORMAL);
+     let hover = crate::motion::toward(&ctx, resp.id.with("hover"), crate::menus::lit(&resp), crate::motion::FAST);
+     let fill = if hovering_drop { t.accent.gamma_multiply(0.3) } else { crate::motion::mix(t.hover_row.gamma_multiply(hover), t.accent_soft, sel) };
+     ui.painter().rect_filled(rect, f32::from(crate::sizes::CONTROL_RADIUS), fill);
 diff --git a/crates/ui-egui/src/reading.rs b/crates/ui-egui/src/reading.rs
 index a8ee32b..338c7d4 100644
 --- a/crates/ui-egui/src/reading.rs
@@ -2767,7 +4936,7 @@ index a8ee32b..338c7d4 100644
      text_selection::begin(st, ui, ui.scope_id().with(("message-text", r.key.to_id())), o.in_window);
      // A search on: what it found marked (issue #173), the text drawn as formatted lines.
 diff --git a/crates/ui-egui/src/reading/compose.rs b/crates/ui-egui/src/reading/compose.rs
-index dfb71b9..1c7057f 100644
+index dfb71b9..aa637a4 100644
 --- a/crates/ui-egui/src/reading/compose.rs
 +++ b/crates/ui-egui/src/reading/compose.rs
 @@ -10,7 +10,9 @@ use super::*;
@@ -2909,6 +5078,21 @@ index dfb71b9..1c7057f 100644
              });
          });
      });
+@@ -464,7 +509,12 @@ fn attach_dropped(ui: &mut Ui, t: &Tokens, acts: &mut Vec<Action>) {
+             egui::StrokeKind::Inside,
+         );
+     }
+-    for f in dropped.iter().take(100).filter(|f| f.path().is_absolute()) {
+-        acts.push(Action::Run("compose.attach", json!({"path": f.path().to_string_lossy()})));
++    // Let go where the pointer is known: over a folder they go into it, else they come here
++    // ([`MailApp::settle_files`]).
++    if crate::app::files_at(ui.ctx()).is_some() {
++        return;
++    }
++    for f in crate::app::files_in(dropped.iter().map(|f| f.path().to_path_buf())) {
++        acts.push(Action::Run("compose.attach", json!({"path": f.to_string_lossy()})));
+     }
+ }
 diff --git a/crates/ui-egui/src/reading/compose/dictate.rs b/crates/ui-egui/src/reading/compose/dictate.rs
 new file mode 100644
 index 0000000..be76ccb
@@ -3080,6 +5264,44 @@ index 0000000..be76ccb
 +    ui.add(egui::Label::new(RichText::new(words).color(t.danger)).wrap());
 +    ui.add_space(6.0);
 +}
+diff --git a/crates/ui-egui/src/reading/compose/dragged.rs b/crates/ui-egui/src/reading/compose/dragged.rs
+index 01c57a3..6900e40 100644
+--- a/crates/ui-egui/src/reading/compose/dragged.rs
++++ b/crates/ui-egui/src/reading/compose/dragged.rs
+@@ -5,7 +5,9 @@
+ 
+ use egui::{Pos2, ViewportId};
+ 
++use crate::app::{Kept, KeptDo};
+ use crate::panes::list::DragKeys;
++use crate::panes::nav::DragKept;
+ 
+ use super::*;
+ 
+@@ -36,7 +38,9 @@ pub(crate) fn over_message(ctx: &egui::Context) -> bool {
+ /// The message being written in the main window: messages let go over it are attached, and its
+ /// edge says it takes them while they're over it.
+ pub(super) fn onto_message(ui: &mut Ui, t: &Tokens, acts: &mut Vec<Action>) {
+-    if !dragging(ui.ctx()) {
++    // One of the user's own files, from the folder pane, is attached too.
++    let kept = egui::DragAndDrop::has_payload_of_type::<DragKept>(ui.ctx());
++    if !dragging(ui.ctx()) && !kept {
+         return;
+     }
+     let rect = ui.max_rect();
+@@ -50,7 +54,11 @@ pub(super) fn onto_message(ui: &mut Ui, t: &Tokens, acts: &mut Vec<Action>) {
+             egui::StrokeKind::Inside,
+         );
+     }
+-    if resp.dnd_release_payload::<DragKeys>().is_some() {
++    if kept {
++        if let Some(d) = resp.dnd_release_payload::<DragKept>() {
++            acts.push(Action::Kept(Kept { account: d.account.clone(), id: d.id, what: KeptDo::Attach }));
++        }
++    } else if resp.dnd_release_payload::<DragKeys>().is_some() {
+         acts.push(Action::Run("compose.attachMessages", json!({})));
+     }
+ }
 diff --git a/crates/ui-egui/src/reading/compose/emoji.rs b/crates/ui-egui/src/reading/compose/emoji.rs
 new file mode 100644
 index 0000000..feaf95e
@@ -3844,8 +6066,20 @@ index 0000000..2155ece
 +    }
 +    rest
 +}
+diff --git a/crates/ui-egui/src/screens.rs b/crates/ui-egui/src/screens.rs
+index 070854f..c032e01 100644
+--- a/crates/ui-egui/src/screens.rs
++++ b/crates/ui-egui/src/screens.rs
+@@ -183,6 +183,7 @@ fn all(a: &mut MailApp) -> Vec<Option<Dialog>> {
+         )),
+         Some(Dialog::ConfirmEmpty { account: "sample".into(), folder: "Trash".into(), name: "Deleted Items".into() }),
+         Some(Dialog::ConfirmEmpty { account: "sample".into(), folder: "Junk".into(), name: "Junk Email".into() }),
++        Some(Dialog::DeleteKept { account: "sample".into(), id: 1, name: "plan.pdf".into() }),
+         Some(Dialog::FolderProperties {
+             name: "Inbox".into(),
+             account: "riley@studio.example".into(),
 diff --git a/crates/ui-egui/src/services.rs b/crates/ui-egui/src/services.rs
-index d1c13d5..c15d00c 100644
+index d1c13d5..e88e7e8 100644
 --- a/crates/ui-egui/src/services.rs
 +++ b/crates/ui-egui/src/services.rs
 @@ -159,6 +159,83 @@ pub enum KeptOnClose {
@@ -3932,7 +6166,31 @@ index d1c13d5..c15d00c 100644
  /// Platform services the UI needs.
  pub trait Services: Sendable {
      /// Unix seconds and the local UTC offset in seconds.
-@@ -431,6 +508,33 @@ pub trait Services: Sendable {
+@@ -178,6 +255,12 @@ pub trait Services: Sendable {
+     fn pointer_on_screen(&mut self) -> Option<[i32; 2]> {
+         None
+     }
++    /// Where the system's cursor is on the screen, in physical pixels of a window drawn at `scale`,
++    /// while files are dragged over it from another app: egui hears nothing of the pointer then.
++    /// `None`: not known (files go where they did without it).
++    fn files_pointer(&mut self, _scale: f32) -> Option<[f32; 2]> {
++        None
++    }
+     /// The local time zone's IANA name (`Europe/Berlin`), when the system says.
+     fn zone(&self) -> Option<String> {
+         None
+@@ -308,6 +391,10 @@ pub trait Services: Sendable {
+     fn clipboard_files(&mut self) -> Vec<PathBuf> {
+         Vec::new()
+     }
++    /// Put files on the clipboard, as a file manager's Copy does.
++    fn copy_files(&mut self, _files: &[PathBuf]) -> Result<(), String> {
++        Err("files can't be copied from here".into())
++    }
+     /// Pictures to insert (an empty list when cancelled). The default offers the file picker.
+     fn pick_pictures(&mut self) -> Vec<PathBuf> {
+         self.pick_files()
+@@ -431,6 +518,33 @@ pub trait Services: Sendable {
      fn take_picked(&mut self) -> Vec<(Picked, String, Vec<u8>)> {
          Vec::new()
      }
@@ -4870,4 +7128,225 @@ index 0000000..1960b64
 +    // Typing goes on after it.
 +    frame(&ctx, &mut a, vec![Event::Text(" Ann".into())]);
 +    assert_eq!(body(&a), "Thanks😊❤️ Ann!");
++}
+diff --git a/crates/ui-egui/src/tests/writing/files.rs b/crates/ui-egui/src/tests/writing/files.rs
+index 5b17a49..ccd4b13 100644
+--- a/crates/ui-egui/src/tests/writing/files.rs
++++ b/crates/ui-egui/src/tests/writing/files.rs
+@@ -642,3 +642,216 @@ fn a_file_of_the_message_written_opens() {
+     assert_eq!(opened.borrow().len(), before + 1, "opened from its menu");
+     assert_eq!(a.session.compose.as_ref().unwrap().attachments.len(), 2, "and still attached");
+ }
++
++/// Services that say where files dragged from another app are.
++struct Pointed(egui::Pos2);
++
++impl crate::Services for Pointed {
++    stub_services!();
++    fn files_pointer(&mut self, scale: f32) -> Option<[f32; 2]> {
++        Some([self.0.x * scale, self.0.y * scale])
++    }
++}
++
++/// Any file, or a folder of files, dropped on a folder in the folder pane goes into that folder,
++/// and on the message list into the folder open; on a message being written it's attached there.
++#[test]
++fn files_dropped_on_a_folder_go_into_it() {
++    let (mut a, dir) = app("drop-on-folder");
++    let kept = Jobs::default();
++    a.backend = Box::new(kept.clone());
++    a.session.prefs.new_mail_window = false;
++    let ctx = egui::Context::default();
++    ctx.enable_accesskit();
++    a.run("folder.open", json!({"account": "sample", "folder": "INBOX"}));
++    let size = egui::vec2(1280.0, 800.0);
++    let nodes = (0..3).map(|_| named(&ctx, &mut a, size)).last().unwrap();
++    let on_folder = nodes
++        .iter()
++        .find(|n| n.role == egui::accesskit::Role::TreeItem && n.name().is_some_and(|l| l.starts_with("Projects")))
++        .and_then(Named::centre)
++        .expect("the folder's row");
++    let on_list = nodes.iter().find(|n| n.role == egui::accesskit::Role::ListItem).and_then(Named::centre).expect("a message's row");
++    let (pdf, folder) = (dir.join("brief.pdf"), dir.join("Belgeler"));
++    std::fs::write(&pdf, b"%PDF-1.4").unwrap();
++    std::fs::create_dir_all(&folder).unwrap();
++    let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, size);
++    let let_go = |a: &mut MailApp, at: egui::Pos2| {
++        a.services = Box::new(Pointed(at));
++        let mut input = RawInput {
++            screen_rect: Some(screen),
++            dropped_files: vec![std::sync::Arc::new(LetGo(pdf.clone())), std::sync::Arc::new(LetGo(folder.clone()))],
++            ..Default::default()
++        };
++        let v = input.viewports.entry(egui::ViewportId::ROOT).or_default();
++        v.inner_rect = Some(screen);
++        v.native_pixels_per_point = Some(1.0);
++        let mut out = ctx.run_ui(input, |ui| a.ui(ui));
++        out.textures_delta.clear();
++        frame(&ctx, a, vec![]);
++        kept.take()
++            .into_iter()
++            .filter_map(|j| if let mailcraft_engine::model::Job::KeepFiles { folder, paths, .. } = j { Some((folder, paths)) } else { None })
++            .collect::<Vec<_>>()
++    };
++    let both = vec![pdf.to_string_lossy().into_owned(), folder.to_string_lossy().into_owned()];
++    assert_eq!(let_go(&mut a, on_folder), [("Projects".to_string(), both.clone())], "the folder under the pointer");
++    assert_eq!(let_go(&mut a, on_list), [("INBOX".to_string(), both.clone())], "the list's own folder");
++    assert!(a.session.compose.is_none(), "no message started");
++    // A message written in the reading pane takes what's let go on it; a folder still its own.
++    a.run("mail.new", json!({}));
++    frame(&ctx, &mut a, vec![]);
++    assert!(let_go(&mut a, egui::pos2(1000.0, 500.0)).is_empty());
++    assert_eq!(attached(&a), ["brief.pdf"]);
++    assert_eq!(let_go(&mut a, on_folder), [("Projects".to_string(), both)]);
++    assert_eq!(attached(&a), ["brief.pdf"], "not attached as well");
++}
++
++/// A clipboard of files, kept between copying and pasting.
++#[derive(Clone, Default)]
++struct Files(Shared<Vec<PathBuf>>);
++
++impl crate::Services for Files {
++    stub_services!();
++    fn clipboard_files(&mut self) -> Vec<PathBuf> {
++        self.0.borrow().clone()
++    }
++    fn copy_files(&mut self, files: &[PathBuf]) -> Result<(), String> {
++        *self.0.borrow_mut() = files.to_vec();
++        Ok(())
++    }
++}
++
++/// Files copied in a file manager go into the folder open, or the one whose menu says Paste; a
++/// message copied is a file.
++#[test]
++fn files_are_copied_and_pasted_as_they_are_dragged() {
++    let (mut a, dir) = app("copy-paste-files");
++    let kept = Jobs::default();
++    a.backend = Box::new(kept.clone());
++    let clip = Files::default();
++    a.services = Box::new(clip.clone());
++    let ctx = egui::Context::default();
++    for _ in 0..3 {
++        frame(&ctx, &mut a, vec![]);
++    }
++    let filed = |kept: &Jobs| {
++        kept.take()
++            .into_iter()
++            .filter_map(|j| if let mailcraft_engine::model::Job::KeepFiles { folder, paths, .. } = j { Some((folder, paths)) } else { None })
++            .collect::<Vec<_>>()
++    };
++    let (pdf, folder) = (dir.join("brief.pdf"), dir.join("Belgeler"));
++    std::fs::write(&pdf, b"%PDF-1.4").unwrap();
++    std::fs::create_dir_all(&folder).unwrap();
++    let both = vec![pdf.to_string_lossy().into_owned(), folder.to_string_lossy().into_owned()];
++    keyed(&ctx, &mut a, &mut Board(vec![pdf.clone(), folder.clone()], None), vec![key_of(Key::V)]);
++    frame(&ctx, &mut a, vec![]);
++    assert_eq!(filed(&kept), [("INBOX".to_string(), both.clone())]);
++    *clip.0.borrow_mut() = vec![pdf, folder];
++    a.act(crate::Action::PasteInto("sample".into(), "Projects".into(), None));
++    frame(&ctx, &mut a, vec![]);
++    assert_eq!(filed(&kept), [("Projects".to_string(), both)]);
++    let key = a.session.list.first().unwrap().key.to_id();
++    a.run("list.select", json!({"key": key}));
++    frame(&ctx, &mut a, vec![Event::Copy]);
++    assert!(clip.0.borrow().first().is_some_and(|p| p.extension().is_some_and(|e| e == "eml") && p.is_file()));
++}
++
++/// The user's own files are in the folder pane under their mail folder, a folder of them as a
++/// folder: opened, copied, attached to a message, dragged to another folder, and deleted by Delete
++/// after a question, which never takes the mail selected.
++#[test]
++fn kept_files_are_in_the_folder_pane() {
++    let (mut a, dir) = app("kept-in-pane");
++    let clip = Files::default();
++    a.services = Box::new(clip.clone());
++    a.session.prefs.new_mail_window = false;
++    std::fs::create_dir_all(dir.join("Belgeler")).unwrap();
++    std::fs::write(dir.join("Belgeler/rapor.xlsx"), b"PK veri").unwrap();
++    std::fs::write(dir.join("plan.pdf"), b"%PDF-1.4").unwrap();
++    let paths: Vec<String> = ["Belgeler", "plan.pdf"].iter().map(|n| dir.join(n).to_string_lossy().into_owned()).collect();
++    let to = mailcraft_engine::store::KeptIn { account: "sample", folder: "Projects", within: None };
++    assert_eq!(a.session.store.as_ref().unwrap().keep_files(to, &paths), (2, vec![]));
++    let ctx = egui::Context::default();
++    ctx.enable_accesskit();
++    let size = egui::vec2(1280.0, 1400.0);
++    let at = |ctx: &egui::Context, a: &mut MailApp, name: &str| {
++        let nodes = (0..3).map(|_| named(ctx, a, size)).last().unwrap();
++        nodes.iter().find(|n| n.role == egui::accesskit::Role::TreeItem && n.name().is_some_and(|l| l.starts_with(name))).and_then(Named::centre)
++    };
++    let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, size);
++    let time = std::cell::Cell::new(100.0);
++    let step = |a: &mut MailApp, events: Vec<Event>| {
++        time.set(time.get() + 0.1);
++        let mut out = ctx.run_ui(RawInput { screen_rect: Some(screen), time: Some(time.get()), events, ..Default::default() }, |ui| a.ui(ui));
++        out.textures_delta.clear();
++    };
++    let press = |pos, pressed| Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: Modifiers::NONE };
++    let click = |a: &mut MailApp, pos: egui::Pos2| {
++        time.set(time.get() + 2.0);
++        step(a, vec![Event::PointerMoved(pos)]);
++        step(a, vec![press(pos, true)]);
++        step(a, vec![press(pos, false)]);
++        step(a, vec![]);
++    };
++    let drag = |a: &mut MailApp, from: egui::Pos2, to: egui::Pos2| {
++        time.set(time.get() + 2.0);
++        step(a, vec![Event::PointerMoved(from)]);
++        step(a, vec![press(from, true)]);
++        for n in 1..=5u8 {
++            step(a, vec![Event::PointerMoved(from.lerp(to, f32::from(n) / 5.0))]);
++        }
++        step(a, vec![press(to, false)]);
++        step(a, vec![]);
++    };
++    // Its folder closed, what's in it isn't there; a click opens it.
++    let folder = at(&ctx, &mut a, "Belgeler").expect("the folder of files");
++    assert!(at(&ctx, &mut a, "rapor.xlsx").is_none());
++    click(&mut a, folder);
++    let file = at(&ctx, &mut a, "rapor.xlsx").expect("the file in it");
++    // Copied by the key, as the file it is.
++    click(&mut a, file);
++    step(&mut a, vec![Event::Copy]);
++    let copied = clip.0.borrow().clone();
++    assert_eq!(std::fs::read(&copied[0]).unwrap(), b"PK veri");
++    assert_eq!(copied[0].file_name().unwrap(), "rapor.xlsx");
++    // Delete asks about the file, with a message selected beside it.
++    let mails = a.session.list.len();
++    let key = a.session.list.first().unwrap().key.to_id();
++    a.run("list.select", json!({"key": key}));
++    let plan = at(&ctx, &mut a, "plan.pdf").unwrap();
++    click(&mut a, plan);
++    step(&mut a, vec![key_plain(Key::Delete)]);
++    assert!(matches!(&a.ui.dialog, Some(Dialog::DeleteKept { name, .. }) if name == "plan.pdf"), "asked");
++    assert_eq!(a.session.list.len(), mails, "the mail stays");
++    a.ui.dialog = None;
++    step(&mut a, vec![]);
++    // Dragged into the folder of files, then with it to another mail folder.
++    let (plan, folder) = (at(&ctx, &mut a, "plan.pdf").unwrap(), at(&ctx, &mut a, "Belgeler").unwrap());
++    drag(&mut a, plan, folder);
++    let find = |a: &MailApp, n: &str| a.session.kept_files("sample").iter().find(|f| f.name == n).cloned().unwrap();
++    assert_eq!(find(&a, "plan.pdf").within, Some(find(&a, "Belgeler").id));
++    let (folder, archive) = (at(&ctx, &mut a, "Belgeler").unwrap(), at(&ctx, &mut a, "Archive").unwrap());
++    drag(&mut a, folder, archive);
++    assert!(a.session.kept_files("sample").iter().all(|f| f.folder == "Archive"), "{:?}", a.session.kept_files("sample"));
++    // Onto a message being written: a folder's files are attached.
++    a.run("mail.new", json!({}));
++    let folder = at(&ctx, &mut a, "Belgeler").unwrap();
++    drag(&mut a, folder, egui::pos2(1000.0, 700.0));
++    assert_eq!(attached(&a), ["plan.pdf", "rapor.xlsx"]);
++    // With a folder that's gone they're still there to see.
++    a.session.store.as_ref().unwrap().kept_follow_folder("sample", "Archive", "Gone", Some('/')).unwrap();
++    let id = find(&a, "plan.pdf").id;
++    a.act(crate::Action::Kept(crate::app::Kept { account: "sample".into(), id, what: crate::app::KeptDo::Delete }));
++    assert!(at(&ctx, &mut a, "Gone").is_some() && at(&ctx, &mut a, "Belgeler").is_some());
++    assert!(at(&ctx, &mut a, "plan.pdf").is_none(), "deleted");
++}
++
++fn key_plain(k: Key) -> Event {
++    key(k, Modifiers::NONE)
++}
++
++fn key_of(k: Key) -> Event {
++    key(k, Modifiers::COMMAND)
 +}
