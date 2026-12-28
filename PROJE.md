@@ -92,6 +92,7 @@ MailCraft Çeviri'yi kapat, `yedek/MailCraft.app`'i Uygulamalar'a geri taşı. �
 - Görevler de küçük takvime bırakılır (0.46.3): son tarih, başlangıç ve hatırlatma birlikte kayar (`task_moved`, `task.update` ile); büyük takvimde başka güne bırakılınca yerinde kalır.
 - Haftalık görünüm 13 gün (0.46.4): önceki cumadan sonraki çarşambaya (`WEEK_MARGIN`, `week_margin()`); takvimler yan yanayken 7 gün. Yazdırma ve boş saat arama yalnız asıl haftayı kullanır (`cal_days_proper()`).
 - Yeni etkinlik ve yeni görev pencereleri imleç başlıktayken açılır (0.46.5): `EventForm` ve `TaskForm` içinde `focus_title`, yalnız bir kez.
+- Kayda sağ tık menüsü (0.46.8, kullanıcı istedi): Düzenle, Şu tarihe taşı, Şu tarihe kopyala, Sil; bütün görünümlerde ve görevlerde (`panes/calendar/menu.rs`, pencereleri `dialogs/pim_dialogs/entry.rs`). Silme geri alınmadığı için sorar. Tekrarlayan kayıtta taşıma ve kopyalama yalnız o güne uygulanır, silmede tek gün ya da seri seçilir. Kopyaya kimse davet edilmez. Başkasının toplantısı taşınmaz; salt okunur takvimdeki kayıt yalnız açılır ve kopyalanır.
 - Sürümler: 0.46.2, 0.46.3, 0.46.4. 0.46.5 ayrıca yayımlanmadı, 0.46.6'nın içinde.
 
 ## Kaydırma (28 Aralık 2026, kullanıcı istedi)
@@ -108,7 +109,7 @@ MailCraft Çeviri'yi kapat, `yedek/MailCraft.app`'i Uygulamalar'a geri taşı. �
 
 ## Durum: rafta (28 Aralık 2026)
 
-- Son sürüm: v0.46.7 (Windows x64 ve ARM, Mac, Linux). Yalnız bir sorun çıkarsa ya da kullanıcı isterse dokunulur.
+- Son sürüm: v0.46.8 (Windows x64 ve ARM, Mac, Linux). Yalnız bir sorun çıkarsa ya da kullanıcı isterse dokunulur.
 - Denendi: 0.46.0'dan 0.46.1'e kendiliğinden güncelleme (Mac; Windows ARM, taşınabilir kopya), Windows'ta hazır ses kaydıyla dikte, Mac'te Hotmail girişi.
 - Denenmedi: Windows'ta gerçek mikrofonla dikte; `.msi` ve Linux paketlerinin kendiliğinden güncellenmesi; x64 Windows sürümü gerçek bilgisayarda.
 - Eklemelerimizin simgesi: `belge/resimler/simge.svg` (README ve belgede). Programın Hakkında sayfasında yok; sonraki sürüm çıkarsa eklenebilir.

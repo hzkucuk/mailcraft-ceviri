@@ -177,6 +177,10 @@ Mikrofonun altındaki gülen yüze basın ve listeden seçin. Emoji, imlecin old
 - Bir kaydı başka güne almak için tutup soldaki küçük takvimde o günün üstüne bırakın. Saati değişmez. Vazgeçmek için bırakmadan **Esc**'ye basın.
 - Başka bir aya taşıyacaksanız önce küçük takvimin okuyla o aya geçin.
 - Takvimde görünen bir görevi de böyle taşıyabilirsiniz: son tarihi bıraktığınız gün olur, başlangıcı ve hatırlatması da aynı gün sayısı kadar kayar. Görevler yalnız küçük takvime bırakılır.
+- Bir kayda ya da göreve sağ tıklayınca, onu açmadan şunları yapabilirsiniz:
+  - **Düzenle:** kaydın penceresini açar.
+  - **Şu tarihe taşı…** ve **Şu tarihe kopyala…:** tarihi yazın ya da yanındaki takvimden seçin. Saati değişmez. Kopyaladığınız toplantıya kimse davet edilmez.
+  - **Sil:** önce sorar, çünkü geri alınamaz. Tekrarlayan kayıtta yalnız o günü ya da bütün seriyi silebilirsiniz.
 
 Başkasının düzenlediği toplantılar sürüklenmez.
 

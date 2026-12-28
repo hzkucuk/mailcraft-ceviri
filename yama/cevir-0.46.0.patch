@@ -1,5 +1,5 @@
 diff --git a/Cargo.lock b/Cargo.lock
-index fab8a21..3f7e504 100644
+index fab8a21..ececedf 100644
 --- a/Cargo.lock
 +++ b/Cargo.lock
 @@ -4264,7 +4264,7 @@ dependencies = [
@@ -7,7 +7,7 @@ index fab8a21..3f7e504 100644
  [[package]]
  name = "mailcraft"
 -version = "0.46.0"
-+version = "0.46.7"
++version = "0.46.8"
  dependencies = [
   "arboard",
   "blake2 0.11.0",
@@ -16,7 +16,7 @@ index fab8a21..3f7e504 100644
  [[package]]
  name = "mailcraft-cli"
 -version = "0.46.0"
-+version = "0.46.7"
++version = "0.46.8"
  dependencies = [
   "chrono",
   "craft-control",
@@ -25,7 +25,7 @@ index fab8a21..3f7e504 100644
  [[package]]
  name = "mailcraft-engine"
 -version = "0.46.0"
-+version = "0.46.7"
++version = "0.46.8"
  dependencies = [
   "aes-gcm 0.11.1",
   "craft-plist",
@@ -34,7 +34,7 @@ index fab8a21..3f7e504 100644
  [[package]]
  name = "mailcraft-jmap"
 -version = "0.46.0"
-+version = "0.46.7"
++version = "0.46.8"
  dependencies = [
   "log",
   "mailcraft-mime",
@@ -43,7 +43,7 @@ index fab8a21..3f7e504 100644
  [[package]]
  name = "mailcraft-keys"
 -version = "0.46.0"
-+version = "0.46.7"
++version = "0.46.8"
  dependencies = [
   "core-foundation 0.10.1",
   "cryptoki",
@@ -52,7 +52,7 @@ index fab8a21..3f7e504 100644
  [[package]]
  name = "mailcraft-mapi"
 -version = "0.46.0"
-+version = "0.46.7"
++version = "0.46.8"
  dependencies = [
   "windows-registry 0.101.0",
   "winresource",
@@ -61,7 +61,7 @@ index fab8a21..3f7e504 100644
  [[package]]
  name = "mailcraft-mime"
 -version = "0.46.0"
-+version = "0.46.7"
++version = "0.46.8"
  dependencies = [
   "craft-odf",
   "craft-opc",
@@ -70,7 +70,7 @@ index fab8a21..3f7e504 100644
  [[package]]
  name = "mailcraft-model"
 -version = "0.46.0"
-+version = "0.46.7"
++version = "0.46.8"
  dependencies = [
   "chrono",
   "chrono-tz",
@@ -79,7 +79,7 @@ index fab8a21..3f7e504 100644
  [[package]]
  name = "mailcraft-net"
 -version = "0.46.0"
-+version = "0.46.7"
++version = "0.46.8"
  dependencies = [
   "blake2 0.11.0",
   "cfb",
@@ -88,7 +88,7 @@ index fab8a21..3f7e504 100644
  [[package]]
  name = "mailcraft-pgp"
 -version = "0.46.0"
-+version = "0.46.7"
++version = "0.46.8"
  dependencies = [
   "getrandom 0.4.4",
   "mailcraft-model",
@@ -97,7 +97,7 @@ index fab8a21..3f7e504 100644
  [[package]]
  name = "mailcraft-print"
 -version = "0.46.0"
-+version = "0.46.7"
++version = "0.46.8"
  dependencies = [
   "harfrust 0.16.2",
   "image",
@@ -106,7 +106,7 @@ index fab8a21..3f7e504 100644
  [[package]]
  name = "mailcraft-pst"
 -version = "0.46.0"
-+version = "0.46.7"
++version = "0.46.8"
  dependencies = [
   "craft-atomic",
   "log",
@@ -115,7 +115,7 @@ index fab8a21..3f7e504 100644
  [[package]]
  name = "mailcraft-smime"
 -version = "0.46.0"
-+version = "0.46.7"
++version = "0.46.8"
  dependencies = [
   "aes 0.9.4",
   "aes-gcm 0.11.1",
@@ -124,7 +124,7 @@ index fab8a21..3f7e504 100644
  [[package]]
  name = "mailcraft-store"
 -version = "0.46.0"
-+version = "0.46.7"
++version = "0.46.8"
  dependencies = [
   "craft-atomic",
   "dirs",
@@ -138,7 +138,7 @@ index fab8a21..3f7e504 100644
  [[package]]
  name = "mailcraft-ui-egui"
 -version = "0.46.0"
-+version = "0.46.7"
++version = "0.46.8"
  dependencies = [
   "accesskit_consumer",
   "craft-heif",
@@ -147,7 +147,7 @@ index fab8a21..3f7e504 100644
  [[package]]
  name = "mailcraft-web"
 -version = "0.46.0"
-+version = "0.46.7"
++version = "0.46.8"
  dependencies = [
   "eframe",
   "egui",
@@ -156,12 +156,12 @@ index fab8a21..3f7e504 100644
  [[package]]
  name = "xtask"
 -version = "0.46.0"
-+version = "0.46.7"
++version = "0.46.8"
  dependencies = [
   "icu_normalizer",
   "png",
 diff --git a/Cargo.toml b/Cargo.toml
-index 59ad97d..dac9c17 100644
+index 59ad97d..e0f0abf 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
 @@ -5,7 +5,7 @@ members = ["crates/*", "apps/*", "xtask"]
@@ -169,7 +169,7 @@ index 59ad97d..dac9c17 100644
  
  [workspace.package]
 -version = "0.46.0"
-+version = "0.46.7"
++version = "0.46.8"
  edition = "2024"
  license = "MIT OR Apache-2.0"
  rust-version = "1.98"
@@ -3049,10 +3049,18 @@ index 9d02986..604abd0 100644
              self.ui.dialog_for = None;
          }
 diff --git a/crates/ui-egui/src/dialogs.rs b/crates/ui-egui/src/dialogs.rs
-index 6adc90f..3d4f5c1 100644
+index 6adc90f..7b70e88 100644
 --- a/crates/ui-egui/src/dialogs.rs
 +++ b/crates/ui-egui/src/dialogs.rs
-@@ -187,6 +187,12 @@ pub enum Dialog {
+@@ -50,6 +50,7 @@ pub(crate) use person::PEOPLE_OFFERED;
+ pub use person::PersonForm;
+ #[cfg(test)]
+ pub(crate) use person::{PersonTab, lookup_id as person_lookup_id, search_id as person_search_id};
++pub use pim_dialogs::entry::DayForm;
+ pub use writing::SignatureForm;
+ pub use writing::*;
+ 
+@@ -187,6 +188,12 @@ pub enum Dialog {
          folder: String,
          name: String,
      },
@@ -3065,7 +3073,25 @@ index 6adc90f..3d4f5c1 100644
      /// Open someone else's calendar by their address (Outlook's Open Calendar).
      OpenSharedCalendar {
          email: String,
-@@ -428,6 +434,7 @@ fn body(ui: &mut Ui, d: &mut Dialog, s: &Session, pics: &mut crate::reading::Pic
+@@ -289,6 +296,17 @@ pub enum Dialog {
+         occurrence: i64,
+         summary: String,
+     },
++    /// The day a calendar entry is moved or copied to, from its right-click menu.
++    EntryDay(Box<DayForm>),
++    /// A calendar entry deleted from its right-click menu: gone for good, so asked first.
++    DeleteEntry {
++        account: String,
++        uid: String,
++        /// That occurrence of a series alone.
++        occurrence: Option<i64>,
++        task: bool,
++        name: String,
++    },
+     /// Forward or delegate a meeting the user is invited to (issues #234, #254): to whom.
+     PassMeeting(Box<crate::pim_dialogs::PassForm>),
+     /// Delete a meeting the user organizes (issue #235): the guests told, with a message, or not.
+@@ -428,6 +446,7 @@ fn body(ui: &mut Ui, d: &mut Dialog, s: &Session, pics: &mut crate::reading::Pic
          | Dialog::MoveFolder { .. }
          | Dialog::DeleteFolder { .. }
          | Dialog::FolderProperties { .. }
@@ -3073,6 +3099,14 @@ index 6adc90f..3d4f5c1 100644
          | Dialog::ConfirmEmpty { .. } => folders::draw(ui, d, s, t, acts),
          Dialog::NewCategory { .. } | Dialog::Categories => categories::draw(ui, d, s, t, acts),
          Dialog::Rules | Dialog::EditRule(..) | Dialog::SearchFolder(..) | Dialog::QuickStep(..) | Dialog::Toolbar(..) | Dialog::Keys(..) => {
+@@ -461,6 +480,7 @@ fn body(ui: &mut Ui, d: &mut Dialog, s: &Session, pics: &mut crate::reading::Pic
+         | Dialog::OpenRecurring { .. }
+         | Dialog::WaitingInvites(..)
+         | Dialog::Contact(..) => other::draw(ui, d, s, pics, t, acts),
++        Dialog::EntryDay(..) | Dialog::DeleteEntry { .. } => pim_dialogs::entry::draw(ui, d, s, t, acts),
+         Dialog::Person(f) => person::draw(ui, f, s, t, acts),
+     }
+ }
 diff --git a/crates/ui-egui/src/dialogs/folders.rs b/crates/ui-egui/src/dialogs/folders.rs
 index e4bf77d..4c1a87a 100644
 --- a/crates/ui-egui/src/dialogs/folders.rs
@@ -3096,22 +3130,31 @@ index e4bf77d..4c1a87a 100644
              ui.set_width(crate::sizes::DIALOG_S);
              title(ui, t, &tf!("Empty “{folder}”?", folder = name));
 diff --git a/crates/ui-egui/src/dialogs/kinds.rs b/crates/ui-egui/src/dialogs/kinds.rs
-index ce11259..6d39e7f 100644
+index ce11259..8894cda 100644
 --- a/crates/ui-egui/src/dialogs/kinds.rs
 +++ b/crates/ui-egui/src/dialogs/kinds.rs
-@@ -115,6 +115,7 @@ impl Dialog {
+@@ -115,6 +115,8 @@ impl Dialog {
                  Dialog::ConfirmDelete { .. }
                      | Dialog::ConfirmDeleteContact { .. }
                      | Dialog::ConfirmEmpty { .. }
 +                    | Dialog::DeleteKept { .. }
++                    | Dialog::DeleteEntry { .. }
                      | Dialog::DeleteFolder { .. }
                      | Dialog::RemoveAccount { .. }
                      | Dialog::StopImport { .. }
 diff --git a/crates/ui-egui/src/dialogs/pim_dialogs.rs b/crates/ui-egui/src/dialogs/pim_dialogs.rs
-index 9433d2e..4787e81 100644
+index 9433d2e..e373e8e 100644
 --- a/crates/ui-egui/src/dialogs/pim_dialogs.rs
 +++ b/crates/ui-egui/src/dialogs/pim_dialogs.rs
-@@ -107,6 +107,8 @@ pub struct EventForm {
+@@ -12,6 +12,7 @@ use crate::{Action, widgets};
+ 
+ mod contact;
+ mod date_pick;
++pub(crate) mod entry;
+ pub(crate) mod follow_up;
+ mod form;
+ mod guests;
+@@ -107,6 +108,8 @@ pub struct EventForm {
      /// (issue #279).
      pub calendar_was: Option<String>,
      pub summary: String,
@@ -3120,7 +3163,7 @@ index 9433d2e..4787e81 100644
      pub location: String,
      pub description: String,
      /// Local `YYYY-MM-DD`, and times as typed (shown on the clock File › Options sets).
-@@ -233,6 +235,7 @@ impl EventForm {
+@@ -233,6 +236,7 @@ impl EventForm {
          // colleague's listed first), as an event made without the form goes to.
          let default = s.pim.get(&current).and_then(|p| p.default_calendar()).map(|c| c.id.clone());
          EventForm {
@@ -3128,7 +3171,7 @@ index 9433d2e..4787e81 100644
              calendar: calendars
                  .iter()
                  .position(|c| c.0 == current && default.as_ref() == Some(&c.1))
-@@ -606,7 +609,10 @@ pub fn event(ui: &mut Ui, f: &mut EventForm, s: &Session, t: &Tokens, acts: &mut
+@@ -606,7 +610,10 @@ pub fn event(ui: &mut Ui, f: &mut EventForm, s: &Session, t: &Tokens, acts: &mut
  /// end's day too when it ends on another; an all-day one's first and last days), and how it
  /// repeats.
  fn when_rows(ui: &mut Ui, t: &Tokens, f: &mut EventForm) {
@@ -3140,6 +3183,164 @@ index 9433d2e..4787e81 100644
      let start_before = typed_moment(&f.date, &f.start, f.all_day);
      // Its end's day once it ends on another, or doesn't end after it starts (an end typed
      // before the start: its day is what's wrong, or what's meant).
+diff --git a/crates/ui-egui/src/dialogs/pim_dialogs/entry.rs b/crates/ui-egui/src/dialogs/pim_dialogs/entry.rs
+new file mode 100644
+index 0000000..daa731a
+--- /dev/null
++++ b/crates/ui-egui/src/dialogs/pim_dialogs/entry.rs
+@@ -0,0 +1,92 @@
++//! What a calendar entry's right-click menu asks: the day it's moved or copied to, and whether
++//! it's deleted.
++
++use super::*;
++use crate::Dialog;
++use crate::dialogs::{buttons, danger_buttons, field_error, title};
++use crate::panes::calendar::{entry_day, move_to_day};
++use mailcraft_engine::AgendaItem;
++
++mod copied;
++
++/// The day an entry of the calendar is moved to, or (`copy`) copied to.
++#[derive(Clone, Debug)]
++pub struct DayForm {
++    pub item: AgendaItem,
++    pub copy: bool,
++    /// The day, as the date box keeps it (`YYYY-MM-DD`).
++    pub date: String,
++    pub order: dates::DateOrder,
++}
++
++impl DayForm {
++    /// Asked with the day it's on filled in.
++    pub fn dialog(s: &Session, item: &AgendaItem, copy: bool) -> Dialog {
++        let date = dates::day_string(entry_day(s, item));
++        Dialog::EntryDay(Box::new(DayForm { item: item.clone(), copy, date, order: s.clock.style.order }))
++    }
++
++    /// What's done with day `to` chosen.
++    fn act(&self, s: &Session, to: i64) -> Option<Action> {
++        if !self.copy {
++            return move_to_day(s, &self.item, to);
++        }
++        let days = to.saturating_sub(entry_day(s, &self.item));
++        if self.item.task {
++            return TaskForm::copied(s, &self.item.uid, days).map(|p| Action::Run("task.create", p));
++        }
++        EventForm::copied(s, &self.item, days).map(|p| Action::Run("event.create", p))
++    }
++}
++
++pub(crate) fn draw(ui: &mut Ui, d: &mut Dialog, s: &Session, t: &Tokens, acts: &mut Vec<Action>) -> bool {
++    match d {
++        Dialog::EntryDay(f) => {
++            ui.set_width(crate::sizes::DIALOG_S);
++            let asked = if f.copy { tl!("Copy to a date…") } else { tl!("Move to a date…") };
++            title(ui, t, asked.trim_end_matches('…'));
++            ui.add(egui::Label::new(RichText::new(f.item.summary.as_str()).color(t.dim)).truncate());
++            ui.add_space(crate::sizes::GAP_S);
++            ui.horizontal(|ui| {
++                date_field(ui, t, "entry-day", &mut f.date, f.order, None);
++            });
++            let to = pattern_day(&f.date);
++            if to.is_none() && !f.date.trim().is_empty() {
++                field_error(ui, t, tl!("That's not a date."));
++            }
++            // Moved to the day it's on, nothing would happen; a copy may be on the same day.
++            let ready = to.is_some_and(|d| f.copy || d != entry_day(s, &f.item));
++            let (ok, cancel) = buttons(ui, t, if f.copy { "Copy" } else { "Move" }, ready);
++            if let Some(to) = to.filter(|_| ok && ready) {
++                acts.extend(f.act(s, to));
++                return false;
++            }
++            !cancel
++        }
++        Dialog::DeleteEntry { account, uid, occurrence, task, name } => {
++            ui.set_width(crate::sizes::DIALOG_S);
++            title(ui, t, &tf!("Delete “{name}”?", name = name));
++            // One day of a series, or all of it: said, as the two are a line apart in the menu.
++            if occurrence.is_some() {
++                ui.label(RichText::new(tl!("This occurrence")).color(t.text));
++            }
++            ui.label(RichText::new(tl!("Deleted for good: it can't be undone")).color(t.dim));
++            let (ok, cancel) = danger_buttons(ui, t, "Delete", true);
++            if ok {
++                acts.push(if *task {
++                    Action::Run("task.delete", json!({"uid": uid}))
++                } else {
++                    let mut p = json!({"account": account, "uid": uid});
++                    if let Some(at) = occurrence {
++                        p["occurrence"] = json!(at);
++                    }
++                    Action::Run("event.delete", p)
++                });
++                return false;
++            }
++            !cancel
++        }
++        // Every other kind is shown by its own group (`body`).
++        _ => true,
++    }
++}
+diff --git a/crates/ui-egui/src/dialogs/pim_dialogs/entry/copied.rs b/crates/ui-egui/src/dialogs/pim_dialogs/entry/copied.rs
+new file mode 100644
+index 0000000..f84b32b
+--- /dev/null
++++ b/crates/ui-egui/src/dialogs/pim_dialogs/entry/copied.rs
+@@ -0,0 +1,54 @@
++//! An event or a task copied to another day: a new one like it, as its form would make it.
++
++use super::*;
++
++/// The day typed as `date`, `days` later; what isn't a day stays as it is.
++fn later(date: &str, days: i64) -> String {
++    pattern::form_day(date).map_or_else(|| date.to_string(), |d| dates::day_string(d.saturating_add(days)))
++}
++
++impl EventForm {
++    /// What makes a copy of `it`, `days` later: one event at its own time, not a series, inviting
++    /// no one (a copy of a meeting is the user's own note of it, and mails nobody). In the same
++    /// calendar, or the default one where that's only to read.
++    pub(crate) fn copied(s: &Session, it: &mailcraft_engine::AgendaItem, days: i64) -> Option<Value> {
++        let account = Some(it.account.as_str()).filter(|a| !a.is_empty());
++        let mut f = if it.recurring {
++            EventForm::open_occurrence(s, account, &it.uid, it.occurrence)?
++        } else {
++            EventForm::open(s, account, &it.uid, it.occurrence)?
++        };
++        if f.read_only {
++            f.calendar = EventForm::new(s, None).calendar;
++        }
++        f.uid = None;
++        f.occurrence = None;
++        f.this_occurrence = false;
++        f.recurring = false;
++        f.repeat = Repeat::default();
++        f.pattern = None;
++        f.guests.clear();
++        f.date = later(&f.date, days);
++        f.end_date = later(&f.end_date, days);
++        Some(f.params())
++    }
++}
++
++impl TaskForm {
++    /// What makes a copy of the task `uid`, due `days` later and still to do, the day it starts
++    /// and its reminder as much later.
++    pub(crate) fn copied(s: &Session, uid: &str, days: i64) -> Option<Value> {
++        let mut f = TaskForm::open(s, uid)?;
++        f.uid = None;
++        // Said, so that it's made in the list the task is in.
++        f.was_in.clear();
++        f.start = later(&f.start, days);
++        f.due = later(&f.due, days);
++        f.reminder_date = later(&f.reminder_date, days);
++        if f.done {
++            f.status = mailcraft_engine::model::pim::TaskStatus::default();
++            f.percent = 0;
++        }
++        Some(f.params())
++    }
++}
 diff --git a/crates/ui-egui/src/dialogs/pim_dialogs/form.rs b/crates/ui-egui/src/dialogs/pim_dialogs/form.rs
 index f4fc371..8915138 100644
 --- a/crates/ui-egui/src/dialogs/pim_dialogs/form.rs
@@ -3198,7 +3399,7 @@ index 02a4197..270db50 100644
          date_pick::date_field(ui, t, "task-start", &mut f.start, f.dates, Some(tl!("None")));
          time_kept(ui, t, &f.start, &f.start_time);
 diff --git a/crates/ui-egui/src/i18n/ar.tsv b/crates/ui-egui/src/i18n/ar.tsv
-index cfa3ccf..ef4e8c7 100644
+index cfa3ccf..4deb2e7 100644
 --- a/crates/ui-egui/src/i18n/ar.tsv
 +++ b/crates/ui-egui/src/i18n/ar.tsv
 @@ -522,6 +522,7 @@ letter	Sun	ح
@@ -3209,7 +3410,7 @@ index cfa3ccf..ef4e8c7 100644
  	Your answer:	ردك:
  	{from} {month_from} – {to} {month} {year}	{from} {month_from} – {to} {month} {year}
  	{from} – {to} {month} {year}	{from} – {to} {month} {year}
-@@ -2892,3 +2893,27 @@ count	occurrences	مرات
+@@ -2892,3 +2893,29 @@ count	occurrences	مرات
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	جلب بريده مفتاحًا آخر غير الذي استوردته، {fingerprint}: لا يُستخدم إلا بعد أن تؤكده.
  	Checking OpenPGP keys	جارٍ فحص مفاتيح OpenPGP
  	Importing your OpenPGP key	جارٍ استيراد مفتاح OpenPGP الخاص بك
@@ -3237,8 +3438,10 @@ index cfa3ccf..ef4e8c7 100644
 +	Emoji	رموز تعبيرية
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	هذا MailCraft Çeviri، وليس إصدارًا رسميًا من MailCraft: إنه MailCraft من Zinadin Zidan والمساهمين في MailCraft، مع إضافة الترجمة والإملاء والرموز التعبيرية. يُرجى الإبلاغ عن مشكلات هذه النسخة في صفحتها الخاصة.
 +	This copy's page	صفحة MailCraft Çeviri
++	Move to a date…	نقل إلى تاريخ…
++	Copy to a date…	نسخ إلى تاريخ…
 diff --git a/crates/ui-egui/src/i18n/de.tsv b/crates/ui-egui/src/i18n/de.tsv
-index a3aecb8..c10dc5e 100644
+index a3aecb8..7a9dc4b 100644
 --- a/crates/ui-egui/src/i18n/de.tsv
 +++ b/crates/ui-egui/src/i18n/de.tsv
 @@ -514,6 +514,7 @@
@@ -3249,7 +3452,7 @@ index a3aecb8..c10dc5e 100644
  	Your answer:	Ihre Antwort:
  	{from} {month_from} – {to} {month} {year}	{from}. {month_from} – {to}. {month} {year}
  	{from} – {to} {month} {year}	{from}.–{to}. {month} {year}
-@@ -2888,3 +2889,27 @@ count	occurrences	Terminen
+@@ -2888,3 +2889,29 @@ count	occurrences	Terminen
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	Seine Mail brachte einen anderen Schlüssel als den, den Sie importiert haben, {fingerprint}: Er wird erst verwendet, wenn Sie ihn bestätigen.
  	Checking OpenPGP keys	OpenPGP-Schlüssel werden geprüft
  	Importing your OpenPGP key	Ihr OpenPGP-Schlüssel wird importiert
@@ -3277,8 +3480,10 @@ index a3aecb8..c10dc5e 100644
 +	Emoji	Emoji
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Das ist MailCraft Çeviri, keine offizielle MailCraft-Version: MailCraft von Zinadin Zidan und den MailCraft-Mitwirkenden, ergänzt um Übersetzung, Diktat und Emojis. Bitte melden Sie Probleme mit dieser Kopie auf ihrer eigenen Seite.
 +	This copy's page	Seite von MailCraft Çeviri
++	Move to a date…	Auf ein Datum verschieben…
++	Copy to a date…	Auf ein Datum kopieren…
 diff --git a/crates/ui-egui/src/i18n/es.tsv b/crates/ui-egui/src/i18n/es.tsv
-index 8715679..b82fb17 100644
+index 8715679..7d04ad8 100644
 --- a/crates/ui-egui/src/i18n/es.tsv
 +++ b/crates/ui-egui/src/i18n/es.tsv
 @@ -514,6 +514,7 @@
@@ -3289,7 +3494,7 @@ index 8715679..b82fb17 100644
  	Your answer:	Tu respuesta:
  	{from} {month_from} – {to} {month} {year}	{from} de {month_from} – {to} de {month} de {year}
  	{from} – {to} {month} {year}	{from}–{to} de {month} de {year}
-@@ -2888,3 +2889,27 @@ count	occurrences	repeticiones
+@@ -2888,3 +2889,29 @@ count	occurrences	repeticiones
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	Su correo trajo otra clave distinta de la que importó, {fingerprint}: solo se usa cuando la confirme.
  	Checking OpenPGP keys	Comprobando claves OpenPGP
  	Importing your OpenPGP key	Importando su clave OpenPGP
@@ -3317,8 +3522,10 @@ index 8715679..b82fb17 100644
 +	Emoji	Emoji
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Esto es MailCraft Çeviri, no una versión oficial de MailCraft: MailCraft, de Zinadin Zidan y los colaboradores de MailCraft, con traducción, dictado y emojis añadidos. Informe de los problemas de esta copia en su propia página.
 +	This copy's page	Página de MailCraft Çeviri
++	Move to a date…	Mover a una fecha…
++	Copy to a date…	Copiar a una fecha…
 diff --git a/crates/ui-egui/src/i18n/fr.tsv b/crates/ui-egui/src/i18n/fr.tsv
-index a4616ea..1a667ad 100644
+index a4616ea..8c32224 100644
 --- a/crates/ui-egui/src/i18n/fr.tsv
 +++ b/crates/ui-egui/src/i18n/fr.tsv
 @@ -514,6 +514,7 @@
@@ -3329,7 +3536,7 @@ index a4616ea..1a667ad 100644
  	Your answer:	Votre réponse :
  	{from} {month_from} – {to} {month} {year}	{from} {month_from} – {to} {month} {year}
  	{from} – {to} {month} {year}	{from} – {to} {month} {year}
-@@ -2888,3 +2889,27 @@ count	occurrences	occurrences
+@@ -2888,3 +2889,29 @@ count	occurrences	occurrences
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	Son courrier a apporté une autre clé que celle que vous avez importée, {fingerprint} : elle n'est utilisée qu'une fois que vous la confirmez.
  	Checking OpenPGP keys	Vérification des clés OpenPGP
  	Importing your OpenPGP key	Importation de votre clé OpenPGP
@@ -3357,8 +3564,10 @@ index a4616ea..1a667ad 100644
 +	Emoji	Emoji
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Ceci est MailCraft Çeviri, et non une version officielle de MailCraft : MailCraft, de Zinadin Zidan et des contributeurs de MailCraft, avec la traduction, la dictée et les emojis en plus. Signalez les problèmes de cette copie sur sa propre page.
 +	This copy's page	Page de MailCraft Çeviri
++	Move to a date…	Déplacer vers une date…
++	Copy to a date…	Copier vers une date…
 diff --git a/crates/ui-egui/src/i18n/he.tsv b/crates/ui-egui/src/i18n/he.tsv
-index 52dd92c..825b6b2 100644
+index 52dd92c..aa9e0a8 100644
 --- a/crates/ui-egui/src/i18n/he.tsv
 +++ b/crates/ui-egui/src/i18n/he.tsv
 @@ -513,6 +513,7 @@
@@ -3369,7 +3578,7 @@ index 52dd92c..825b6b2 100644
  	Your answer:	התשובה שלך:
  	{from} {month_from} – {to} {month} {year}	{from} {month_from} – {to} {month} {year}
  	{from} – {to} {month} {year}	{from} – {to} {month} {year}
-@@ -2883,3 +2884,27 @@ count	occurrences	פעמים
+@@ -2883,3 +2884,29 @@ count	occurrences	פעמים
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	הדואר שלהם הביא מפתח אחר מזה שייבאתם, {fingerprint}: הוא ישמש רק אחרי שתאשרו אותו.
  	Checking OpenPGP keys	בודק מפתחות OpenPGP
  	Importing your OpenPGP key	מייבא את מפתח ה-OpenPGP שלך
@@ -3397,8 +3606,10 @@ index 52dd92c..825b6b2 100644
 +	Emoji	אמוג'י
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	זהו MailCraft Çeviri, ולא גרסה רשמית של MailCraft: ‏MailCraft מאת Zinadin Zidan ותורמי MailCraft, בתוספת תרגום, הכתבה ואמוג'י. נא לדווח על בעיות בעותק הזה בדף שלו.
 +	This copy's page	הדף של MailCraft Çeviri
++	Move to a date…	העבר לתאריך…
++	Copy to a date…	העתק לתאריך…
 diff --git a/crates/ui-egui/src/i18n/hu.tsv b/crates/ui-egui/src/i18n/hu.tsv
-index af6ab7d..b23945c 100644
+index af6ab7d..8ae6321 100644
 --- a/crates/ui-egui/src/i18n/hu.tsv
 +++ b/crates/ui-egui/src/i18n/hu.tsv
 @@ -514,6 +514,7 @@
@@ -3409,7 +3620,7 @@ index af6ab7d..b23945c 100644
  	Your answer:	Válaszod:
  	{from} {month_from} – {to} {month} {year}	{year}. {month_from} {from}. – {month} {to}.
  	{from} – {to} {month} {year}	{year}. {month} {from}–{to}.
-@@ -2888,3 +2889,27 @@ count	occurrences	előfordulás
+@@ -2888,3 +2889,29 @@ count	occurrences	előfordulás
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	A levele más kulcsot hozott, mint amit importált, {fingerprint}: csak akkor használja, ha megerősíti.
  	Checking OpenPGP keys	OpenPGP-kulcsok ellenőrzése
  	Importing your OpenPGP key	Az OpenPGP-kulcs importálása
@@ -3437,8 +3648,10 @@ index af6ab7d..b23945c 100644
 +	Emoji	Emoji
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Ez a MailCraft Çeviri, nem hivatalos MailCraft-kiadás: Zinadin Zidan és a MailCraft közreműködőinek MailCraftja, fordítással, diktálással és emojikkal kiegészítve. A példány hibáit a saját oldalán jelentse.
 +	This copy's page	A MailCraft Çeviri oldala
++	Move to a date…	Áthelyezés dátumra…
++	Copy to a date…	Másolás dátumra…
 diff --git a/crates/ui-egui/src/i18n/it.tsv b/crates/ui-egui/src/i18n/it.tsv
-index c389abe..c537cd7 100644
+index c389abe..a0824d1 100644
 --- a/crates/ui-egui/src/i18n/it.tsv
 +++ b/crates/ui-egui/src/i18n/it.tsv
 @@ -513,6 +513,7 @@
@@ -3449,7 +3662,7 @@ index c389abe..c537cd7 100644
  	Your answer:	La tua risposta:
  	{from} {month_from} – {to} {month} {year}	{from} {month_from} – {to} {month} {year}
  	{from} – {to} {month} {year}	{from}–{to} {month} {year}
-@@ -2887,3 +2888,27 @@ count	occurrences	ripetizioni
+@@ -2887,3 +2888,29 @@ count	occurrences	ripetizioni
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	La sua posta ha portato una chiave diversa da quella che hai importato, {fingerprint}: viene usata solo quando la confermi.
  	Checking OpenPGP keys	Verifica delle chiavi OpenPGP
  	Importing your OpenPGP key	Importazione della tua chiave OpenPGP
@@ -3477,8 +3690,10 @@ index c389abe..c537cd7 100644
 +	Emoji	Emoji
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Questo è MailCraft Çeviri, non una versione ufficiale di MailCraft: MailCraft di Zinadin Zidan e dei collaboratori di MailCraft, con l'aggiunta di traduzione, dettatura ed emoji. Segnala i problemi di questa copia sulla sua pagina.
 +	This copy's page	Pagina di MailCraft Çeviri
++	Move to a date…	Sposta a una data…
++	Copy to a date…	Copia a una data…
 diff --git a/crates/ui-egui/src/i18n/ja.tsv b/crates/ui-egui/src/i18n/ja.tsv
-index 2b59af8..ca1a26a 100644
+index 2b59af8..64fc9c6 100644
 --- a/crates/ui-egui/src/i18n/ja.tsv
 +++ b/crates/ui-egui/src/i18n/ja.tsv
 @@ -513,6 +513,7 @@
@@ -3489,7 +3704,7 @@ index 2b59af8..ca1a26a 100644
  	Your answer:	回答:
  	{from} {month_from} – {to} {month} {year}	{year}年{month_from}{from}日～{month}{to}日
  	{from} – {to} {month} {year}	{year}年{month}{from}日～{to}日
-@@ -2884,3 +2885,27 @@ count	occurrences	回
+@@ -2884,3 +2885,29 @@ count	occurrences	回
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	このメールは、インポート済みの鍵とは別の鍵 {fingerprint} を届けました。確認するまで使われません。
  	Checking OpenPGP keys	OpenPGP 鍵を確認しています
  	Importing your OpenPGP key	OpenPGP 鍵をインポートしています
@@ -3517,8 +3732,10 @@ index 2b59af8..ca1a26a 100644
 +	Emoji	絵文字
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	これは MailCraft Çeviri で、MailCraft の公式リリースではありません。Zinadin Zidan と MailCraft の貢献者による MailCraft に、翻訳、音声入力、絵文字を追加したものです。このコピーの問題は専用ページで報告してください。
 +	This copy's page	MailCraft Çeviri のページ
++	Move to a date…	指定の日付に移動…
++	Copy to a date…	指定の日付にコピー…
 diff --git a/crates/ui-egui/src/i18n/ko.tsv b/crates/ui-egui/src/i18n/ko.tsv
-index 30f2e56..ee0f44c 100644
+index 30f2e56..27beb36 100644
 --- a/crates/ui-egui/src/i18n/ko.tsv
 +++ b/crates/ui-egui/src/i18n/ko.tsv
 @@ -513,6 +513,7 @@
@@ -3529,7 +3746,7 @@ index 30f2e56..ee0f44c 100644
  	Your answer:	응답:
  	{from} {month_from} – {to} {month} {year}	{year}년 {month_from} {from}일 – {month} {to}일
  	{from} – {to} {month} {year}	{year}년 {month} {from}일 – {to}일
-@@ -2887,3 +2888,27 @@ count	occurrences	회
+@@ -2887,3 +2888,29 @@ count	occurrences	회
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	메일에 가져온 키와 다른 키 {fingerprint}가 함께 왔습니다. 확인해야만 사용됩니다.
  	Checking OpenPGP keys	OpenPGP 키 확인 중
  	Importing your OpenPGP key	OpenPGP 키 가져오는 중
@@ -3557,8 +3774,10 @@ index 30f2e56..ee0f44c 100644
 +	Emoji	이모지
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	이 프로그램은 MailCraft Çeviri이며 MailCraft의 공식 릴리스가 아닙니다. Zinadin Zidan과 MailCraft 기여자들이 만든 MailCraft에 번역, 받아쓰기, 이모지를 추가한 것입니다. 이 사본의 문제는 전용 페이지에 알려 주세요.
 +	This copy's page	MailCraft Çeviri 페이지
++	Move to a date…	날짜로 옮기기…
++	Copy to a date…	날짜로 복사…
 diff --git a/crates/ui-egui/src/i18n/nl.tsv b/crates/ui-egui/src/i18n/nl.tsv
-index ac48ebd..c6ef9fa 100644
+index ac48ebd..95a763c 100644
 --- a/crates/ui-egui/src/i18n/nl.tsv
 +++ b/crates/ui-egui/src/i18n/nl.tsv
 @@ -513,6 +513,7 @@
@@ -3569,7 +3788,7 @@ index ac48ebd..c6ef9fa 100644
  	Your answer:	Je antwoord:
  	{from} {month_from} – {to} {month} {year}	{from} {month_from} – {to} {month} {year}
  	{from} – {to} {month} {year}	{from} – {to} {month} {year}
-@@ -2883,3 +2884,27 @@ count	occurrences	keer
+@@ -2883,3 +2884,29 @@ count	occurrences	keer
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	Hun mail bracht een andere sleutel dan die je hebt geïmporteerd, {fingerprint}: die wordt pas gebruikt als je hem bevestigt.
  	Checking OpenPGP keys	OpenPGP-sleutels controleren
  	Importing your OpenPGP key	Je OpenPGP-sleutel importeren
@@ -3597,8 +3816,10 @@ index ac48ebd..c6ef9fa 100644
 +	Emoji	Emoji
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Dit is MailCraft Çeviri, geen officiële MailCraft-versie: MailCraft van Zinadin Zidan en de MailCraft-bijdragers, met vertalen, dicteren en emoji toegevoegd. Meld problemen met dit exemplaar op de eigen pagina ervan.
 +	This copy's page	Pagina van MailCraft Çeviri
++	Move to a date…	Verplaatsen naar een datum…
++	Copy to a date…	Kopiëren naar een datum…
 diff --git a/crates/ui-egui/src/i18n/pl.tsv b/crates/ui-egui/src/i18n/pl.tsv
-index 624a427..cb5ac92 100644
+index 624a427..fa2a282 100644
 --- a/crates/ui-egui/src/i18n/pl.tsv
 +++ b/crates/ui-egui/src/i18n/pl.tsv
 @@ -513,6 +513,7 @@
@@ -3609,7 +3830,7 @@ index 624a427..cb5ac92 100644
  	Your answer:	Twoja odpowiedź:
  	{from} {month_from} – {to} {month} {year}	{from} {month_from} – {to} {month} {year}
  	{from} – {to} {month} {year}	{from}–{to} {month} {year}
-@@ -2901,3 +2902,27 @@ count	occurrences	wystąpieniach
+@@ -2901,3 +2902,29 @@ count	occurrences	wystąpieniach
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	Ich poczta przyniosła inny klucz niż ten, który zaimportowano, {fingerprint}: zostanie użyty dopiero po potwierdzeniu.
  	Checking OpenPGP keys	Sprawdzanie kluczy OpenPGP
  	Importing your OpenPGP key	Importowanie Twojego klucza OpenPGP
@@ -3637,8 +3858,10 @@ index 624a427..cb5ac92 100644
 +	Emoji	Emoji
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	To jest MailCraft Çeviri, a nie oficjalne wydanie MailCraft: MailCraft autorstwa Zinadina Zidana i współtwórców MailCraft, z dodanym tłumaczeniem, dyktowaniem i emoji. Problemy z tą kopią zgłaszaj na jej własnej stronie.
 +	This copy's page	Strona MailCraft Çeviri
++	Move to a date…	Przenieś na datę…
++	Copy to a date…	Kopiuj na datę…
 diff --git a/crates/ui-egui/src/i18n/pt-br.tsv b/crates/ui-egui/src/i18n/pt-br.tsv
-index 360711d..0968212 100644
+index 360711d..7b76187 100644
 --- a/crates/ui-egui/src/i18n/pt-br.tsv
 +++ b/crates/ui-egui/src/i18n/pt-br.tsv
 @@ -514,6 +514,7 @@
@@ -3649,7 +3872,7 @@ index 360711d..0968212 100644
  	Your answer:	Sua resposta:
  	{from} {month_from} – {to} {month} {year}	{from} de {month_from} – {to} de {month} de {year}
  	{from} – {to} {month} {year}	{from}–{to} de {month} de {year}
-@@ -2888,3 +2889,27 @@ count	occurrences	ocorrências
+@@ -2888,3 +2889,29 @@ count	occurrences	ocorrências
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	O e-mail trouxe outra chave que não a que você importou, {fingerprint}: ela só é usada depois que você a confirmar.
  	Checking OpenPGP keys	Verificando chaves OpenPGP
  	Importing your OpenPGP key	Importando sua chave OpenPGP
@@ -3677,8 +3900,10 @@ index 360711d..0968212 100644
 +	Emoji	Emoji
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Este é o MailCraft Çeviri, não uma versão oficial do MailCraft: o MailCraft de Zinadin Zidan e dos colaboradores do MailCraft, com tradução, ditado e emojis adicionados. Relate problemas desta cópia na página dela.
 +	This copy's page	Página do MailCraft Çeviri
++	Move to a date…	Mover para uma data…
++	Copy to a date…	Copiar para uma data…
 diff --git a/crates/ui-egui/src/i18n/ro.tsv b/crates/ui-egui/src/i18n/ro.tsv
-index eefec96..47f4a45 100644
+index eefec96..caee898 100644
 --- a/crates/ui-egui/src/i18n/ro.tsv
 +++ b/crates/ui-egui/src/i18n/ro.tsv
 @@ -512,6 +512,7 @@
@@ -3689,7 +3914,7 @@ index eefec96..47f4a45 100644
  	Your answer:	Răspunsul tău:
  	{from} {month_from} – {to} {month} {year}	{from} {month_from} – {to} {month} {year}
  	{from} – {to} {month} {year}	{from}–{to} {month} {year}
-@@ -2887,3 +2888,27 @@ count	occurrences	apariții
+@@ -2887,3 +2888,29 @@ count	occurrences	apariții
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	Mesajele lor au adus o altă cheie decât cea pe care ați importat-o, {fingerprint}: este folosită doar după ce o confirmați.
  	Checking OpenPGP keys	Se verifică cheile OpenPGP
  	Importing your OpenPGP key	Se importă cheia dvs. OpenPGP
@@ -3717,8 +3942,10 @@ index eefec96..47f4a45 100644
 +	Emoji	Emoji
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Acesta este MailCraft Çeviri, nu o versiune oficială MailCraft: MailCraft de Zinadin Zidan și colaboratorii MailCraft, cu traducere, dictare și emoji adăugate. Raportați problemele acestei copii pe pagina ei.
 +	This copy's page	Pagina MailCraft Çeviri
++	Move to a date…	Mută la o dată…
++	Copy to a date…	Copiază la o dată…
 diff --git a/crates/ui-egui/src/i18n/ru.tsv b/crates/ui-egui/src/i18n/ru.tsv
-index 95fb2f5..36ed51c 100644
+index 95fb2f5..40d4aa4 100644
 --- a/crates/ui-egui/src/i18n/ru.tsv
 +++ b/crates/ui-egui/src/i18n/ru.tsv
 @@ -513,6 +513,7 @@
@@ -3729,7 +3956,7 @@ index 95fb2f5..36ed51c 100644
  	Your answer:	Ваш ответ:
  	{from} {month_from} – {to} {month} {year}	{from} {month_from} – {to} {month} {year}
  	{from} – {to} {month} {year}	{from}–{to} {month} {year}
-@@ -2901,3 +2902,27 @@ count	occurrences	повторений
+@@ -2901,3 +2902,29 @@ count	occurrences	повторений
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	Его письма принесли другой ключ, не тот, что вы импортировали: {fingerprint}. Он будет использоваться только после подтверждения.
  	Checking OpenPGP keys	Проверка ключей OpenPGP
  	Importing your OpenPGP key	Импорт вашего ключа OpenPGP
@@ -3757,8 +3984,10 @@ index 95fb2f5..36ed51c 100644
 +	Emoji	Эмодзи
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Это MailCraft Çeviri, а не официальный выпуск MailCraft: MailCraft от Zinadin Zidan и участников проекта MailCraft с добавленными переводом, диктовкой и эмодзи. О проблемах этой копии сообщайте на её собственной странице.
 +	This copy's page	Страница MailCraft Çeviri
++	Move to a date…	Перенести на дату…
++	Copy to a date…	Копировать на дату…
 diff --git a/crates/ui-egui/src/i18n/sk.tsv b/crates/ui-egui/src/i18n/sk.tsv
-index 6416391..5fde1da 100644
+index 6416391..306535a 100644
 --- a/crates/ui-egui/src/i18n/sk.tsv
 +++ b/crates/ui-egui/src/i18n/sk.tsv
 @@ -514,6 +514,7 @@
@@ -3769,7 +3998,7 @@ index 6416391..5fde1da 100644
  	Your answer:	Vaša odpoveď:
  	{from} {month_from} – {to} {month} {year}	{from}. {month_from} – {to}. {month} {year}
  	{from} – {to} {month} {year}	{from}. – {to}. {month} {year}
-@@ -2902,3 +2903,27 @@ count	occurrences	opakovaní
+@@ -2902,3 +2903,29 @@ count	occurrences	opakovaní
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	Ich pošta priniesla iný kľúč než ten, ktorý ste importovali, {fingerprint}: použije sa, až keď ho potvrdíte.
  	Checking OpenPGP keys	Kontrolujú sa kľúče OpenPGP
  	Importing your OpenPGP key	Importuje sa váš kľúč OpenPGP
@@ -3797,8 +4026,10 @@ index 6416391..5fde1da 100644
 +	Emoji	Emoji
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Toto je MailCraft Çeviri, nie oficiálne vydanie MailCraft: MailCraft od Zinadina Zidana a prispievateľov MailCraft s pridaným prekladom, diktovaním a emoji. Problémy s touto kópiou nahláste na jej vlastnej stránke.
 +	This copy's page	Stránka MailCraft Çeviri
++	Move to a date…	Presunúť na dátum…
++	Copy to a date…	Kopírovať na dátum…
 diff --git a/crates/ui-egui/src/i18n/tr.tsv b/crates/ui-egui/src/i18n/tr.tsv
-index efb232f..ffc50fe 100644
+index efb232f..8a0b79d 100644
 --- a/crates/ui-egui/src/i18n/tr.tsv
 +++ b/crates/ui-egui/src/i18n/tr.tsv
 @@ -514,6 +514,7 @@
@@ -3809,7 +4040,7 @@ index efb232f..ffc50fe 100644
  	Your answer:	Yanıtınız:
  	{from} {month_from} – {to} {month} {year}	{from} {month_from} – {to} {month} {year}
  	{from} – {to} {month} {year}	{from} – {to} {month} {year}
-@@ -2888,3 +2889,27 @@ count	occurrences	kez
+@@ -2888,3 +2889,29 @@ count	occurrences	kez
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	Postaları içe aktardığınızdan başka bir anahtar getirdi, {fingerprint}: yalnızca siz onayladıktan sonra kullanılır.
  	Checking OpenPGP keys	OpenPGP anahtarları denetleniyor
  	Importing your OpenPGP key	OpenPGP anahtarınız içe aktarılıyor
@@ -3837,8 +4068,10 @@ index efb232f..ffc50fe 100644
 +	Emoji	Emoji
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	Bu, MailCraft Çeviri'dir; MailCraft'ın resmî sürümü değildir. MailCraft, Zinadin Zidan ve MailCraft'a katkıda bulunanların eseridir; bu kopyaya çeviri, dikte ve emoji eklenmiştir. Bu kopyadaki sorunları lütfen kendi sayfasında bildirin.
 +	This copy's page	MailCraft Çeviri'nin sayfası
++	Move to a date…	Şu tarihe taşı…
++	Copy to a date…	Şu tarihe kopyala…
 diff --git a/crates/ui-egui/src/i18n/zh-hans.tsv b/crates/ui-egui/src/i18n/zh-hans.tsv
-index 4f5651d..8ba9880 100644
+index 4f5651d..630dd04 100644
 --- a/crates/ui-egui/src/i18n/zh-hans.tsv
 +++ b/crates/ui-egui/src/i18n/zh-hans.tsv
 @@ -522,6 +522,7 @@ letter	Sun	日
@@ -3849,7 +4082,7 @@ index 4f5651d..8ba9880 100644
  	Your answer:	你的答复:
  	{from} {month_from} – {to} {month} {year}	{year}年{month_from}{from}日 – {month}{to}日
  	{from} – {to} {month} {year}	{year}年{month}{from}日 – {to}日
-@@ -2893,3 +2894,27 @@ count	occurrences	次
+@@ -2893,3 +2894,29 @@ count	occurrences	次
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	其邮件带来了与你导入的不同的另一个密钥 {fingerprint}：只有在你确认后才会使用。
  	Checking OpenPGP keys	正在检查 OpenPGP 密钥
  	Importing your OpenPGP key	正在导入你的 OpenPGP 密钥
@@ -3877,8 +4110,10 @@ index 4f5651d..8ba9880 100644
 +	Emoji	表情符号
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	这是 MailCraft Çeviri，不是 MailCraft 的官方版本：它是 Zinadin Zidan 和 MailCraft 贡献者开发的 MailCraft，另加了翻译、听写和表情符号。此副本的问题请在它自己的页面上报告。
 +	This copy's page	MailCraft Çeviri 的页面
++	Move to a date…	移动到日期…
++	Copy to a date…	复制到日期…
 diff --git a/crates/ui-egui/src/i18n/zh-hant.tsv b/crates/ui-egui/src/i18n/zh-hant.tsv
-index 72fc02d..ccf39d0 100644
+index 72fc02d..89f9b9e 100644
 --- a/crates/ui-egui/src/i18n/zh-hant.tsv
 +++ b/crates/ui-egui/src/i18n/zh-hant.tsv
 @@ -522,6 +522,7 @@ letter	Sun	日
@@ -3889,7 +4124,7 @@ index 72fc02d..ccf39d0 100644
  	Your answer:	您的回覆:
  	{from} {month_from} – {to} {month} {year}	{year}年{month_from}{from}日 – {month}{to}日
  	{from} – {to} {month} {year}	{year}年{month}{from}日 – {to}日
-@@ -2896,3 +2897,27 @@ count	occurrences	次
+@@ -2896,3 +2897,29 @@ count	occurrences	次
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	其郵件帶來了與你匯入的不同的另一個金鑰 {fingerprint}：只有在你確認後才會使用。
  	Checking OpenPGP keys	正在檢查 OpenPGP 金鑰
  	Importing your OpenPGP key	正在匯入你的 OpenPGP 金鑰
@@ -3917,6 +4152,8 @@ index 72fc02d..ccf39d0 100644
 +	Emoji	表情符號
 +	This is MailCraft Çeviri, not an official MailCraft release: MailCraft by Zinadin Zidan and the MailCraft contributors, with translation, dictation and emoji added. Please report problems with this copy on its own page.	這是 MailCraft Çeviri，不是 MailCraft 的官方版本：它是 Zinadin Zidan 和 MailCraft 貢獻者開發的 MailCraft，另外加上翻譯、聽寫和表情符號。此副本的問題請在它自己的頁面上回報。
 +	This copy's page	MailCraft Çeviri 的頁面
++	Move to a date…	移到日期…
++	Copy to a date…	複製到日期…
 diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
 index 177ebbf..f2b1e55 100644
 --- a/crates/ui-egui/src/lib.rs
@@ -4140,7 +4377,7 @@ index 0000000..c849bdf
 +    }
 +}
 diff --git a/crates/ui-egui/src/panes/calendar.rs b/crates/ui-egui/src/panes/calendar.rs
-index 33be4c4..b4da275 100644
+index 33be4c4..2af19be 100644
 --- a/crates/ui-egui/src/panes/calendar.rs
 +++ b/crates/ui-egui/src/panes/calendar.rs
 @@ -1,5 +1,6 @@
@@ -4152,7 +4389,23 @@ index 33be4c4..b4da275 100644
  
  use egui::{Align2, Color32, Margin, Pos2, Rect, RichText, Sense, Ui, Vec2, pos2, vec2};
  use mailcraft_engine::model::dates::{self, civil_from_days, days_from_civil};
-@@ -115,7 +116,7 @@ pub fn title(s: &Session) -> String {
+@@ -11,6 +12,7 @@ use serde_json::json;
+ pub(crate) mod assistant;
+ mod days;
+ mod found;
++mod menu;
+ mod moving;
+ mod schedule;
+ mod showing;
+@@ -18,6 +20,7 @@ use days::days;
+ #[cfg(test)]
+ pub(crate) use found::open_hit;
+ pub(crate) use found::{CalSearch, found};
++pub(crate) use menu::{entry_day, move_to_day};
+ use schedule::schedule;
+ pub use showing::*;
+ 
+@@ -115,7 +118,7 @@ pub fn title(s: &Session) -> String {
              let (y, m, _) = civil_from_days(s.cal_day());
              tf!("{month} {year}", month = month_name(m), year = y)
          }
@@ -4161,7 +4414,7 @@ index 33be4c4..b4da275 100644
              let ((y0, m0, a), (y1, m1, b)) = (civil_from_days(d0), civil_from_days(d1 - 1));
              if (y0, m0) == (y1, m1) {
                  tf!("{from} – {to} {month} {year}", from = a, to = b, month = date_month_name(m1), year = y1)
-@@ -321,6 +322,9 @@ fn mini_month(s: &Session, st: &mut UiState, ui: &mut Ui, acts: &mut Vec<Action>
+@@ -321,6 +324,9 @@ fn mini_month(s: &Session, st: &mut UiState, ui: &mut Ui, acts: &mut Vec<Action>
              let d = week_start + i;
              let r = mr.rect(Rect::from_min_size(row0 + vec2(week_number_w + w * i as f32, 0.0), vec2(w, MINI_ROW_H)));
              let resp = ui.interact(r, ui.scope_id().with(("small-month-day", month, d)), Sense::click());
@@ -4171,7 +4424,7 @@ index 33be4c4..b4da275 100644
              let (_, dm, dd) = civil_from_days(d);
              if d == now {
                  ui.painter().circle_filled(r.center(), 12.0, t.accent);
-@@ -381,6 +385,7 @@ pub fn show(s: &Session, st: &mut UiState, ui: &mut Ui, acts: &mut Vec<Action>)
+@@ -381,6 +387,7 @@ pub fn show(s: &Session, st: &mut UiState, ui: &mut Ui, acts: &mut Vec<Action>)
                  (CalMode::Day, "Day", "day"),
                  (CalMode::WorkWeek, "Work week", "workWeek"),
                  (CalMode::Week, "Week", "week"),
@@ -4179,7 +4432,7 @@ index 33be4c4..b4da275 100644
                  (CalMode::Month, "Month", "month"),
                  (CalMode::Schedule, "Schedule", "schedule"),
              ];
-@@ -411,7 +416,7 @@ pub fn show(s: &Session, st: &mut UiState, ui: &mut Ui, acts: &mut Vec<Action>)
+@@ -411,7 +418,7 @@ pub fn show(s: &Session, st: &mut UiState, ui: &mut Ui, acts: &mut Vec<Action>)
      let mut items = s.agenda(from, to);
      items.extend(s.task_items(from, to));
      match s.cal_mode {
@@ -4188,7 +4441,7 @@ index 33be4c4..b4da275 100644
          CalMode::Day | CalMode::WorkWeek | CalMode::Week => days(s, st, ui, &items, s.cal_day_list(), acts),
          // In the header's margins (its "Only work hours" was 2 points from the pane's edge).
          CalMode::Schedule => {
-@@ -509,7 +514,11 @@ fn chip(ui: &mut Ui, t: &Tokens, rect: Rect, item: &AgendaItem, text: &str, mova
+@@ -509,7 +516,11 @@ fn chip(ui: &mut Ui, t: &Tokens, rect: Rect, item: &AgendaItem, text: &str, mova
      let down = if rect.height() < 2.0 * row { ((rect.height() - galley.size().y) / 2.0).max(1.0) } else { 4.0 };
      // 6 points after the colour strip and 4 under the top (3 and 2, it was cramped).
      let x = m.start(rect.min.x + 9.0 + lead, galley.size().x);
@@ -4201,7 +4454,7 @@ index 33be4c4..b4da275 100644
      resp
  }
  
-@@ -529,7 +538,10 @@ fn calendar_name(id: &str, name: &str) -> String {
+@@ -529,7 +540,10 @@ fn calendar_name(id: &str, name: &str) -> String {
      if id == mailcraft_engine::model::pim::LOCAL { tl!("Calendar").to_string() } else { crate::i18n::calendar(name).to_string() }
  }
  
@@ -4213,7 +4466,7 @@ index 33be4c4..b4da275 100644
      let (_, shown_month, _) = civil_from_days(s.cal_day());
      let now = today(s);
      let area = ui.available_rect_before_wrap().shrink2(vec2(10.0, 4.0));
-@@ -537,10 +549,10 @@ fn month(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], d0: i64, ac
+@@ -537,10 +551,10 @@ fn month(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], d0: i64, ac
      let week_number_w = if s.prefs.calendar_week_numbers { WEEK_NUMBER_W } else { 0.0 };
      let days = Rect::from_min_size(area.min + vec2(week_number_w, 0.0), area.size() - vec2(week_number_w, 0.0));
      let cw = days.width() / 7.0;
@@ -4227,7 +4480,7 @@ index 33be4c4..b4da275 100644
      // An event's box: a line of its text with room above and below (17 points cut the lower part
      // of the system font's letters off), and a little space under it.
      let row = ui.fonts_mut(|f| f.row_height(&theme::regular(crate::sizes::CAPTION)));
-@@ -558,7 +570,7 @@ fn month(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], d0: i64, ac
+@@ -558,7 +572,7 @@ fn month(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], d0: i64, ac
              t.dim,
          );
      }
@@ -4236,7 +4489,7 @@ index 33be4c4..b4da275 100644
          if s.prefs.calendar_week_numbers {
              // On the line of its days' numbers, as the navigator's sit beside their days (halfway
              // down the row, it was below them).
-@@ -596,7 +608,7 @@ fn month(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], d0: i64, ac
+@@ -596,7 +610,7 @@ fn month(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], d0: i64, ac
              }
              let ink = if d == now {
                  t.on_accent
@@ -4245,16 +4498,17 @@ index 33be4c4..b4da275 100644
                  t.text
              } else {
                  t.faint
-@@ -619,7 +631,7 @@ fn month(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], d0: i64, ac
+@@ -619,7 +633,8 @@ fn month(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], d0: i64, ac
              for (k, it) in todays.iter().take(shown).enumerate() {
                  let cr = mr.rect(Rect::from_min_size(at.min + vec2(3.0, 24.0 + pitch * k as f32), vec2(cw - 6.0, chip_h)));
                  let text = if it.all_day { title_of(it) } else { format!("{} {}", hm(it.start, s), title_of(it)) };
 -                let resp = chip(ui, t, cr, it, &text, s.movable(it));
 +                let resp = chip(ui, t, cr, it, &text, s.movable(it) || s.task_movable(it));
++                menu::entry(s, t, &resp, it, acts);
                  if resp.clicked()
                      && let Some(a) = open(s, it)
                  {
-@@ -627,9 +639,11 @@ fn month(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], d0: i64, ac
+@@ -627,9 +642,11 @@ fn month(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], d0: i64, ac
                  }
                  // Dragged to another day (issue #192): the day under the pointer, its time of
                  // day kept.
@@ -4269,7 +4523,7 @@ index 33be4c4..b4da275 100644
                      let first = day_of(it.start, s);
                      let by = if it.all_day { (to - d) * 86_400 } else { s.local_midnight(first + to - d) - s.local_midnight(first) };
 diff --git a/crates/ui-egui/src/panes/calendar/days.rs b/crates/ui-egui/src/panes/calendar/days.rs
-index 078ef11..ba64c5b 100644
+index 078ef11..44b3290 100644
 --- a/crates/ui-egui/src/panes/calendar/days.rs
 +++ b/crates/ui-egui/src/panes/calendar/days.rs
 @@ -82,7 +82,8 @@ pub(super) fn days(s: &Session, st: &mut UiState, ui: &mut Ui, items: &[AgendaIt
@@ -4282,12 +4536,13 @@ index 078ef11..ba64c5b 100644
      let cw = pane / n as f32;
      let cols = Columns { days, n, k, gutter, pane, cw, cals };
      if k > 1 {
-@@ -215,14 +216,16 @@ fn all_day_strip(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], col
+@@ -215,14 +216,17 @@ fn all_day_strip(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], col
              pos2(strip.min.x + cols.day_x(a, j) + 2.0, strip.min.y + 3.0 + 20.0 * lane as f32),
              vec2(cols.cw * (b - a + 1) as f32 - 4.0, 18.0),
          );
 -        let resp = chip(ui, t, m.rect(r), it, &title_of(it), s.movable(it));
 +        let resp = chip(ui, t, m.rect(r), it, &title_of(it), s.movable(it) || s.task_movable(it));
++        menu::entry(s, t, &resp, it, acts);
          if resp.clicked()
              && let Some(act) = open(s, it)
          {
@@ -4301,7 +4556,24 @@ index 078ef11..ba64c5b 100644
              // Where the end of it on its first day went (its right end, right to left).
              let first = m.rect(Rect::from_min_size(drag.top_left, r.size())).min.x;
              let to = cols.column_at(first + cols.cw / 2.0 - strip.min.x);
-@@ -396,7 +399,9 @@ fn timed_events(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], cols
+@@ -378,6 +382,7 @@ fn timed_events(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], cols
+             }
+             let movable = s.movable(it);
+             let resp = chip(ui, t, r, it, &text, movable);
++            menu::entry(s, t, &resp, it, acts);
+             // Its top and bottom edges dragged (issue #318), where they're its start and end (not
+             // where the day cuts it): when it starts, or ends.
+             let ends = moving::Edges {
+@@ -388,7 +393,7 @@ fn timed_events(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], cols
+                 ends: (it.start >= day0, it.end <= day1),
+                 label: &|a: i64, b: i64| format!("{}\n{} – {}", title_of(it), hm(a, s), hm(b, s)),
+             };
+-            let edge_clicked = movable && moving::edges(ui, t, it, r, &ends, acts);
++            let edge_clicked = movable && moving::edges(s, ui, t, it, r, &ends, acts);
+             if (resp.clicked() || edge_clicked)
+                 && let Some(a) = open(s, it)
+             {
+@@ -396,7 +401,9 @@ fn timed_events(s: &Session, t: &Tokens, ui: &mut Ui, items: &[AgendaItem], cols
              }
              // Dragged to another time, or day (issue #192): the day under the pointer (shown in
              // its own calendar's pane), its time as far as its top went, in quarter hours.
@@ -4312,8 +4584,121 @@ index 078ef11..ba64c5b 100644
                  let to = cols.column_at(m.x(drag.pointer.x) - grid.min.x);
                  let later = moving::quarters((drag.top_left.y - r.min.y) / HOUR * 3600.0);
                  let by = s.local_midnight(cols.day(to)) - day0 + later;
+diff --git a/crates/ui-egui/src/panes/calendar/menu.rs b/crates/ui-egui/src/panes/calendar/menu.rs
+new file mode 100644
+index 0000000..3c0096d
+--- /dev/null
++++ b/crates/ui-egui/src/panes/calendar/menu.rs
+@@ -0,0 +1,107 @@
++//! An entry's right-click menu, in every view of the calendar: what's done to it without opening
++//! it. Edit (Open, where it's only to read), to another day or copied to one, and Delete.
++
++use super::*;
++use crate::dialogs::DayForm;
++use crate::pim_dialogs::CancelForm;
++
++/// The menu of `it`, drawn as `resp`. A colleague's time taken has nothing to do to it.
++pub(super) fn entry(s: &Session, t: &Tokens, resp: &egui::Response, it: &AgendaItem, acts: &mut Vec<Action>) {
++    if it.busy_only {
++        return;
++    }
++    crate::menus::right_click(resp, |ui| if it.task { task(s, t, ui, it, acts) } else { event(s, t, ui, it, acts) });
++}
++
++/// One line of the menu: `act` done, and the menu closed.
++fn line(ui: &mut Ui, label: impl Into<egui::WidgetText>, acts: &mut Vec<Action>, act: impl FnOnce() -> Option<Action>) {
++    if ui.button(label).clicked() {
++        acts.extend(act());
++        ui.close();
++    }
++}
++
++fn to_a_day(ui: &mut Ui, s: &Session, it: &AgendaItem, movable: bool, copies: bool, acts: &mut Vec<Action>) {
++    if movable {
++        line(ui, tl!("Move to a date…"), acts, || Some(Action::Dialog(DayForm::dialog(s, it, false))));
++    }
++    if copies {
++        line(ui, tl!("Copy to a date…"), acts, || Some(Action::Dialog(DayForm::dialog(s, it, true))));
++    }
++}
++
++fn event(s: &Session, t: &Tokens, ui: &mut Ui, it: &AgendaItem, acts: &mut Vec<Action>) {
++    let Some(form) = crate::pim_dialogs::EventForm::open(s, Some(&it.account), &it.uid, it.occurrence) else { return };
++    // A meeting of someone else's opens to read, as does one in a calendar only to read.
++    let own = !form.read_only && !form.guest;
++    line(ui, tl!(if own { "Edit" } else { "Open" }), acts, || {
++        let mut dialog = Dialog::open_item(s, &it.account, &it.uid, it.occurrence)?;
++        // The user's own meeting opens to read when it's clicked; Edit is its form.
++        if let Dialog::Event(f) = &mut dialog
++            && own
++        {
++            f.reading = false;
++        }
++        Some(Action::Dialog(dialog))
++    });
++    to_a_day(ui, s, it, s.movable(it), !form.calendars.is_empty(), acts);
++    if form.read_only {
++        return;
++    }
++    ui.separator();
++    // The user's own meeting with guests asks how they're told (issue #235), which is question
++    // enough; anything else is asked about, as it's gone for good.
++    let gone = |occurrence: Option<i64>| {
++        Some(Action::Dialog(if form.asks_cancel {
++            Dialog::CancelMeeting(CancelForm::new(&it.account, &it.uid, &it.summary, occurrence))
++        } else {
++            Dialog::DeleteEntry { account: it.account.clone(), uid: it.uid.clone(), occurrence, task: false, name: it.summary.clone() }
++        }))
++    };
++    if it.recurring {
++        line(ui, RichText::new(tl!("Delete this occurrence")).color(t.danger), acts, || gone(Some(it.occurrence)));
++        line(ui, RichText::new(tl!("Delete the series")).color(t.danger), acts, || gone(None));
++    } else {
++        line(ui, RichText::new(tl!("Delete")).color(t.danger), acts, || gone(None));
++    }
++}
++
++fn task(s: &Session, t: &Tokens, ui: &mut Ui, it: &AgendaItem, acts: &mut Vec<Action>) {
++    let Some(form) = crate::pim_dialogs::TaskForm::open(s, &it.uid) else { return };
++    line(ui, tl!(if form.read_only { "Open" } else { "Edit" }), acts, || Dialog::open_task(s, &it.uid).map(Action::Dialog));
++    if !form.read_only {
++        let done = it.status == "COMPLETED";
++        line(ui, tl!(if done { "Mark not complete" } else { "Mark complete" }), acts, || {
++            Some(Action::Run("task.complete", json!({"uid": it.uid, "done": !done})))
++        });
++    }
++    to_a_day(ui, s, it, s.task_movable(it), !form.read_only, acts);
++    if form.read_only {
++        return;
++    }
++    ui.separator();
++    line(ui, RichText::new(tl!("Delete")).color(t.danger), acts, || {
++        Some(Action::Dialog(Dialog::DeleteEntry {
++            account: it.account.clone(),
++            uid: it.uid.clone(),
++            occurrence: None,
++            task: true,
++            name: it.summary.clone(),
++        }))
++    });
++}
++
++/// `it` moved to day `to`, at the time it had: none when it's there already.
++pub(crate) fn move_to_day(s: &Session, it: &AgendaItem, to: i64) -> Option<Action> {
++    let first = day_of(it.start, s);
++    if it.task {
++        return moving::task_moved(s, it, to.saturating_sub(first));
++    }
++    let by = if it.all_day { to.saturating_sub(first).saturating_mul(86_400) } else { s.local_midnight(to) - s.local_midnight(first) };
++    moving::moved(it, by)
++}
++
++/// The day `it` is on.
++pub(crate) fn entry_day(s: &Session, it: &AgendaItem) -> i64 {
++    day_of(it.start, s)
++}
 diff --git a/crates/ui-egui/src/panes/calendar/moving.rs b/crates/ui-egui/src/panes/calendar/moving.rs
-index 91fa04c..d1a751f 100644
+index 91fa04c..086ec46 100644
 --- a/crates/ui-egui/src/panes/calendar/moving.rs
 +++ b/crates/ui-egui/src/panes/calendar/moving.rs
 @@ -2,7 +2,8 @@
@@ -4326,7 +4711,7 @@ index 91fa04c..d1a751f 100644
  
  use super::*;
  
-@@ -52,6 +53,103 @@ pub(super) fn moved(it: &AgendaItem, by: i64) -> Option<Action> {
+@@ -52,6 +53,97 @@ pub(super) fn moved(it: &AgendaItem, by: i64) -> Option<Action> {
      moved_at(it, by, None)
  }
  
@@ -4380,13 +4765,7 @@ index 91fa04c..d1a751f 100644
 +    p.circle(r.center(), 12.0, t.accent.gamma_multiply(0.25), egui::Stroke::new(2.0, t.accent));
 +    tag(ui, t, drag.pointer, &format!("{} · {}", title_of(it), crate::i18n::date(&dates::day_short(to, &s.clock))));
 +    if drag.done {
-+        let first = day_of(it.start, s);
-+        if it.task {
-+            acts.extend(task_moved(s, it, to - first));
-+        } else {
-+            let by = if it.all_day { (to - first) * 86_400 } else { s.local_midnight(to) - s.local_midnight(first) };
-+            acts.extend(moved(it, by));
-+        }
++        acts.extend(menu::move_to_day(s, it, to));
 +    }
 +    true
 +}
@@ -4412,7 +4791,7 @@ index 91fa04c..d1a751f 100644
 +
 +/// The task `it` due `days` later, the day it starts and its reminder (at its own time) as much
 +/// later: none when it stays where it was.
-+fn task_moved(s: &Session, it: &AgendaItem, days: i64) -> Option<Action> {
++pub(super) fn task_moved(s: &Session, it: &AgendaItem, days: i64) -> Option<Action> {
 +    let task = s.find_task(&it.uid).filter(|_| days != 0)?.task;
 +    let later = |day: i64| dates::day_string(day.div_euclid(86_400).saturating_add(days));
 +    let mut p = json!({"uid": it.uid, "due": later(task.due?)});
@@ -4430,7 +4809,7 @@ index 91fa04c..d1a751f 100644
  /// Seconds to the nearest quarter of an hour, as a dragged event steps.
  pub(super) fn quarters(secs: f32) -> i64 {
      (secs / 900.0).round() as i64 * 900
-@@ -62,8 +160,7 @@ pub(super) fn quarters(secs: f32) -> i64 {
+@@ -62,8 +154,7 @@ pub(super) fn quarters(secs: f32) -> i64 {
  pub(super) fn ghost(ui: &Ui, t: &Tokens, r: Rect, label: &str) {
      // Over the other events, within what's shown of the calendar (not over the ribbon above it
      // when dragged past the hours shown).
@@ -4440,11 +4819,44 @@ index 91fa04c..d1a751f 100644
      // On the pane's own colour first: an edge dragged outlines the event over itself, and its
      // title showed through the new times (issue #318).
      p.rect_filled(r, 4.0, t.surface);
+@@ -112,7 +203,7 @@ const SHORTEST: i64 = 900;
+ /// #318), in quarter hours, a quarter of an hour long at least: while one is dragged, the event
+ /// is outlined with its new times; let go, it changes (`event.move` with its `edge`); Esc leaves
+ /// it as it was. Whether one was clicked: it opens, as the rest of the box does.
+-pub(super) fn edges(ui: &mut Ui, t: &Tokens, it: &AgendaItem, r: Rect, e: &Edges, acts: &mut Vec<Action>) -> bool {
++pub(super) fn edges(s: &Session, ui: &mut Ui, t: &Tokens, it: &AgendaItem, r: Rect, e: &Edges, acts: &mut Vec<Action>) -> bool {
+     let grip = (if e.across { r.width() } else { r.height() } / 4.0).clamp(2.0, 5.0);
+     let cursor = if e.across { egui::CursorIcon::ResizeHorizontal } else { egui::CursorIcon::ResizeVertical };
+     let mut clicked = false;
+@@ -129,6 +220,8 @@ pub(super) fn edges(ui: &mut Ui, t: &Tokens, it: &AgendaItem, r: Rect, e: &Edges
+         let id = ui.scope_id().with(("edge", &it.account, &it.calendar, &it.uid, it.start, edge));
+         let resp = ui.interact(handle, id, Sense::click_and_drag()).on_hover_cursor(cursor);
+         clicked |= resp.clicked();
++        // A short event is nearly all edges: its menu is theirs too.
++        menu::entry(s, t, &resp, it, acts);
+         let Some(drag) = dragged(ui, &resp, handle) else { continue };
+         ui.ctx().set_cursor_icon(cursor);
+         let went = match (e.across, e.leftward) {
 diff --git a/crates/ui-egui/src/panes/calendar/schedule.rs b/crates/ui-egui/src/panes/calendar/schedule.rs
-index 1dfea62..1a79347 100644
+index 1dfea62..e5f048f 100644
 --- a/crates/ui-egui/src/panes/calendar/schedule.rs
 +++ b/crates/ui-egui/src/panes/calendar/schedule.rs
-@@ -351,7 +351,9 @@ fn row_items(s: &Session, t: &Tokens, ui: &mut Ui, day: &Day, r: Rect, items: &[
+@@ -337,6 +337,7 @@ fn row_items(s: &Session, t: &Tokens, ui: &mut Ui, day: &Day, r: Rect, items: &[
+         let when = if it.all_day { tl!("All day").to_string() } else { format!("{} – {}", hm(it.start, s), hm(it.end, s)) };
+         let tip = if it.location.is_empty() { format!("{}\n{when}", title_of(it)) } else { format!("{}\n{when} · {}", title_of(it), it.location) };
+         let resp = resp.on_hover_text(tip);
++        menu::entry(s, t, &resp, it, acts);
+         let ends = moving::Edges {
+             across: true,
+             leftward: day.m.on(),
+@@ -345,13 +346,15 @@ fn row_items(s: &Session, t: &Tokens, ui: &mut Ui, day: &Day, r: Rect, items: &[
+             ends: (it.start >= day.day0, it.end <= day.day1),
+             label: &|a: i64, b: i64| format!("{} – {}", hm(a, s), hm(b, s)),
+         };
+-        let edge_clicked = movable && moving::edges(ui, t, it, cr, &ends, acts);
++        let edge_clicked = movable && moving::edges(s, ui, t, it, cr, &ends, acts);
+         if (resp.clicked() || edge_clicked)
+             && let Some(a) = open(s, it)
          {
              acts.push(a);
          }
@@ -6067,17 +6479,34 @@ index 0000000..2155ece
 +    rest
 +}
 diff --git a/crates/ui-egui/src/screens.rs b/crates/ui-egui/src/screens.rs
-index 070854f..c032e01 100644
+index 070854f..fe6dfb1 100644
 --- a/crates/ui-egui/src/screens.rs
 +++ b/crates/ui-egui/src/screens.rs
-@@ -183,6 +183,7 @@ fn all(a: &mut MailApp) -> Vec<Option<Dialog>> {
+@@ -130,6 +130,7 @@ fn all(a: &mut MailApp) -> Vec<Option<Dialog>> {
+     a.session.oauth_available = vec!["google".into()];
+     let key = a.session.reading.as_ref().map(|r| r.key.clone());
+     let event = a.session.pim.get("sample").and_then(|p| p.events.first()).map(|e| e.event.clone());
++    let shown = event.as_ref().and_then(|e| a.session.agenda(e.start, e.start.saturating_add(1)).into_iter().next());
+     let projects = a.session.folder("sample", "Projects").cloned();
+     let account = a.session.accounts.first().map(|x| x.config.clone());
+     vec![
+@@ -183,6 +184,8 @@ fn all(a: &mut MailApp) -> Vec<Option<Dialog>> {
          )),
          Some(Dialog::ConfirmEmpty { account: "sample".into(), folder: "Trash".into(), name: "Deleted Items".into() }),
          Some(Dialog::ConfirmEmpty { account: "sample".into(), folder: "Junk".into(), name: "Junk Email".into() }),
++        Some(Dialog::DeleteEntry { account: "sample".into(), uid: "x".into(), occurrence: Some(0), task: false, name: "Colour grade".into() }),
 +        Some(Dialog::DeleteKept { account: "sample".into(), id: 1, name: "plan.pdf".into() }),
          Some(Dialog::FolderProperties {
              name: "Inbox".into(),
              account: "riley@studio.example".into(),
+@@ -355,6 +358,7 @@ fn all(a: &mut MailApp) -> Vec<Option<Dialog>> {
+         event
+             .as_ref()
+             .map(|e| Dialog::PassMeeting(crate::pim_dialogs::PassForm::new(crate::pim_dialogs::Passing::Forward, None, &e.uid, &e.summary, None))),
++        shown.as_ref().map(|it| crate::dialogs::DayForm::dialog(&a.session, it, false)),
+         event.as_ref().map(|e| Dialog::CancelMeeting(crate::pim_dialogs::CancelForm::new("", &e.uid, &e.summary, None))),
+         Some(Dialog::names_for(crate::dialogs::NamesFor::Calendars, "")),
+         Some(Dialog::NewTaskList { name: "Errands".into(), account: None, error: None }),
 diff --git a/crates/ui-egui/src/services.rs b/crates/ui-egui/src/services.rs
 index d1c13d5..e88e7e8 100644
 --- a/crates/ui-egui/src/services.rs
@@ -6255,10 +6684,19 @@ index 23f88f7..ef4f5f6 100644
  
  /// A small month's weekday letters tell the days apart in every language: in Arabic they were all
 diff --git a/crates/ui-egui/src/tests/calendar/moving.rs b/crates/ui-egui/src/tests/calendar/moving.rs
-index cc2e88d..21bfcd0 100644
+index cc2e88d..ca554a2 100644
 --- a/crates/ui-egui/src/tests/calendar/moving.rs
 +++ b/crates/ui-egui/src/tests/calendar/moving.rs
-@@ -33,14 +33,14 @@ fn drag(ctx: &egui::Context, a: &mut MailApp, from: egui::Pos2, to: egui::Pos2,
+@@ -5,6 +5,8 @@ use serde_json::Value;
+ 
+ use super::*;
+ 
++mod menu;
++
+ fn texts(ctx: &egui::Context, a: &mut MailApp, events: Vec<Event>) -> Vec<Drawn> {
+     drawn_with(ctx, a, windows::layout::SIZE.with(std::cell::Cell::get), events)
+ }
+@@ -33,14 +35,14 @@ fn drag(ctx: &egui::Context, a: &mut MailApp, from: egui::Pos2, to: egui::Pos2,
      texts(ctx, a, vec![]);
  }
  
@@ -6275,7 +6713,7 @@ index cc2e88d..21bfcd0 100644
      let date = mailcraft_engine::model::dates::day_string(day);
      let mut uids = Vec::new();
      for p in made {
-@@ -366,3 +366,111 @@ fn the_calendar_runs_from_the_right_in_hebrew() {
+@@ -366,3 +368,111 @@ fn the_calendar_runs_from_the_right_in_hebrew() {
      assert_eq!(when(&a, &uids[i]), (moved.0 + later, moved.1 + later), "a day later in the month");
      crate::i18n::set_current(crate::i18n::Lang::EN);
  }
@@ -6386,6 +6824,240 @@ index cc2e88d..21bfcd0 100644
 +            texts(&ctx, &mut a, vec![]);
 +        }
 +    }
++}
+diff --git a/crates/ui-egui/src/tests/calendar/moving/menu.rs b/crates/ui-egui/src/tests/calendar/moving/menu.rs
+new file mode 100644
+index 0000000..9267e13
+--- /dev/null
++++ b/crates/ui-egui/src/tests/calendar/moving/menu.rs
+@@ -0,0 +1,228 @@
++//! An entry's right-click menu in the calendar: edited, moved or copied to a day and deleted
++//! without being opened first.
++
++use super::*;
++
++const DAY: i64 = 86_400;
++
++fn right_click(ctx: &egui::Context, a: &mut MailApp, what: &str) -> Vec<Drawn> {
++    let drawn = texts(ctx, a, vec![]);
++    let r = at(&drawn, what);
++    click_at(ctx, a, r.center(), egui::PointerButton::Secondary, Modifiers::NONE);
++    texts(ctx, a, vec![]);
++    texts(ctx, a, vec![])
++}
++
++/// The dialog's button named `label` pressed.
++fn press_named(ctx: &egui::Context, a: &mut MailApp, label: &str) {
++    ctx.enable_accesskit();
++    click_named(ctx, a, label);
++}
++
++fn has(drawn: &[Drawn], what: &str) -> bool {
++    drawn.iter().any(|d| d.text == what && d.seen())
++}
++
++/// The menu's `line` chosen, on the entry titled `what`.
++fn choose(ctx: &egui::Context, a: &mut MailApp, what: &str, line: &str) {
++    let drawn = right_click(ctx, a, what);
++    let r = drawn.iter().rfind(|d| d.text == line && d.seen()).unwrap_or_else(|| panic!("no {line} in {what}'s menu")).rect;
++    click(ctx, a, r.center());
++    for _ in 0..3 {
++        texts(ctx, a, vec![]);
++    }
++}
++
++/// The question's day set to `day`, and its button pressed.
++fn answer(ctx: &egui::Context, a: &mut MailApp, day: i64, button: &str) {
++    let Some(Dialog::EntryDay(f)) = a.ui.dialog.as_mut() else { panic!("the day asked: {:?}", a.ui.dialog) };
++    f.date = mailcraft_engine::model::dates::day_string(day);
++    texts(ctx, a, vec![]);
++    press_named(ctx, a, button);
++    for _ in 0..3 {
++        texts(ctx, a, vec![]);
++    }
++    assert!(a.ui.dialog.is_none(), "done and closed: {:?}", a.ui.dialog);
++}
++
++fn titled(a: &MailApp, day: i64, title: &str) -> Vec<mailcraft_engine::AgendaItem> {
++    let s = &a.session;
++    s.agenda(s.local_midnight(day), s.local_midnight(day + 1)).into_iter().filter(|i| i.summary == title).collect()
++}
++
++#[test]
++fn an_event_is_moved_copied_and_deleted_from_its_menu_in_every_view() {
++    for mode in ["week", "month", "day"] {
++        let (mut a, ctx, uids, mut day) = calendar_with(
++            &format!("entry-menu-{mode}"),
++            if mode == "day" { "week" } else { mode },
++            &[json!({"summary": "Colour grade", "start": "T10:00", "end": "T11:30", "location": "Suite 2"})],
++        );
++        if mode == "day" {
++            a.run("calendar.goto", json!({"date": mailcraft_engine::model::dates::day_string(day)}));
++            a.run("calendar.view", json!({"mode": "day"}));
++            texts(&ctx, &mut a, vec![]);
++        }
++        let (start, end) = when(&a, &uids[0]);
++        choose(&ctx, &mut a, if mode == "month" { "10:00 Colour" } else { "Colour grade" }, "Copy to a date…");
++        answer(&ctx, &mut a, day + 7, "Copy");
++        assert_eq!(when(&a, &uids[0]), (start, end), "the one copied stays in {mode}");
++        let copy = titled(&a, day + 7, "Colour grade");
++        assert_eq!(copy.len(), 1, "one copy in {mode}");
++        assert_eq!((copy[0].start, copy[0].end), (start + 7 * DAY, end + 7 * DAY), "at its own time in {mode}");
++        assert_eq!(copy[0].location, "Suite 2");
++        assert_ne!(copy[0].uid, uids[0], "an event of its own");
++
++        choose(&ctx, &mut a, if mode == "month" { "10:00 Colour" } else { "Colour grade" }, "Move to a date…");
++        answer(&ctx, &mut a, day + 1, "Move");
++        assert_eq!(when(&a, &uids[0]), (start + DAY, end + DAY), "moved in {mode}");
++        day += 1;
++        if mode == "day" {
++            a.run("calendar.goto", json!({"date": mailcraft_engine::model::dates::day_string(day)}));
++            texts(&ctx, &mut a, vec![]);
++        }
++
++        // Deleted: asked first, and Cancel keeps it.
++        for (button, there) in [("Cancel", true), ("Delete", false)] {
++            choose(&ctx, &mut a, if mode == "month" { "10:00 Colour" } else { "Colour grade" }, "Delete");
++            assert!(matches!(&a.ui.dialog, Some(Dialog::DeleteEntry { occurrence: None, .. })), "asked in {mode}: {:?}", a.ui.dialog);
++            press_named(&ctx, &mut a, button);
++            texts(&ctx, &mut a, vec![]);
++            assert_eq!(a.session.find_event(&uids[0]).is_some(), there, "{button} in {mode}");
++            assert!(a.ui.dialog.is_none());
++        }
++        assert_eq!(titled(&a, day + 6, "Colour grade").len(), 1, "its copy stays in {mode}");
++    }
++}
++
++#[test]
++fn a_right_click_opens_the_menu_and_not_the_event_and_edit_opens_its_form() {
++    // A quarter of an hour: its box is nearly all edges to drag.
++    let (mut a, ctx, ..) = calendar_with("entry-menu-short", "week", &[json!({"summary": "Call", "start": "T10:00", "end": "T10:15"})]);
++    let drawn = texts(&ctx, &mut a, vec![]);
++    let r = at(&drawn, "Call");
++    for y in [r.min.y - 1.0, r.center().y, r.max.y + 1.0] {
++        click_at(&ctx, &mut a, egui::pos2(r.center().x, y), egui::PointerButton::Secondary, Modifiers::NONE);
++        texts(&ctx, &mut a, vec![]);
++        let drawn = texts(&ctx, &mut a, vec![]);
++        assert!(has(&drawn, "Move to a date…"), "the menu at {y}");
++        assert!(a.ui.dialog.is_none(), "not opened");
++        texts(
++            &ctx,
++            &mut a,
++            vec![Event::Key { key: egui::Key::Escape, physical_key: None, pressed: true, repeat: false, modifiers: Modifiers::NONE }],
++        );
++        texts(&ctx, &mut a, vec![]);
++    }
++    choose(&ctx, &mut a, "Call", "Edit");
++    assert!(matches!(&a.ui.dialog, Some(Dialog::Event(f)) if !f.reading && f.summary == "Call"), "{:?}", a.ui.dialog);
++}
++
++#[test]
++fn an_all_day_event_keeps_its_length_when_it_is_copied_and_moved() {
++    let (mut a, ctx, uids, day) = calendar_with("entry-menu-all-day", "week", &[json!({"summary": "Festival", "start": "", "allDay": true})]);
++    let (start, end) = when(&a, &uids[0]);
++    choose(&ctx, &mut a, "Festival", "Copy to a date…");
++    answer(&ctx, &mut a, day + 9, "Copy");
++    let copy = titled(&a, day + 9, "Festival");
++    assert_eq!(copy.len(), 1);
++    assert!(copy[0].all_day);
++    assert_eq!(copy[0].end - copy[0].start, end - start, "as long");
++    choose(&ctx, &mut a, "Festival", "Move to a date…");
++    answer(&ctx, &mut a, day + 2, "Move");
++    assert_eq!(when(&a, &uids[0]), (start + 2 * DAY, end + 2 * DAY));
++}
++
++#[test]
++fn one_day_of_a_series_is_deleted_moved_or_copied_alone() {
++    let (mut a, ctx, uids, day) =
++        calendar_with("entry-menu-series", "week", &[json!({"summary": "Stand-up", "start": "T10:00", "end": "T11:00", "repeat": "weekly"})]);
++    choose(&ctx, &mut a, "Stand-up", "Copy to a date…");
++    answer(&ctx, &mut a, day + 2, "Copy");
++    let copy = titled(&a, day + 2, "Stand-up");
++    assert_eq!(copy.len(), 1);
++    assert!(!copy[0].recurring, "one event, not another series");
++    a.session.run("event.delete", &json!({"uid": copy[0].uid})).unwrap();
++    texts(&ctx, &mut a, vec![]);
++
++    choose(&ctx, &mut a, "Stand-up", "Move to a date…");
++    answer(&ctx, &mut a, day + 1, "Move");
++    assert_eq!((titled(&a, day, "Stand-up").len(), titled(&a, day + 1, "Stand-up").len()), (0, 1), "that one moved");
++    assert_eq!(titled(&a, day + 7, "Stand-up").len(), 1, "the next stays");
++
++    let drawn = right_click(&ctx, &mut a, "Stand-up");
++    assert!(has(&drawn, "Delete the series") && !has(&drawn, "Delete"), "which is said");
++    texts(&ctx, &mut a, vec![Event::Key { key: egui::Key::Escape, physical_key: None, pressed: true, repeat: false, modifiers: Modifiers::NONE }]);
++    texts(&ctx, &mut a, vec![]);
++    choose(&ctx, &mut a, "Stand-up", "Delete this occurrence");
++    press_named(&ctx, &mut a, "Delete");
++    texts(&ctx, &mut a, vec![]);
++    assert_eq!((titled(&a, day + 1, "Stand-up").len(), titled(&a, day + 7, "Stand-up").len()), (0, 1), "it alone");
++    assert!(a.session.find_event(&uids[0]).is_some(), "the series stays");
++}
++
++#[test]
++fn a_meeting_is_copied_with_no_guests_and_its_cancelling_asks_how_they_are_told() {
++    let (mut a, ctx, uids, day) = calendar_with(
++        "entry-menu-meeting",
++        "week",
++        &[json!({"summary": "Mix", "start": "T10:00", "end": "T11:00", "attendees": "ana@soundlab.example"})],
++    );
++    let waiting = a.session.outbox.len();
++    choose(&ctx, &mut a, "Mix", "Copy to a date…");
++    answer(&ctx, &mut a, day + 1, "Copy");
++    let copy = titled(&a, day + 1, "Mix");
++    assert_eq!(copy.len(), 1);
++    assert!(a.session.find_event(&copy[0].uid).unwrap().1.event.attendees.is_empty(), "no one invited");
++    assert_eq!(a.session.outbox.len(), waiting, "nothing mailed");
++    a.session.run("event.delete", &json!({"uid": copy[0].uid})).unwrap();
++    texts(&ctx, &mut a, vec![]);
++    choose(&ctx, &mut a, "Mix", "Delete");
++    assert!(matches!(&a.ui.dialog, Some(Dialog::CancelMeeting(_))), "{:?}", a.ui.dialog);
++    assert!(a.session.find_event(&uids[0]).is_some());
++}
++
++#[test]
++fn one_in_a_calendar_only_to_read_can_be_opened_and_copied_alone() {
++    let (mut a, ctx, uids, _) = calendar_with("entry-menu-read", "week", &[json!({"summary": "Holiday", "start": "T10:00", "end": "T11:00"})]);
++    let (account, calendar) = {
++        let (account, e) = a.session.find_event(&uids[0]).unwrap();
++        (account.to_string(), e.calendar.clone())
++    };
++    for c in &mut a.session.pim.get_mut(&account).unwrap().calendars {
++        c.read_only |= c.id == calendar;
++    }
++    let drawn = right_click(&ctx, &mut a, "Holiday");
++    assert!(has(&drawn, "Open"));
++    for not in ["Edit", "Move to a date…", "Delete"] {
++        assert!(!has(&drawn, not), "{not} offered");
++    }
++}
++
++#[test]
++fn a_task_is_moved_copied_and_deleted_from_its_menu() {
++    let (mut a, ctx, _, day) = calendar_with("entry-menu-task", "week", &[]);
++    let string = mailcraft_engine::model::dates::day_string;
++    let made =
++        json!({"title": "Invoice", "start": string(day - 2), "due": string(day), "reminder": format!("{}T09:30", string(day)), "notes": "Kept"});
++    let uid = a.session.run("task.create", &made).unwrap()["uid"].as_str().unwrap().to_string();
++    for _ in 0..3 {
++        texts(&ctx, &mut a, vec![]);
++    }
++    let with_title = |a: &MailApp| a.session.tasks("Invoice").iter().map(|r| r.task.clone()).collect::<Vec<_>>();
++    choose(&ctx, &mut a, "Invoice", "Copy to a date…");
++    answer(&ctx, &mut a, day + 9, "Copy");
++    let all = with_title(&a);
++    let copy = all.iter().find(|t| t.uid != uid).expect("a copy");
++    assert_eq!((copy.due, copy.start), (Some((day + 9) * DAY), Some((day + 7) * DAY)));
++    assert_eq!(copy.reminder.map(|r| a.session.clock.local(r)), Some((day + 9) * DAY + 9 * 3600 + 1800));
++    assert_eq!(copy.notes, "Kept");
++    choose(&ctx, &mut a, "Invoice", "Move to a date…");
++    answer(&ctx, &mut a, day + 1, "Move");
++    assert_eq!(a.session.find_task(&uid).unwrap().task.due, Some((day + 1) * DAY));
++    choose(&ctx, &mut a, "Invoice", "Delete");
++    press_named(&ctx, &mut a, "Delete");
++    texts(&ctx, &mut a, vec![]);
++    assert!(a.session.find_task(&uid).is_none(), "deleted");
++    assert_eq!(with_title(&a).len(), 1, "its copy stays");
 +}
 diff --git a/crates/ui-egui/src/tests/reading.rs b/crates/ui-egui/src/tests/reading.rs
 index 23e7746..d9f1b1d 100644

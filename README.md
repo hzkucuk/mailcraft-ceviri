@@ -33,6 +33,7 @@ Yalnızca posta programını istiyorsanız aslını kurun: <https://github.com/Z
 | **Hep görünen kaydırma çubukları** | Listelerin ve bölmelerin kaydırma çubuğu fare başka yerdeyken de geniş ve belirgindir. | 0.46.6 |
 | **Gönder/Al en üste döner** | Gönder/Al'a basınca posta listesi en üste, en yeni postaya döner; okunan posta açık kalır. | 0.46.6 |
 | **Klasörde dosya saklama** | Bilgisayardan bir dosya ya da klasör, soldaki posta klasörünün üstüne bırakılır ve altında dosya olarak durur. Hesabın veri dosyasının içinde saklanır, sunucuya gitmez. | 0.46.7 |
+| **Takvimde sağ tık menüsü** | Kaydı açmadan düzenleme, başka tarihe taşıma, başka tarihe kopyalama ve silme. Görevlerde de çalışır. | 0.46.8 |
 
 Bunların dışında gördüğünüz her şey (posta, takvim, kişiler, görevler, notlar) MailCraft'ın kendisidir.
 Her sürümde neyin değiştiği [sürümler sayfasında](https://github.com/hzkucuk/mailcraft-ceviri/releases) yazar.
