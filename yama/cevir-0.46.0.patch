@@ -1,5 +1,5 @@
 diff --git a/Cargo.lock b/Cargo.lock
-index fab8a21..1475a99 100644
+index fab8a21..70410c5 100644
 --- a/Cargo.lock
 +++ b/Cargo.lock
 @@ -4264,7 +4264,7 @@ dependencies = [
@@ -7,7 +7,7 @@ index fab8a21..1475a99 100644
  [[package]]
  name = "mailcraft"
 -version = "0.46.0"
-+version = "0.46.5"
++version = "0.46.6"
  dependencies = [
   "arboard",
   "blake2 0.11.0",
@@ -16,7 +16,7 @@ index fab8a21..1475a99 100644
  [[package]]
  name = "mailcraft-cli"
 -version = "0.46.0"
-+version = "0.46.5"
++version = "0.46.6"
  dependencies = [
   "chrono",
   "craft-control",
@@ -25,7 +25,7 @@ index fab8a21..1475a99 100644
  [[package]]
  name = "mailcraft-engine"
 -version = "0.46.0"
-+version = "0.46.5"
++version = "0.46.6"
  dependencies = [
   "aes-gcm 0.11.1",
   "craft-plist",
@@ -34,7 +34,7 @@ index fab8a21..1475a99 100644
  [[package]]
  name = "mailcraft-jmap"
 -version = "0.46.0"
-+version = "0.46.5"
++version = "0.46.6"
  dependencies = [
   "log",
   "mailcraft-mime",
@@ -43,7 +43,7 @@ index fab8a21..1475a99 100644
  [[package]]
  name = "mailcraft-keys"
 -version = "0.46.0"
-+version = "0.46.5"
++version = "0.46.6"
  dependencies = [
   "core-foundation 0.10.1",
   "cryptoki",
@@ -52,7 +52,7 @@ index fab8a21..1475a99 100644
  [[package]]
  name = "mailcraft-mapi"
 -version = "0.46.0"
-+version = "0.46.5"
++version = "0.46.6"
  dependencies = [
   "windows-registry 0.101.0",
   "winresource",
@@ -61,7 +61,7 @@ index fab8a21..1475a99 100644
  [[package]]
  name = "mailcraft-mime"
 -version = "0.46.0"
-+version = "0.46.5"
++version = "0.46.6"
  dependencies = [
   "craft-odf",
   "craft-opc",
@@ -70,7 +70,7 @@ index fab8a21..1475a99 100644
  [[package]]
  name = "mailcraft-model"
 -version = "0.46.0"
-+version = "0.46.5"
++version = "0.46.6"
  dependencies = [
   "chrono",
   "chrono-tz",
@@ -79,7 +79,7 @@ index fab8a21..1475a99 100644
  [[package]]
  name = "mailcraft-net"
 -version = "0.46.0"
-+version = "0.46.5"
++version = "0.46.6"
  dependencies = [
   "blake2 0.11.0",
   "cfb",
@@ -88,7 +88,7 @@ index fab8a21..1475a99 100644
  [[package]]
  name = "mailcraft-pgp"
 -version = "0.46.0"
-+version = "0.46.5"
++version = "0.46.6"
  dependencies = [
   "getrandom 0.4.4",
   "mailcraft-model",
@@ -97,7 +97,7 @@ index fab8a21..1475a99 100644
  [[package]]
  name = "mailcraft-print"
 -version = "0.46.0"
-+version = "0.46.5"
++version = "0.46.6"
  dependencies = [
   "harfrust 0.16.2",
   "image",
@@ -106,7 +106,7 @@ index fab8a21..1475a99 100644
  [[package]]
  name = "mailcraft-pst"
 -version = "0.46.0"
-+version = "0.46.5"
++version = "0.46.6"
  dependencies = [
   "craft-atomic",
   "log",
@@ -115,7 +115,7 @@ index fab8a21..1475a99 100644
  [[package]]
  name = "mailcraft-smime"
 -version = "0.46.0"
-+version = "0.46.5"
++version = "0.46.6"
  dependencies = [
   "aes 0.9.4",
   "aes-gcm 0.11.1",
@@ -124,7 +124,7 @@ index fab8a21..1475a99 100644
  [[package]]
  name = "mailcraft-store"
 -version = "0.46.0"
-+version = "0.46.5"
++version = "0.46.6"
  dependencies = [
   "craft-atomic",
   "dirs",
@@ -133,7 +133,7 @@ index fab8a21..1475a99 100644
  [[package]]
  name = "mailcraft-ui-egui"
 -version = "0.46.0"
-+version = "0.46.5"
++version = "0.46.6"
  dependencies = [
   "accesskit_consumer",
   "craft-heif",
@@ -142,7 +142,7 @@ index fab8a21..1475a99 100644
  [[package]]
  name = "mailcraft-web"
 -version = "0.46.0"
-+version = "0.46.5"
++version = "0.46.6"
  dependencies = [
   "eframe",
   "egui",
@@ -151,12 +151,12 @@ index fab8a21..1475a99 100644
  [[package]]
  name = "xtask"
 -version = "0.46.0"
-+version = "0.46.5"
++version = "0.46.6"
  dependencies = [
   "icu_normalizer",
   "png",
 diff --git a/Cargo.toml b/Cargo.toml
-index 59ad97d..839fbec 100644
+index 59ad97d..1278f5c 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
 @@ -5,7 +5,7 @@ members = ["crates/*", "apps/*", "xtask"]
@@ -164,7 +164,7 @@ index 59ad97d..839fbec 100644
  
  [workspace.package]
 -version = "0.46.0"
-+version = "0.46.5"
++version = "0.46.6"
  edition = "2024"
  license = "MIT OR Apache-2.0"
  rust-version = "1.98"
@@ -1165,7 +1165,7 @@ index c6c3e87..a7050b5 100644
      // `MAILCRAFT_UPDATE_KEY`.
      "RWQ8EKag3Naj3gC0lqpZDefK16t00l/3VO185Ey2T3i/gvy8TRqbJnye",
 diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
-index a4c8e53..5d10d67 100644
+index a4c8e53..c88ee39 100644
 --- a/crates/ui-egui/src/app.rs
 +++ b/crates/ui-egui/src/app.rs
 @@ -57,6 +57,9 @@ impl MailApp {
@@ -1188,6 +1188,16 @@ index a4c8e53..5d10d67 100644
              keeps_running,
              at_sign_in,
              mail_app,
+@@ -229,6 +235,9 @@ impl MailApp {
+             // A message opened by a command (a script's, a conversation's row in the reading
+             // pane) is brought into view in the list: it could be opened out of sight.
+             Ok(_) if id == "list.open" => self.ui.scroll_to_focus = true,
++            // Send / Receive shows the list from its top, where the newest mail is; the message
++            // being read stays open.
++            Ok(_) if matches!(id, "mail.sync" | "folder.sync") => self.ui.list_to_top = true,
+             // Done at once (Delete All, a folder deleted, into Deleted Items), with Undo where
+             // it's said: nothing asked first, as a message deleted.
+             Ok(v) if id == "folder.empty" && v.get("to").is_some() => {
 diff --git a/crates/ui-egui/src/app/actions.rs b/crates/ui-egui/src/app/actions.rs
 index 326a497..19fbb42 100644
 --- a/crates/ui-egui/src/app/actions.rs
@@ -1255,6 +1265,40 @@ index 5246806..96b8bac 100644
                      Ok(s.calendar_doc(from, to, *shown))
                  }
              };
+diff --git a/crates/ui-egui/src/app/chrome/caption.rs b/crates/ui-egui/src/app/chrome/caption.rs
+index acb9e28..8701d45 100644
+--- a/crates/ui-egui/src/app/chrome/caption.rs
++++ b/crates/ui-egui/src/app/chrome/caption.rs
+@@ -257,8 +257,14 @@ fn zones(w: Rect) -> [(Rect, ResizeDirection, CursorIcon); 8] {
+ /// of the window, under the right edge's zone, so pressing it resized the window instead
+ /// (found in review). Every scroll bar keeps the zone's width from its area's edge.
+ pub(crate) fn clear_scroll_bars(ctx: &egui::Context) {
+-    if ctx.global_style().spacing.scroll.bar_outer_margin != EDGE {
+-        ctx.all_styles_mut(|s| s.spacing.scroll.bar_outer_margin = EDGE);
++    // The bar moved in from the edge takes its room with it.
++    let room = crate::theme::BAR_ROOM + EDGE;
++    let scroll = ctx.global_style().spacing.scroll;
++    if scroll.bar_outer_margin != EDGE || scroll.floating_allocated_width != room {
++        ctx.all_styles_mut(|s| {
++            s.spacing.scroll.bar_outer_margin = EDGE;
++            s.spacing.scroll.floating_allocated_width = room;
++        });
+     }
+ }
+ 
+diff --git a/crates/ui-egui/src/app/chrome/ribbon.rs b/crates/ui-egui/src/app/chrome/ribbon.rs
+index 8ac75fe..0440937 100644
+--- a/crates/ui-egui/src/app/chrome/ribbon.rs
++++ b/crates/ui-egui/src/app/chrome/ribbon.rs
+@@ -133,6 +133,8 @@ impl MailApp {
+         // Its bar's line over the buttons' lower edge, as before: room for it made the ribbon taller
+         // in a narrow window than in a wide one.
+         ui.spacing_mut().scroll.floating_allocated_width = 0.0;
++        // Thin until pointed at: a wide one would lie over the buttons' names.
++        ui.spacing_mut().scroll.floating_width = 2.0;
+         egui::ScrollArea::horizontal().id_salt(("ribbon", ust.tab)).stick_to_right(rtl).show(ui, |ui| {
+             widgets::scrolled_row(ui, |ui| {
+                 ui.spacing_mut().item_spacing.x = 2.0;
 diff --git a/crates/ui-egui/src/app/chrome/ribbon/modules.rs b/crates/ui-egui/src/app/chrome/ribbon/modules.rs
 index 0bf65ef..1cf5022 100644
 --- a/crates/ui-egui/src/app/chrome/ribbon/modules.rs
@@ -1277,7 +1321,7 @@ index 0bf65ef..1cf5022 100644
          (CalMode::Schedule, Icon::ViewSchedule, "Schedule", "schedule"),
      ] {
 diff --git a/crates/ui-egui/src/app/state.rs b/crates/ui-egui/src/app/state.rs
-index 5ed67ee..51c6826 100644
+index 5ed67ee..c1a8fd6 100644
 --- a/crates/ui-egui/src/app/state.rs
 +++ b/crates/ui-egui/src/app/state.rs
 @@ -152,6 +152,14 @@ pub struct UiState {
@@ -1295,6 +1339,15 @@ index 5ed67ee..51c6826 100644
      /// The preview a plain click on a chip waits to show, and when: once the double-click time
      /// is out, as a double-click only opens the file (a click's preview showed behind it).
      pub attachment_click: Option<(MessageKey, usize, f64)>,
+@@ -202,6 +210,8 @@ pub struct UiState {
+     pub(crate) toast_undo: Option<(usize, u64, usize)>,
+     pub(crate) seen_notices: usize,
+     pub(crate) scroll_to_focus: bool,
++    /// Send / Receive was asked for: the message list goes to its top, where new mail comes in.
++    pub(crate) list_to_top: bool,
+     /// When the list's focus last moved by the keyboard: the row it's on takes the keyboard once
+     /// it's drawn (it may be scrolled into view first), so a screen reader reads the message
+     /// reached (issue #175).
 diff --git a/crates/ui-egui/src/app/windows.rs b/crates/ui-egui/src/app/windows.rs
 index 9d02986..604abd0 100644
 --- a/crates/ui-egui/src/app/windows.rs
@@ -2221,6 +2274,70 @@ index 8d5c970..48bdc5e 100644
  /// Turn motion on or off: egui's own (panels sliding, windows fading, smooth scrolling) too.
  pub fn set_enabled(ctx: &Context, on: bool) {
      if enabled(ctx) == on && ctx.global_style().animation_time == if on { NORMAL } else { 0.0 } {
+diff --git a/crates/ui-egui/src/look/theme.rs b/crates/ui-egui/src/look/theme.rs
+index e9dd3a4..7d51707 100644
+--- a/crates/ui-egui/src/look/theme.rs
++++ b/crates/ui-egui/src/look/theme.rs
+@@ -276,14 +276,15 @@ pub fn apply(ctx: &egui::Context, t: &Tokens) {
+         // Mac a mouse that scrolls smoothly counts as a trackpad, and what it pulled past the top
+         // or end of a pane stayed there, a third of the pane blank, while the pointer rested (#150).
+         s.spacing.scroll.kinetic.rubber_band = false;
+-        // A list or a pane with more to scroll to shows a thin bar at its edge while the pointer is
+-        // elsewhere too (egui's showed nothing until the pointer came over it, so nothing said there
+-        // was more); it widens under the pointer, as before. Its line has room of its own beside
+-        // what scrolls, so it isn't drawn over what's at the edge (a folder's unread count).
+-        // Quieter while the pointer is away (always at full strength, it was the darkest line on
+-        // screen), still there to say there's more.
+-        s.spacing.scroll.dormant_handle_opacity = s.spacing.scroll.active_handle_opacity * 0.4;
+-        s.spacing.scroll.floating_allocated_width = BAR_ROOM;
++        // A list or a pane with more to scroll to always shows its bar, as wide and as plain with
++        // the pointer elsewhere as under it, so where one is in the list is seen at a glance. It has
++        // room of its own beside what scrolls, so it isn't drawn over what's at the edge (a folder's
++        // unread count).
++        let scroll = &mut s.spacing.scroll;
++        scroll.floating_width = scroll.bar_width;
++        scroll.dormant_handle_opacity = scroll.active_handle_opacity;
++        scroll.dormant_background_opacity = scroll.active_background_opacity;
++        scroll.floating_allocated_width = BAR_ROOM;
+         s.text_styles.insert(egui::TextStyle::Body, egui::FontId::proportional(14.0));
+         s.text_styles.insert(egui::TextStyle::Button, egui::FontId::proportional(13.5));
+         s.text_styles.insert(egui::TextStyle::Small, egui::FontId::proportional(12.0));
+@@ -349,9 +350,9 @@ pub(crate) fn visuals(t: &Tokens) -> Visuals {
+ /// How full the light theme's letters are drawn ([`apply`]): coverage to this power.
+ pub(crate) const TEXT_GAMMA: f32 = 0.85;
+ 
+-/// The room a scroll area keeps beside what it scrolls for its bar's thin line, when it has more
++/// The room a scroll area keeps beside what it scrolls for its bar (as wide as the bar), when it has more
+ /// to scroll to.
+-pub(crate) const BAR_ROOM: f32 = 6.0;
++pub(crate) const BAR_ROOM: f32 = 10.0;
+ 
+ /// Quiet text on the ribbon that's still read as text (WCAG's 4.5:1 on the panes and the ribbon):
+ /// the label of a command that can't be used now (no message selected), told apart from one that
+diff --git a/crates/ui-egui/src/look/theme/tests.rs b/crates/ui-egui/src/look/theme/tests.rs
+index 9d91321..205241c 100644
+--- a/crates/ui-egui/src/look/theme/tests.rs
++++ b/crates/ui-egui/src/look/theme/tests.rs
+@@ -125,14 +125,15 @@ fn a_scroll_bar_shows_with_the_pointer_elsewhere() {
+     assert!(shown > 0, "no scroll bar drawn");
+ }
+ 
+-/// Audit S7: at rest the bar is quieter than under the pointer (at full strength always, it
+-/// was the darkest line on screen).
++/// At rest the bar is as wide and as plain as with the pointer over the pane, in room of its own.
+ #[test]
+-fn a_scroll_bar_at_rest_is_quiet() {
++fn a_scroll_bar_at_rest_is_wide_and_plain() {
+     let ctx = egui::Context::default();
+     apply(&ctx, &Tokens::light());
+     let scroll = ctx.global_style().spacing.scroll;
+-    assert!(scroll.dormant_handle_opacity > 0.0 && scroll.dormant_handle_opacity < scroll.active_handle_opacity * 0.5, "{scroll:?}");
++    assert_eq!(scroll.floating_width, scroll.bar_width);
++    assert!(scroll.dormant_handle_opacity >= scroll.active_handle_opacity && scroll.active_handle_opacity > 0.0, "{scroll:?}");
++    assert!(scroll.floating_allocated_width >= scroll.bar_width, "{scroll:?}");
+ }
+ 
+ /// Chinese, Japanese and Korean fallbacks sit on the main font's line; the others (Arabic and
 diff --git a/crates/ui-egui/src/panes/backstage.rs b/crates/ui-egui/src/panes/backstage.rs
 index b06e246..29f0e7a 100644
 --- a/crates/ui-egui/src/panes/backstage.rs
@@ -2592,6 +2709,25 @@ index 1dfea62..1a79347 100644
              let by = moving::quarters((drag.top_left.x - cr.min.x) / day.along(3600) * 3600.0);
              let ghost = cr.translate(vec2(day.along(by), 0.0));
              moving::ghost(ui, t, ghost, &format!("{} – {}", hm(it.start + by, s), hm(it.end + by, s)));
+diff --git a/crates/ui-egui/src/panes/list.rs b/crates/ui-egui/src/panes/list.rs
+index 36e316a..71057dc 100644
+--- a/crates/ui-egui/src/panes/list.rs
++++ b/crates/ui-egui/src/panes/list.rs
+@@ -476,7 +476,13 @@ fn list_body(s: &Session, st: &mut UiState, ui: &mut Ui, acts: &mut Vec<Action>)
+     let has_footer = s.more_on_server().is_some() || s.search.is_some();
+     // A page (Page Up, Page Down): the rows shown at once, less one kept in view.
+     st.list_page = ((ui.available_height() / mh.max(1.0)).floor() as u64).saturating_sub(1).max(1);
+-    egui::ScrollArea::vertical().auto_shrink(false).id_salt("list").show_viewport(ui, |ui, viewport| {
++    let mut area = egui::ScrollArea::vertical().auto_shrink(false).id_salt("list");
++    let to_top = std::mem::take(&mut st.list_to_top);
++    if to_top {
++        area = area.vertical_scroll_offset(0.0);
++    }
++    let scroll_to = scroll_to.filter(|_| !to_top);
++    area.show_viewport(ui, |ui, viewport| {
+         ui.set_height(total + if has_footer { FOOTER_H } else { 0.0 });
+         let origin = ui.min_rect().min;
+         let width = ui.available_width();
 diff --git a/crates/ui-egui/src/reading.rs b/crates/ui-egui/src/reading.rs
 index a8ee32b..338c7d4 100644
 --- a/crates/ui-egui/src/reading.rs
@@ -4260,6 +4396,66 @@ index 0000000..fa6cff8
 +    }
 +    assert_eq!(p.layout.len(), done.layout.len());
 +}
+diff --git a/crates/ui-egui/src/tests/selecting.rs b/crates/ui-egui/src/tests/selecting.rs
+index 7265d31..8d4e1e3 100644
+--- a/crates/ui-egui/src/tests/selecting.rs
++++ b/crates/ui-egui/src/tests/selecting.rs
+@@ -65,6 +65,42 @@ fn shift_arrows_select_from_the_keyboard() {
+     assert_eq!(a.session.selection, before);
+ }
+ 
++/// Send / Receive (F9, and its button's command) takes the list back to its top, where the newest
++/// mail is; the message being read stays open.
++#[test]
++fn send_receive_goes_to_the_top_of_the_list() {
++    let (mut a, _) = app("sync-to-top");
++    let ctx = egui::Context::default();
++    ctx.enable_accesskit();
++    let size = egui::vec2(1280.0, 420.0);
++    let first_row = |ctx: &egui::Context, a: &mut MailApp| {
++        for _ in 0..40 {
++            sized_frame(ctx, a, size, vec![]);
++        }
++        let mut rows: Vec<(f32, String)> = named(ctx, a, size)
++            .into_iter()
++            .filter(|n| n.role == Role::ListItem)
++            .filter_map(|n| Some((n.rect?.min.y, n.label.unwrap_or_default())))
++            .collect();
++        rows.sort_by(|x, y| x.0.total_cmp(&y.0));
++        rows.first().cloned().expect("a row")
++    };
++    let top = first_row(&ctx, &mut a);
++    for by_key in [true, false] {
++        sized_frame(&ctx, &mut a, size, vec![key(Key::End, Modifiers::NONE)]);
++        assert_ne!(first_row(&ctx, &mut a), top, "scrolled down");
++        let reading = a.session.reading.as_ref().map(|r| r.key.clone());
++        assert!(reading.is_some());
++        if by_key {
++            sized_frame(&ctx, &mut a, size, vec![key(Key::F9, Modifiers::NONE)]);
++        } else {
++            a.act(crate::app::Action::Run("folder.sync", json!({})));
++        }
++        assert_eq!(first_row(&ctx, &mut a), top, "back at the top");
++        assert_eq!(a.session.reading.as_ref().map(|r| r.key.clone()), reading, "still open");
++    }
++}
++
+ /// Shift+click selects from the row clicked first to the one Shift+clicked; right-clicking one
+ /// of them keeps them all selected, so the menu acts on all of them (opening the one clicked
+ /// selected it alone: Delete took just that one).
+@@ -186,10 +222,10 @@ fn the_menu_starts_with_a_row_of_icons() {
+     let names: Vec<&str> = icons.iter().map(|(l, _)| l.as_str()).collect();
+     assert_eq!(names, ["Reply", "Reply all", "Forward", "Archive", "Delete"]);
+     assert!(icons.windows(2).all(|w| (w[0].1.center().y - w[1].1.center().y).abs() < 1.0 && w[0].1.right() <= w[1].1.left()), "{icons:?}");
+-    // Not again under them.
++    // Not again under them, among the menu's items (a row of the list behind it has its own Delete).
+     let under: Vec<&str> = nodes
+         .iter()
+-        .filter(|n| n.rect.is_some_and(|r| r.top() >= open.top() - 1.0 && r.left() >= open.left() - 1.0 && r.right() <= open.right() + 1.0))
++        .filter(|n| n.rect.is_some_and(|r| r.top() >= open.top() - 1.0 && (r.left() - open.left()).abs() <= 1.0 && r.right() <= open.right() + 1.0))
+         .filter_map(|n| n.label.as_deref())
+         .collect();
+     for name in names {
 diff --git a/crates/ui-egui/src/tests/snapshots/views.txt b/crates/ui-egui/src/tests/snapshots/views.txt
 index f927ba5..603fc73 100644
 --- a/crates/ui-egui/src/tests/snapshots/views.txt

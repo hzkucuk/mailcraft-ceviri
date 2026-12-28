@@ -92,11 +92,16 @@ MailCraft Çeviri'yi kapat, `yedek/MailCraft.app`'i Uygulamalar'a geri taşı. �
 - Görevler de küçük takvime bırakılır (0.46.3): son tarih, başlangıç ve hatırlatma birlikte kayar (`task_moved`, `task.update` ile); büyük takvimde başka güne bırakılınca yerinde kalır.
 - Haftalık görünüm 13 gün (0.46.4): önceki cumadan sonraki çarşambaya (`WEEK_MARGIN`, `week_margin()`); takvimler yan yanayken 7 gün. Yazdırma ve boş saat arama yalnız asıl haftayı kullanır (`cal_days_proper()`).
 - Yeni etkinlik ve yeni görev pencereleri imleç başlıktayken açılır (0.46.5): `EventForm` ve `TaskForm` içinde `focus_title`, yalnız bir kez.
-- Sürümler: 0.46.2, 0.46.3, 0.46.4, 0.46.5.
+- Sürümler: 0.46.2, 0.46.3, 0.46.4. 0.46.5 ayrıca yayımlanmadı, 0.46.6'nın içinde.
 
-## Durum: rafta (25 Aralık 2026)
+## Kaydırma (28 Aralık 2026, kullanıcı istedi)
 
-- Son sürüm: v0.46.5 (Windows x64 ve ARM, Mac, Linux). Yalnız bir sorun çıkarsa ya da kullanıcı isterse dokunulur.
+- Kaydırma çubukları hep geniş ve belirgin (`look/theme.rs`, `BAR_ROOM`); yalnız düğme şeridininki ince. Çubuk kendi yerinde durur, yazının üstüne binmez.
+- Gönder/Al ve "Klasörü güncelle" posta listesini en üste alır (`list_to_top`); okunan posta açık kalır.
+
+## Durum: rafta (28 Aralık 2026)
+
+- Son sürüm: v0.46.6 (Windows x64 ve ARM, Mac, Linux). Yalnız bir sorun çıkarsa ya da kullanıcı isterse dokunulur.
 - Denendi: 0.46.0'dan 0.46.1'e kendiliğinden güncelleme (Mac; Windows ARM, taşınabilir kopya), Windows'ta hazır ses kaydıyla dikte, Mac'te Hotmail girişi.
 - Denenmedi: Windows'ta gerçek mikrofonla dikte; `.msi` ve Linux paketlerinin kendiliğinden güncellenmesi; x64 Windows sürümü gerçek bilgisayarda.
 - Eklemelerimizin simgesi: `belge/resimler/simge.svg` (README ve belgede). Programın Hakkında sayfasında yok; sonraki sürüm çıkarsa eklenebilir.
