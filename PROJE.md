@@ -106,10 +106,12 @@ MailCraft Çeviri'yi kapat, `yedek/MailCraft.app`'i Uygulamalar'a geri taşı. �
 - Sol ağaçta klasörün altında görünür (`panes/nav/kept.rs`, `app/files/kept.rs`): açma (salt okunur kopya), kopyalama, sürükleme (başka klasöre, yazılan iletiye, pencere dışına), silme (sorar, geri alınmaz).
 - Posta klasörü yeniden adlandırılınca dosyalar da gider; klasör silinirse dosyalar hesabın altında eski adıyla görünmeye devam eder.
 - Yalnız çevrimiçi kullanılan hesap dosya almaz: kapanınca kaybolurdu.
+- Posta listesinde de görünür (0.46.9, 29 Aralık 2026, kullanıcı istedi): postaların üstünde, katlanan "Dosyalar" başlığıyla (`Listed`, `panes/nav/kept.rs`; `panes/list.rs`). Aramada, süzgeçte ve birleşik gelen kutusunda görünmez.
+- Tek tık okuma alanında önizler (0.46.9, kullanıcı istedi): `reading/attachments/kept.rs`, eklerin önizlemesiyle aynı çizim; en çok 40 MB. Posta seçimini kaldırır ki "Sil" görünmeyen bir postayı silmesin. UTF-8 olmayan metin Windows-1254 sayılır.
 
-## Durum: rafta (28 Aralık 2026)
+## Durum: rafta (29 Aralık 2026)
 
-- Son sürüm: v0.46.8 (Windows x64 ve ARM, Mac, Linux). Yalnız bir sorun çıkarsa ya da kullanıcı isterse dokunulur.
+- Son sürüm: v0.46.9 (Windows x64 ve ARM, Mac, Linux). Yalnız bir sorun çıkarsa ya da kullanıcı isterse dokunulur.
 - Denendi: 0.46.0'dan 0.46.1'e kendiliğinden güncelleme (Mac; Windows ARM, taşınabilir kopya), Windows'ta hazır ses kaydıyla dikte, Mac'te Hotmail girişi.
 - Denenmedi: Windows'ta gerçek mikrofonla dikte; `.msi` ve Linux paketlerinin kendiliğinden güncellenmesi; x64 Windows sürümü gerçek bilgisayarda.
 - Eklemelerimizin simgesi: `belge/resimler/simge.svg` (README ve belgede). Programın Hakkında sayfasında yok; sonraki sürüm çıkarsa eklenebilir.

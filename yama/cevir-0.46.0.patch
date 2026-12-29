@@ -1,5 +1,5 @@
 diff --git a/Cargo.lock b/Cargo.lock
-index fab8a21..ececedf 100644
+index fab8a21..05dd01e 100644
 --- a/Cargo.lock
 +++ b/Cargo.lock
 @@ -4264,7 +4264,7 @@ dependencies = [
@@ -7,7 +7,7 @@ index fab8a21..ececedf 100644
  [[package]]
  name = "mailcraft"
 -version = "0.46.0"
-+version = "0.46.8"
++version = "0.46.9"
  dependencies = [
   "arboard",
   "blake2 0.11.0",
@@ -16,7 +16,7 @@ index fab8a21..ececedf 100644
  [[package]]
  name = "mailcraft-cli"
 -version = "0.46.0"
-+version = "0.46.8"
++version = "0.46.9"
  dependencies = [
   "chrono",
   "craft-control",
@@ -25,7 +25,7 @@ index fab8a21..ececedf 100644
  [[package]]
  name = "mailcraft-engine"
 -version = "0.46.0"
-+version = "0.46.8"
++version = "0.46.9"
  dependencies = [
   "aes-gcm 0.11.1",
   "craft-plist",
@@ -34,7 +34,7 @@ index fab8a21..ececedf 100644
  [[package]]
  name = "mailcraft-jmap"
 -version = "0.46.0"
-+version = "0.46.8"
++version = "0.46.9"
  dependencies = [
   "log",
   "mailcraft-mime",
@@ -43,7 +43,7 @@ index fab8a21..ececedf 100644
  [[package]]
  name = "mailcraft-keys"
 -version = "0.46.0"
-+version = "0.46.8"
++version = "0.46.9"
  dependencies = [
   "core-foundation 0.10.1",
   "cryptoki",
@@ -52,7 +52,7 @@ index fab8a21..ececedf 100644
  [[package]]
  name = "mailcraft-mapi"
 -version = "0.46.0"
-+version = "0.46.8"
++version = "0.46.9"
  dependencies = [
   "windows-registry 0.101.0",
   "winresource",
@@ -61,7 +61,7 @@ index fab8a21..ececedf 100644
  [[package]]
  name = "mailcraft-mime"
 -version = "0.46.0"
-+version = "0.46.8"
++version = "0.46.9"
  dependencies = [
   "craft-odf",
   "craft-opc",
@@ -70,7 +70,7 @@ index fab8a21..ececedf 100644
  [[package]]
  name = "mailcraft-model"
 -version = "0.46.0"
-+version = "0.46.8"
++version = "0.46.9"
  dependencies = [
   "chrono",
   "chrono-tz",
@@ -79,7 +79,7 @@ index fab8a21..ececedf 100644
  [[package]]
  name = "mailcraft-net"
 -version = "0.46.0"
-+version = "0.46.8"
++version = "0.46.9"
  dependencies = [
   "blake2 0.11.0",
   "cfb",
@@ -88,7 +88,7 @@ index fab8a21..ececedf 100644
  [[package]]
  name = "mailcraft-pgp"
 -version = "0.46.0"
-+version = "0.46.8"
++version = "0.46.9"
  dependencies = [
   "getrandom 0.4.4",
   "mailcraft-model",
@@ -97,7 +97,7 @@ index fab8a21..ececedf 100644
  [[package]]
  name = "mailcraft-print"
 -version = "0.46.0"
-+version = "0.46.8"
++version = "0.46.9"
  dependencies = [
   "harfrust 0.16.2",
   "image",
@@ -106,7 +106,7 @@ index fab8a21..ececedf 100644
  [[package]]
  name = "mailcraft-pst"
 -version = "0.46.0"
-+version = "0.46.8"
++version = "0.46.9"
  dependencies = [
   "craft-atomic",
   "log",
@@ -115,7 +115,7 @@ index fab8a21..ececedf 100644
  [[package]]
  name = "mailcraft-smime"
 -version = "0.46.0"
-+version = "0.46.8"
++version = "0.46.9"
  dependencies = [
   "aes 0.9.4",
   "aes-gcm 0.11.1",
@@ -124,7 +124,7 @@ index fab8a21..ececedf 100644
  [[package]]
  name = "mailcraft-store"
 -version = "0.46.0"
-+version = "0.46.8"
++version = "0.46.9"
  dependencies = [
   "craft-atomic",
   "dirs",
@@ -138,7 +138,7 @@ index fab8a21..ececedf 100644
  [[package]]
  name = "mailcraft-ui-egui"
 -version = "0.46.0"
-+version = "0.46.8"
++version = "0.46.9"
  dependencies = [
   "accesskit_consumer",
   "craft-heif",
@@ -147,7 +147,7 @@ index fab8a21..ececedf 100644
  [[package]]
  name = "mailcraft-web"
 -version = "0.46.0"
-+version = "0.46.8"
++version = "0.46.9"
  dependencies = [
   "eframe",
   "egui",
@@ -156,12 +156,12 @@ index fab8a21..ececedf 100644
  [[package]]
  name = "xtask"
 -version = "0.46.0"
-+version = "0.46.8"
++version = "0.46.9"
  dependencies = [
   "icu_normalizer",
   "png",
 diff --git a/Cargo.toml b/Cargo.toml
-index 59ad97d..e0f0abf 100644
+index 59ad97d..418a71c 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
 @@ -5,7 +5,7 @@ members = ["crates/*", "apps/*", "xtask"]
@@ -169,7 +169,7 @@ index 59ad97d..e0f0abf 100644
  
  [workspace.package]
 -version = "0.46.0"
-+version = "0.46.8"
++version = "0.46.9"
  edition = "2024"
  license = "MIT OR Apache-2.0"
  rust-version = "1.98"
@@ -1656,10 +1656,10 @@ index 6f1d689..0e96578 100644
  # The data files' caches count their use (`Store::cache_use`), for measuring: the import bench.
 diff --git a/crates/store/src/kept_files.rs b/crates/store/src/kept_files.rs
 new file mode 100644
-index 0000000..508000b
+index 0000000..3e99994
 --- /dev/null
 +++ b/crates/store/src/kept_files.rs
-@@ -0,0 +1,440 @@
+@@ -0,0 +1,459 @@
 +//! Files of the user's own kept with an account's mail folders: any file, or a folder of files,
 +//! dropped on a mail folder. They're in the account's data file with its mail (under `files`),
 +//! never on its server: `files.json` lists them, and each one's bytes are under its number, in
@@ -2027,6 +2027,25 @@ index 0000000..508000b
 +        if moved { self.save_kept(account, &list, &[]) } else { Ok(()) }
 +    }
 +
++    /// What kept file `id` holds, to be shown; `None` for a folder, or a file of more than `most`
++    /// bytes.
++    pub fn kept_bytes(&self, account: &str, id: u64, most: usize) -> Said<Option<Vec<u8>>> {
++        let list = self.kept_list(account).map_err(said)?;
++        let f = list.get(id).ok_or("it's gone")?;
++        if f.dir || f.size > most as u64 {
++            return Ok(None);
++        }
++        let mut out = Vec::new();
++        for n in 0..f.parts {
++            out.extend(self.files.read(&self.part_path(account, f.id, n)).map_err(|e| format!("{}: {e}", f.name))?);
++            // (The list may say less than there is.)
++            if out.len() > most {
++                return Ok(None);
++            }
++        }
++        Ok(Some(out))
++    }
++
 +    /// Kept file `id` written into the folder `dir` on disk, for another program, with what's in
 +    /// it: where it is.
 +    #[cfg(not(target_arch = "wasm32"))]
@@ -2102,10 +2121,10 @@ index 0000000..508000b
 +mod tests;
 diff --git a/crates/store/src/kept_files/tests.rs b/crates/store/src/kept_files/tests.rs
 new file mode 100644
-index 0000000..37ba3a3
+index 0000000..0d20650
 --- /dev/null
 +++ b/crates/store/src/kept_files/tests.rs
-@@ -0,0 +1,103 @@
+@@ -0,0 +1,106 @@
 +use super::*;
 +
 +fn temp(name: &str) -> PathBuf {
@@ -2151,6 +2170,9 @@ index 0000000..37ba3a3
 +    assert_eq!(kept.iter().find(|f| f.name == "\u{f6}zet.pdf").unwrap().size, big.len() as u64);
 +    let out = dir.join("out");
 +    assert_eq!(fs::read(s.kept_out("a", id("\u{f6}zet.pdf"), &out).unwrap()).unwrap(), big);
++    assert_eq!(s.kept_bytes("a", id("\u{f6}zet.pdf"), big.len()).unwrap().unwrap(), big);
++    assert_eq!(s.kept_bytes("a", id("\u{f6}zet.pdf"), big.len() - 1), Ok(None), "too big to show");
++    assert_eq!(s.kept_bytes("a", id("Belgeler"), big.len()), Ok(None));
 +    let folder = s.kept_out("a", id("Belgeler"), &out).unwrap();
 +    assert_eq!(fs::read(folder.join("bir.txt")).unwrap(), b"bir");
 +    assert_eq!(fs::read(folder.join("alt/bos.txt")).unwrap(), b"");
@@ -2850,10 +2872,10 @@ index d81493b..f351c68 100644
          }
 diff --git a/crates/ui-egui/src/app/files/kept.rs b/crates/ui-egui/src/app/files/kept.rs
 new file mode 100644
-index 0000000..7b31e85
+index 0000000..c1b2656
 --- /dev/null
 +++ b/crates/ui-egui/src/app/files/kept.rs
-@@ -0,0 +1,112 @@
+@@ -0,0 +1,122 @@
 +//! What's done with the user's own files kept in the folder pane (`panes/nav/kept.rs`): opened,
 +//! copied, attached, moved, dragged out and deleted.
 +
@@ -2871,6 +2893,9 @@ index 0000000..7b31e85
 +}
 +
 +pub enum KeptDo {
++    /// In the reading pane, in place of the message selected (which isn't any more: Delete and
++    /// the ribbon are never about mail that's out of sight).
++    Show,
 +    /// With the app for its kind: a copy, which that app can't save over (nothing would bring
 +    /// what's saved in it back).
 +    Open,
@@ -2893,6 +2918,13 @@ index 0000000..7b31e85
 +    pub(crate) fn kept(&mut self, k: Kept) {
 +        let Kept { account, id, what } = k;
 +        let done = match what {
++            KeptDo::Show => {
++                if !self.ui.kept_shown.as_ref().is_some_and(|k| k.id == id && k.account == account) || self.session.reading.is_some() {
++                    self.run("list.selectNone", json!({}));
++                    self.ui.kept_shown = crate::reading::ShownKept::read(&self.session, &account, id);
++                }
++                Ok(())
++            }
 +            KeptDo::Delete => self.session.remove_kept(&account, id),
 +            KeptDo::Move { account: to, folder, within } => {
 +                // Where it is already: nothing to do (and no "(2)").
@@ -3003,11 +3035,15 @@ index d05b133..edba1d4 100644
              return true;
          }
 diff --git a/crates/ui-egui/src/app/state.rs b/crates/ui-egui/src/app/state.rs
-index 5ed67ee..01c4fd4 100644
+index 5ed67ee..f69c3d7 100644
 --- a/crates/ui-egui/src/app/state.rs
 +++ b/crates/ui-egui/src/app/state.rs
-@@ -152,6 +152,14 @@ pub struct UiState {
+@@ -150,8 +150,18 @@ pub struct UiState {
+     pub attachment_view: Option<(MessageKey, usize)>,
+     /// The attachment previewed, as it was read to show it.
      pub(crate) attachment_shown: Option<reading::ShownAttachment>,
++    /// The user's own file, kept with a folder, shown in the reading pane (a click on its row).
++    pub(crate) kept_shown: Option<reading::ShownKept>,
      /// The messages shown formatted or as plain text for themselves, not by the setting.
      pub(crate) shown_as: reading::body::ShownAs,
 +    /// Whether messages can be translated here, and the translations asked for.
@@ -3021,7 +3057,7 @@ index 5ed67ee..01c4fd4 100644
      /// The preview a plain click on a chip waits to show, and when: once the double-click time
      /// is out, as a double-click only opens the file (a click's preview showed behind it).
      pub attachment_click: Option<(MessageKey, usize, f64)>,
-@@ -202,6 +210,13 @@ pub struct UiState {
+@@ -202,6 +212,13 @@ pub struct UiState {
      pub(crate) toast_undo: Option<(usize, u64, usize)>,
      pub(crate) seen_notices: usize,
      pub(crate) scroll_to_focus: bool,
@@ -3399,7 +3435,7 @@ index 02a4197..270db50 100644
          date_pick::date_field(ui, t, "task-start", &mut f.start, f.dates, Some(tl!("None")));
          time_kept(ui, t, &f.start, &f.start_time);
 diff --git a/crates/ui-egui/src/i18n/ar.tsv b/crates/ui-egui/src/i18n/ar.tsv
-index cfa3ccf..4deb2e7 100644
+index cfa3ccf..31311a8 100644
 --- a/crates/ui-egui/src/i18n/ar.tsv
 +++ b/crates/ui-egui/src/i18n/ar.tsv
 @@ -522,6 +522,7 @@ letter	Sun	ح
@@ -3410,7 +3446,7 @@ index cfa3ccf..4deb2e7 100644
  	Your answer:	ردك:
  	{from} {month_from} – {to} {month} {year}	{from} {month_from} – {to} {month} {year}
  	{from} – {to} {month} {year}	{from} – {to} {month} {year}
-@@ -2892,3 +2893,29 @@ count	occurrences	مرات
+@@ -2892,3 +2893,30 @@ count	occurrences	مرات
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	جلب بريده مفتاحًا آخر غير الذي استوردته، {fingerprint}: لا يُستخدم إلا بعد أن تؤكده.
  	Checking OpenPGP keys	جارٍ فحص مفاتيح OpenPGP
  	Importing your OpenPGP key	جارٍ استيراد مفتاح OpenPGP الخاص بك
@@ -3440,8 +3476,9 @@ index cfa3ccf..4deb2e7 100644
 +	This copy's page	صفحة MailCraft Çeviri
 +	Move to a date…	نقل إلى تاريخ…
 +	Copy to a date…	نسخ إلى تاريخ…
++	Files	الملفات
 diff --git a/crates/ui-egui/src/i18n/de.tsv b/crates/ui-egui/src/i18n/de.tsv
-index a3aecb8..7a9dc4b 100644
+index a3aecb8..9afff52 100644
 --- a/crates/ui-egui/src/i18n/de.tsv
 +++ b/crates/ui-egui/src/i18n/de.tsv
 @@ -514,6 +514,7 @@
@@ -3452,7 +3489,7 @@ index a3aecb8..7a9dc4b 100644
  	Your answer:	Ihre Antwort:
  	{from} {month_from} – {to} {month} {year}	{from}. {month_from} – {to}. {month} {year}
  	{from} – {to} {month} {year}	{from}.–{to}. {month} {year}
-@@ -2888,3 +2889,29 @@ count	occurrences	Terminen
+@@ -2888,3 +2889,30 @@ count	occurrences	Terminen
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	Seine Mail brachte einen anderen Schlüssel als den, den Sie importiert haben, {fingerprint}: Er wird erst verwendet, wenn Sie ihn bestätigen.
  	Checking OpenPGP keys	OpenPGP-Schlüssel werden geprüft
  	Importing your OpenPGP key	Ihr OpenPGP-Schlüssel wird importiert
@@ -3482,8 +3519,9 @@ index a3aecb8..7a9dc4b 100644
 +	This copy's page	Seite von MailCraft Çeviri
 +	Move to a date…	Auf ein Datum verschieben…
 +	Copy to a date…	Auf ein Datum kopieren…
++	Files	Dateien
 diff --git a/crates/ui-egui/src/i18n/es.tsv b/crates/ui-egui/src/i18n/es.tsv
-index 8715679..7d04ad8 100644
+index 8715679..244e2e6 100644
 --- a/crates/ui-egui/src/i18n/es.tsv
 +++ b/crates/ui-egui/src/i18n/es.tsv
 @@ -514,6 +514,7 @@
@@ -3494,7 +3532,7 @@ index 8715679..7d04ad8 100644
  	Your answer:	Tu respuesta:
  	{from} {month_from} – {to} {month} {year}	{from} de {month_from} – {to} de {month} de {year}
  	{from} – {to} {month} {year}	{from}–{to} de {month} de {year}
-@@ -2888,3 +2889,29 @@ count	occurrences	repeticiones
+@@ -2888,3 +2889,30 @@ count	occurrences	repeticiones
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	Su correo trajo otra clave distinta de la que importó, {fingerprint}: solo se usa cuando la confirme.
  	Checking OpenPGP keys	Comprobando claves OpenPGP
  	Importing your OpenPGP key	Importando su clave OpenPGP
@@ -3524,8 +3562,9 @@ index 8715679..7d04ad8 100644
 +	This copy's page	Página de MailCraft Çeviri
 +	Move to a date…	Mover a una fecha…
 +	Copy to a date…	Copiar a una fecha…
++	Files	Archivos
 diff --git a/crates/ui-egui/src/i18n/fr.tsv b/crates/ui-egui/src/i18n/fr.tsv
-index a4616ea..8c32224 100644
+index a4616ea..e48f0bb 100644
 --- a/crates/ui-egui/src/i18n/fr.tsv
 +++ b/crates/ui-egui/src/i18n/fr.tsv
 @@ -514,6 +514,7 @@
@@ -3536,7 +3575,7 @@ index a4616ea..8c32224 100644
  	Your answer:	Votre réponse :
  	{from} {month_from} – {to} {month} {year}	{from} {month_from} – {to} {month} {year}
  	{from} – {to} {month} {year}	{from} – {to} {month} {year}
-@@ -2888,3 +2889,29 @@ count	occurrences	occurrences
+@@ -2888,3 +2889,30 @@ count	occurrences	occurrences
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	Son courrier a apporté une autre clé que celle que vous avez importée, {fingerprint} : elle n'est utilisée qu'une fois que vous la confirmez.
  	Checking OpenPGP keys	Vérification des clés OpenPGP
  	Importing your OpenPGP key	Importation de votre clé OpenPGP
@@ -3566,8 +3605,9 @@ index a4616ea..8c32224 100644
 +	This copy's page	Page de MailCraft Çeviri
 +	Move to a date…	Déplacer vers une date…
 +	Copy to a date…	Copier vers une date…
++	Files	Fichiers
 diff --git a/crates/ui-egui/src/i18n/he.tsv b/crates/ui-egui/src/i18n/he.tsv
-index 52dd92c..aa9e0a8 100644
+index 52dd92c..d18130a 100644
 --- a/crates/ui-egui/src/i18n/he.tsv
 +++ b/crates/ui-egui/src/i18n/he.tsv
 @@ -513,6 +513,7 @@
@@ -3578,7 +3618,7 @@ index 52dd92c..aa9e0a8 100644
  	Your answer:	התשובה שלך:
  	{from} {month_from} – {to} {month} {year}	{from} {month_from} – {to} {month} {year}
  	{from} – {to} {month} {year}	{from} – {to} {month} {year}
-@@ -2883,3 +2884,29 @@ count	occurrences	פעמים
+@@ -2883,3 +2884,30 @@ count	occurrences	פעמים
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	הדואר שלהם הביא מפתח אחר מזה שייבאתם, {fingerprint}: הוא ישמש רק אחרי שתאשרו אותו.
  	Checking OpenPGP keys	בודק מפתחות OpenPGP
  	Importing your OpenPGP key	מייבא את מפתח ה-OpenPGP שלך
@@ -3608,8 +3648,9 @@ index 52dd92c..aa9e0a8 100644
 +	This copy's page	הדף של MailCraft Çeviri
 +	Move to a date…	העבר לתאריך…
 +	Copy to a date…	העתק לתאריך…
++	Files	קבצים
 diff --git a/crates/ui-egui/src/i18n/hu.tsv b/crates/ui-egui/src/i18n/hu.tsv
-index af6ab7d..8ae6321 100644
+index af6ab7d..3ebacef 100644
 --- a/crates/ui-egui/src/i18n/hu.tsv
 +++ b/crates/ui-egui/src/i18n/hu.tsv
 @@ -514,6 +514,7 @@
@@ -3620,7 +3661,7 @@ index af6ab7d..8ae6321 100644
  	Your answer:	Válaszod:
  	{from} {month_from} – {to} {month} {year}	{year}. {month_from} {from}. – {month} {to}.
  	{from} – {to} {month} {year}	{year}. {month} {from}–{to}.
-@@ -2888,3 +2889,29 @@ count	occurrences	előfordulás
+@@ -2888,3 +2889,30 @@ count	occurrences	előfordulás
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	A levele más kulcsot hozott, mint amit importált, {fingerprint}: csak akkor használja, ha megerősíti.
  	Checking OpenPGP keys	OpenPGP-kulcsok ellenőrzése
  	Importing your OpenPGP key	Az OpenPGP-kulcs importálása
@@ -3650,8 +3691,9 @@ index af6ab7d..8ae6321 100644
 +	This copy's page	A MailCraft Çeviri oldala
 +	Move to a date…	Áthelyezés dátumra…
 +	Copy to a date…	Másolás dátumra…
++	Files	Fájlok
 diff --git a/crates/ui-egui/src/i18n/it.tsv b/crates/ui-egui/src/i18n/it.tsv
-index c389abe..a0824d1 100644
+index c389abe..8ffba4f 100644
 --- a/crates/ui-egui/src/i18n/it.tsv
 +++ b/crates/ui-egui/src/i18n/it.tsv
 @@ -513,6 +513,7 @@
@@ -3662,7 +3704,7 @@ index c389abe..a0824d1 100644
  	Your answer:	La tua risposta:
  	{from} {month_from} – {to} {month} {year}	{from} {month_from} – {to} {month} {year}
  	{from} – {to} {month} {year}	{from}–{to} {month} {year}
-@@ -2887,3 +2888,29 @@ count	occurrences	ripetizioni
+@@ -2887,3 +2888,30 @@ count	occurrences	ripetizioni
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	La sua posta ha portato una chiave diversa da quella che hai importato, {fingerprint}: viene usata solo quando la confermi.
  	Checking OpenPGP keys	Verifica delle chiavi OpenPGP
  	Importing your OpenPGP key	Importazione della tua chiave OpenPGP
@@ -3692,8 +3734,9 @@ index c389abe..a0824d1 100644
 +	This copy's page	Pagina di MailCraft Çeviri
 +	Move to a date…	Sposta a una data…
 +	Copy to a date…	Copia a una data…
++	Files	File
 diff --git a/crates/ui-egui/src/i18n/ja.tsv b/crates/ui-egui/src/i18n/ja.tsv
-index 2b59af8..64fc9c6 100644
+index 2b59af8..987edfa 100644
 --- a/crates/ui-egui/src/i18n/ja.tsv
 +++ b/crates/ui-egui/src/i18n/ja.tsv
 @@ -513,6 +513,7 @@
@@ -3704,7 +3747,7 @@ index 2b59af8..64fc9c6 100644
  	Your answer:	回答:
  	{from} {month_from} – {to} {month} {year}	{year}年{month_from}{from}日～{month}{to}日
  	{from} – {to} {month} {year}	{year}年{month}{from}日～{to}日
-@@ -2884,3 +2885,29 @@ count	occurrences	回
+@@ -2884,3 +2885,30 @@ count	occurrences	回
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	このメールは、インポート済みの鍵とは別の鍵 {fingerprint} を届けました。確認するまで使われません。
  	Checking OpenPGP keys	OpenPGP 鍵を確認しています
  	Importing your OpenPGP key	OpenPGP 鍵をインポートしています
@@ -3734,8 +3777,9 @@ index 2b59af8..64fc9c6 100644
 +	This copy's page	MailCraft Çeviri のページ
 +	Move to a date…	指定の日付に移動…
 +	Copy to a date…	指定の日付にコピー…
++	Files	ファイル
 diff --git a/crates/ui-egui/src/i18n/ko.tsv b/crates/ui-egui/src/i18n/ko.tsv
-index 30f2e56..27beb36 100644
+index 30f2e56..1f565ff 100644
 --- a/crates/ui-egui/src/i18n/ko.tsv
 +++ b/crates/ui-egui/src/i18n/ko.tsv
 @@ -513,6 +513,7 @@
@@ -3746,7 +3790,7 @@ index 30f2e56..27beb36 100644
  	Your answer:	응답:
  	{from} {month_from} – {to} {month} {year}	{year}년 {month_from} {from}일 – {month} {to}일
  	{from} – {to} {month} {year}	{year}년 {month} {from}일 – {to}일
-@@ -2887,3 +2888,29 @@ count	occurrences	회
+@@ -2887,3 +2888,30 @@ count	occurrences	회
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	메일에 가져온 키와 다른 키 {fingerprint}가 함께 왔습니다. 확인해야만 사용됩니다.
  	Checking OpenPGP keys	OpenPGP 키 확인 중
  	Importing your OpenPGP key	OpenPGP 키 가져오는 중
@@ -3776,8 +3820,9 @@ index 30f2e56..27beb36 100644
 +	This copy's page	MailCraft Çeviri 페이지
 +	Move to a date…	날짜로 옮기기…
 +	Copy to a date…	날짜로 복사…
++	Files	파일
 diff --git a/crates/ui-egui/src/i18n/nl.tsv b/crates/ui-egui/src/i18n/nl.tsv
-index ac48ebd..95a763c 100644
+index ac48ebd..b99fa70 100644
 --- a/crates/ui-egui/src/i18n/nl.tsv
 +++ b/crates/ui-egui/src/i18n/nl.tsv
 @@ -513,6 +513,7 @@
@@ -3788,7 +3833,7 @@ index ac48ebd..95a763c 100644
  	Your answer:	Je antwoord:
  	{from} {month_from} – {to} {month} {year}	{from} {month_from} – {to} {month} {year}
  	{from} – {to} {month} {year}	{from} – {to} {month} {year}
-@@ -2883,3 +2884,29 @@ count	occurrences	keer
+@@ -2883,3 +2884,30 @@ count	occurrences	keer
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	Hun mail bracht een andere sleutel dan die je hebt geïmporteerd, {fingerprint}: die wordt pas gebruikt als je hem bevestigt.
  	Checking OpenPGP keys	OpenPGP-sleutels controleren
  	Importing your OpenPGP key	Je OpenPGP-sleutel importeren
@@ -3818,8 +3863,9 @@ index ac48ebd..95a763c 100644
 +	This copy's page	Pagina van MailCraft Çeviri
 +	Move to a date…	Verplaatsen naar een datum…
 +	Copy to a date…	Kopiëren naar een datum…
++	Files	Bestanden
 diff --git a/crates/ui-egui/src/i18n/pl.tsv b/crates/ui-egui/src/i18n/pl.tsv
-index 624a427..fa2a282 100644
+index 624a427..135434e 100644
 --- a/crates/ui-egui/src/i18n/pl.tsv
 +++ b/crates/ui-egui/src/i18n/pl.tsv
 @@ -513,6 +513,7 @@
@@ -3830,7 +3876,7 @@ index 624a427..fa2a282 100644
  	Your answer:	Twoja odpowiedź:
  	{from} {month_from} – {to} {month} {year}	{from} {month_from} – {to} {month} {year}
  	{from} – {to} {month} {year}	{from}–{to} {month} {year}
-@@ -2901,3 +2902,29 @@ count	occurrences	wystąpieniach
+@@ -2901,3 +2902,30 @@ count	occurrences	wystąpieniach
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	Ich poczta przyniosła inny klucz niż ten, który zaimportowano, {fingerprint}: zostanie użyty dopiero po potwierdzeniu.
  	Checking OpenPGP keys	Sprawdzanie kluczy OpenPGP
  	Importing your OpenPGP key	Importowanie Twojego klucza OpenPGP
@@ -3860,8 +3906,9 @@ index 624a427..fa2a282 100644
 +	This copy's page	Strona MailCraft Çeviri
 +	Move to a date…	Przenieś na datę…
 +	Copy to a date…	Kopiuj na datę…
++	Files	Pliki
 diff --git a/crates/ui-egui/src/i18n/pt-br.tsv b/crates/ui-egui/src/i18n/pt-br.tsv
-index 360711d..7b76187 100644
+index 360711d..462be48 100644
 --- a/crates/ui-egui/src/i18n/pt-br.tsv
 +++ b/crates/ui-egui/src/i18n/pt-br.tsv
 @@ -514,6 +514,7 @@
@@ -3872,7 +3919,7 @@ index 360711d..7b76187 100644
  	Your answer:	Sua resposta:
  	{from} {month_from} – {to} {month} {year}	{from} de {month_from} – {to} de {month} de {year}
  	{from} – {to} {month} {year}	{from}–{to} de {month} de {year}
-@@ -2888,3 +2889,29 @@ count	occurrences	ocorrências
+@@ -2888,3 +2889,30 @@ count	occurrences	ocorrências
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	O e-mail trouxe outra chave que não a que você importou, {fingerprint}: ela só é usada depois que você a confirmar.
  	Checking OpenPGP keys	Verificando chaves OpenPGP
  	Importing your OpenPGP key	Importando sua chave OpenPGP
@@ -3902,8 +3949,9 @@ index 360711d..7b76187 100644
 +	This copy's page	Página do MailCraft Çeviri
 +	Move to a date…	Mover para uma data…
 +	Copy to a date…	Copiar para uma data…
++	Files	Arquivos
 diff --git a/crates/ui-egui/src/i18n/ro.tsv b/crates/ui-egui/src/i18n/ro.tsv
-index eefec96..caee898 100644
+index eefec96..2e97a4b 100644
 --- a/crates/ui-egui/src/i18n/ro.tsv
 +++ b/crates/ui-egui/src/i18n/ro.tsv
 @@ -512,6 +512,7 @@
@@ -3914,7 +3962,7 @@ index eefec96..caee898 100644
  	Your answer:	Răspunsul tău:
  	{from} {month_from} – {to} {month} {year}	{from} {month_from} – {to} {month} {year}
  	{from} – {to} {month} {year}	{from}–{to} {month} {year}
-@@ -2887,3 +2888,29 @@ count	occurrences	apariții
+@@ -2887,3 +2888,30 @@ count	occurrences	apariții
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	Mesajele lor au adus o altă cheie decât cea pe care ați importat-o, {fingerprint}: este folosită doar după ce o confirmați.
  	Checking OpenPGP keys	Se verifică cheile OpenPGP
  	Importing your OpenPGP key	Se importă cheia dvs. OpenPGP
@@ -3944,8 +3992,9 @@ index eefec96..caee898 100644
 +	This copy's page	Pagina MailCraft Çeviri
 +	Move to a date…	Mută la o dată…
 +	Copy to a date…	Copiază la o dată…
++	Files	Fișiere
 diff --git a/crates/ui-egui/src/i18n/ru.tsv b/crates/ui-egui/src/i18n/ru.tsv
-index 95fb2f5..40d4aa4 100644
+index 95fb2f5..396491e 100644
 --- a/crates/ui-egui/src/i18n/ru.tsv
 +++ b/crates/ui-egui/src/i18n/ru.tsv
 @@ -513,6 +513,7 @@
@@ -3956,7 +4005,7 @@ index 95fb2f5..40d4aa4 100644
  	Your answer:	Ваш ответ:
  	{from} {month_from} – {to} {month} {year}	{from} {month_from} – {to} {month} {year}
  	{from} – {to} {month} {year}	{from}–{to} {month} {year}
-@@ -2901,3 +2902,29 @@ count	occurrences	повторений
+@@ -2901,3 +2902,30 @@ count	occurrences	повторений
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	Его письма принесли другой ключ, не тот, что вы импортировали: {fingerprint}. Он будет использоваться только после подтверждения.
  	Checking OpenPGP keys	Проверка ключей OpenPGP
  	Importing your OpenPGP key	Импорт вашего ключа OpenPGP
@@ -3986,8 +4035,9 @@ index 95fb2f5..40d4aa4 100644
 +	This copy's page	Страница MailCraft Çeviri
 +	Move to a date…	Перенести на дату…
 +	Copy to a date…	Копировать на дату…
++	Files	Файлы
 diff --git a/crates/ui-egui/src/i18n/sk.tsv b/crates/ui-egui/src/i18n/sk.tsv
-index 6416391..306535a 100644
+index 6416391..95ab639 100644
 --- a/crates/ui-egui/src/i18n/sk.tsv
 +++ b/crates/ui-egui/src/i18n/sk.tsv
 @@ -514,6 +514,7 @@
@@ -3998,7 +4048,7 @@ index 6416391..306535a 100644
  	Your answer:	Vaša odpoveď:
  	{from} {month_from} – {to} {month} {year}	{from}. {month_from} – {to}. {month} {year}
  	{from} – {to} {month} {year}	{from}. – {to}. {month} {year}
-@@ -2902,3 +2903,29 @@ count	occurrences	opakovaní
+@@ -2902,3 +2903,30 @@ count	occurrences	opakovaní
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	Ich pošta priniesla iný kľúč než ten, ktorý ste importovali, {fingerprint}: použije sa, až keď ho potvrdíte.
  	Checking OpenPGP keys	Kontrolujú sa kľúče OpenPGP
  	Importing your OpenPGP key	Importuje sa váš kľúč OpenPGP
@@ -4028,8 +4078,9 @@ index 6416391..306535a 100644
 +	This copy's page	Stránka MailCraft Çeviri
 +	Move to a date…	Presunúť na dátum…
 +	Copy to a date…	Kopírovať na dátum…
++	Files	Súbory
 diff --git a/crates/ui-egui/src/i18n/tr.tsv b/crates/ui-egui/src/i18n/tr.tsv
-index efb232f..8a0b79d 100644
+index efb232f..4c5b085 100644
 --- a/crates/ui-egui/src/i18n/tr.tsv
 +++ b/crates/ui-egui/src/i18n/tr.tsv
 @@ -514,6 +514,7 @@
@@ -4040,7 +4091,7 @@ index efb232f..8a0b79d 100644
  	Your answer:	Yanıtınız:
  	{from} {month_from} – {to} {month} {year}	{from} {month_from} – {to} {month} {year}
  	{from} – {to} {month} {year}	{from} – {to} {month} {year}
-@@ -2888,3 +2889,29 @@ count	occurrences	kez
+@@ -2888,3 +2889,30 @@ count	occurrences	kez
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	Postaları içe aktardığınızdan başka bir anahtar getirdi, {fingerprint}: yalnızca siz onayladıktan sonra kullanılır.
  	Checking OpenPGP keys	OpenPGP anahtarları denetleniyor
  	Importing your OpenPGP key	OpenPGP anahtarınız içe aktarılıyor
@@ -4070,8 +4121,9 @@ index efb232f..8a0b79d 100644
 +	This copy's page	MailCraft Çeviri'nin sayfası
 +	Move to a date…	Şu tarihe taşı…
 +	Copy to a date…	Şu tarihe kopyala…
++	Files	Dosyalar
 diff --git a/crates/ui-egui/src/i18n/zh-hans.tsv b/crates/ui-egui/src/i18n/zh-hans.tsv
-index 4f5651d..630dd04 100644
+index 4f5651d..178d6df 100644
 --- a/crates/ui-egui/src/i18n/zh-hans.tsv
 +++ b/crates/ui-egui/src/i18n/zh-hans.tsv
 @@ -522,6 +522,7 @@ letter	Sun	日
@@ -4082,7 +4134,7 @@ index 4f5651d..630dd04 100644
  	Your answer:	你的答复:
  	{from} {month_from} – {to} {month} {year}	{year}年{month_from}{from}日 – {month}{to}日
  	{from} – {to} {month} {year}	{year}年{month}{from}日 – {to}日
-@@ -2893,3 +2894,29 @@ count	occurrences	次
+@@ -2893,3 +2894,30 @@ count	occurrences	次
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	其邮件带来了与你导入的不同的另一个密钥 {fingerprint}：只有在你确认后才会使用。
  	Checking OpenPGP keys	正在检查 OpenPGP 密钥
  	Importing your OpenPGP key	正在导入你的 OpenPGP 密钥
@@ -4112,8 +4164,9 @@ index 4f5651d..630dd04 100644
 +	This copy's page	MailCraft Çeviri 的页面
 +	Move to a date…	移动到日期…
 +	Copy to a date…	复制到日期…
++	Files	文件
 diff --git a/crates/ui-egui/src/i18n/zh-hant.tsv b/crates/ui-egui/src/i18n/zh-hant.tsv
-index 72fc02d..89f9b9e 100644
+index 72fc02d..a4a4fde 100644
 --- a/crates/ui-egui/src/i18n/zh-hant.tsv
 +++ b/crates/ui-egui/src/i18n/zh-hant.tsv
 @@ -522,6 +522,7 @@ letter	Sun	日
@@ -4124,7 +4177,7 @@ index 72fc02d..89f9b9e 100644
  	Your answer:	您的回覆:
  	{from} {month_from} – {to} {month} {year}	{year}年{month_from}{from}日 – {month}{to}日
  	{from} – {to} {month} {year}	{year}年{month}{from}日 – {to}日
-@@ -2896,3 +2897,29 @@ count	occurrences	次
+@@ -2896,3 +2897,30 @@ count	occurrences	次
  	Their mail brought another key than the one you imported, {fingerprint}: it's used only once you confirm it.	其郵件帶來了與你匯入的不同的另一個金鑰 {fingerprint}：只有在你確認後才會使用。
  	Checking OpenPGP keys	正在檢查 OpenPGP 金鑰
  	Importing your OpenPGP key	正在匯入你的 OpenPGP 金鑰
@@ -4154,6 +4207,7 @@ index 72fc02d..89f9b9e 100644
 +	This copy's page	MailCraft Çeviri 的頁面
 +	Move to a date…	移到日期…
 +	Copy to a date…	複製到日期…
++	Files	檔案
 diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
 index 177ebbf..f2b1e55 100644
 --- a/crates/ui-egui/src/lib.rs
@@ -4868,14 +4922,27 @@ index 1dfea62..e5f048f 100644
              let ghost = cr.translate(vec2(day.along(by), 0.0));
              moving::ghost(ui, t, ghost, &format!("{} – {}", hm(it.start + by, s), hm(it.end + by, s)));
 diff --git a/crates/ui-egui/src/panes/list.rs b/crates/ui-egui/src/panes/list.rs
-index 36e316a..71057dc 100644
+index 36e316a..33e2773 100644
 --- a/crates/ui-egui/src/panes/list.rs
 +++ b/crates/ui-egui/src/panes/list.rs
-@@ -476,7 +476,13 @@ fn list_body(s: &Session, st: &mut UiState, ui: &mut Ui, acts: &mut Vec<Action>)
+@@ -438,7 +438,10 @@ fn list_body(s: &Session, st: &mut UiState, ui: &mut Ui, acts: &mut Vec<Action>)
+     let Some(cached) = st.list_rows.take() else { return };
+     let ListRows { tops, odd, total, .. } = &cached;
+     let (tops, total) = (tops.as_slice(), *total);
+-    if rows.is_empty() {
++    // The user's own files kept with the folder, over its mail.
++    let kept = crate::panes::nav::Listed::of(s, ui.ctx());
++    let kept_h = kept.as_ref().map_or(0.0, |k| k.height());
++    if rows.is_empty() && kept.is_none() {
+         ui.vertical_centered(|ui| {
+             ui.add_space(60.0);
+             let (r, _) = ui.allocate_exact_size(vec2(44.0, 44.0), Sense::hover());
+@@ -476,10 +479,22 @@ fn list_body(s: &Session, st: &mut UiState, ui: &mut Ui, acts: &mut Vec<Action>)
      let has_footer = s.more_on_server().is_some() || s.search.is_some();
      // A page (Page Up, Page Down): the rows shown at once, less one kept in view.
      st.list_page = ((ui.available_height() / mh.max(1.0)).floor() as u64).saturating_sub(1).max(1);
 -    egui::ScrollArea::vertical().auto_shrink(false).id_salt("list").show_viewport(ui, |ui, viewport| {
+-        ui.set_height(total + if has_footer { FOOTER_H } else { 0.0 });
 +    let mut area = egui::ScrollArea::vertical().auto_shrink(false).id_salt("list");
 +    let to_top = std::mem::take(&mut st.list_to_top);
 +    if to_top {
@@ -4883,9 +4950,18 @@ index 36e316a..71057dc 100644
 +    }
 +    let scroll_to = scroll_to.filter(|_| !to_top);
 +    area.show_viewport(ui, |ui, viewport| {
-         ui.set_height(total + if has_footer { FOOTER_H } else { 0.0 });
++        ui.set_height(kept_h + total + if has_footer { FOOTER_H } else { 0.0 });
          let origin = ui.min_rect().min;
          let width = ui.available_width();
++        if let Some(kept) = &kept {
++            kept.show(&t, ui, origin, width, acts);
++        }
++        // The mail's own places start after them.
++        let origin = origin + vec2(0.0, kept_h);
++        let viewport = viewport.translate(vec2(0.0, -kept_h));
+         if let Some(ri) = scroll_to
+             && let Some(&top) = tops.get(ri)
+         {
 diff --git a/crates/ui-egui/src/panes/list/row.rs b/crates/ui-egui/src/panes/list/row.rs
 index e317189..6374503 100644
 --- a/crates/ui-egui/src/panes/list/row.rs
@@ -4901,7 +4977,7 @@ index e317189..6374503 100644
              crate::menus::submenu(ui, tl!("Junk"), |ui| crate::junk_menu(ui, s, acts));
              item(ui, acts, tl!("Ignore"), Action::Run("mail.ignore", json!({})));
 diff --git a/crates/ui-egui/src/panes/nav.rs b/crates/ui-egui/src/panes/nav.rs
-index cddb546..ae421d8 100644
+index cddb546..aae4484 100644
 --- a/crates/ui-egui/src/panes/nav.rs
 +++ b/crates/ui-egui/src/panes/nav.rs
 @@ -16,9 +16,11 @@ use crate::theme::{self, Tokens};
@@ -4912,7 +4988,7 @@ index cddb546..ae421d8 100644
  mod mailboxes;
  mod rows;
  use folder_rows::{dropped_mail, folder_row};
-+pub(crate) use kept::{DragKept, picked};
++pub(crate) use kept::{DragKept, Listed, picked};
  use mailboxes::{move_items, section_drag, shared_section};
  use rows::{CORNER, Count, RowIs, corner_inset, corner_row, corner_top, row, section_header};
  
@@ -5053,10 +5129,10 @@ index de6c515..97b0c89 100644
              acts.push(Action::Run("mail.markAllRead", json!({"account": account, "folder": path})));
 diff --git a/crates/ui-egui/src/panes/nav/kept.rs b/crates/ui-egui/src/panes/nav/kept.rs
 new file mode 100644
-index 0000000..f3696f5
+index 0000000..a1e1cfd
 --- /dev/null
 +++ b/crates/ui-egui/src/panes/nav/kept.rs
-@@ -0,0 +1,198 @@
+@@ -0,0 +1,292 @@
 +//! The user's own files in the folder pane: under the mail folder each is kept with, a folder of
 +//! them opening and closing as a mail folder does. They're dragged onto another folder, onto a
 +//! message being written (attached) or out of the window (a copy).
@@ -5065,7 +5141,7 @@ index 0000000..f3696f5
 +
 +use mailcraft_engine::store::KeptFile;
 +
-+use super::rows::{Count, RowIs, row};
++use super::rows::{Count, RowIs, row, section_header};
 +use super::*;
 +use crate::app::{Kept, KeptDo};
 +
@@ -5146,6 +5222,22 @@ index 0000000..f3696f5
 +        }
 +    }
 +
++    /// What shows of the files with a mail folder, in order: each file, how deep it is, and
++    /// whether it's a folder open.
++    fn shown(&self, at: (&str, Option<u64>), depth: usize, open: &dyn Fn(u64) -> bool, out: &mut Vec<(&'a KeptFile, usize, bool)>) {
++        // (No deeper than the files go: a damaged list can't go round for ever.)
++        if depth > 64 {
++            return;
++        }
++        for f in self.0.get(&at).into_iter().flatten() {
++            let shown = f.dir && open(f.id);
++            out.push((f, depth, shown));
++            if shown {
++                self.shown((at.0, Some(f.id)), depth.saturating_add(1), open, out);
++            }
++        }
++    }
++
 +    fn inside(
 +        &self,
 +        t: &Tokens,
@@ -5170,6 +5262,82 @@ index 0000000..f3696f5
 +            }
 +            if shown {
 +                self.inside(t, ui, acts, account, (at.0, Some(f.id)), depth.saturating_add(1), open);
++            }
++        }
++    }
++}
++
++/// The files kept with the mail folder the message list shows, over its mail: the same rows as in
++/// the folder pane, under a heading that folds them away.
++pub(crate) struct Listed<'a> {
++    account: &'a str,
++    files: Vec<(&'a KeptFile, usize, bool)>,
++    /// How many are with the folder itself.
++    count: usize,
++    folded: bool,
++}
++
++/// The heading's height in the list, and a file's row.
++const LIST_HEAD: f32 = 28.0;
++const LIST_ROW: f32 = 30.0;
++
++fn folded_id() -> egui::Id {
++    egui::Id::unique("list-kept-folded")
++}
++
++impl<'a> Listed<'a> {
++    /// Those of the folder `s` shows; none for a search, a filter or several folders at once.
++    pub(crate) fn of(s: &'a Session, ctx: &egui::Context) -> Option<Listed<'a>> {
++        let View::Folder { account, folder } = &s.view else { return None };
++        if s.search.is_some() || s.open_search_folder_name().is_some() || s.filter != mailcraft_engine::ListFilter::All {
++            return None;
++        }
++        let shelf = Shelf::new(s.kept_files(account));
++        let count = shelf.0.get(&(folder.as_str(), None)).map_or(0, Vec::len);
++        if count == 0 {
++            return None;
++        }
++        let folded = ctx.data(|d| d.get_temp::<bool>(folded_id())).unwrap_or(false);
++        let mut files = Vec::new();
++        if !folded {
++            let open = ctx.data(|d| d.get_temp::<HashSet<(String, u64)>>(open_id())).unwrap_or_default();
++            shelf.shown((folder, None), 1, &|id| open.contains(&(account.clone(), id)), &mut files);
++        }
++        Some(Listed { account, files, count, folded })
++    }
++
++    pub(crate) fn height(&self) -> f32 {
++        LIST_HEAD + self.files.len() as f32 * LIST_ROW + if self.folded { 0.0 } else { 6.0 }
++    }
++
++    /// Drawn from `at`, `width` wide; only the rows in sight.
++    pub(crate) fn show(&self, t: &Tokens, ui: &mut Ui, at: egui::Pos2, width: f32, acts: &mut Vec<Action>) {
++        let place = |y: f32, h: f32| egui::Rect::from_min_size(at + vec2(6.0, y), vec2((width - 12.0).max(0.0), h));
++        let put = |ui: &mut Ui, r: egui::Rect, id: (&str, u64), add: &mut dyn FnMut(&mut Ui) -> bool| {
++            ui.scope_builder(egui::UiBuilder::new().id_salt(id).max_rect(r).layout(egui::Layout::top_down(egui::Align::Min)), |ui| add(ui)).inner
++        };
++        let head = place(0.0, LIST_HEAD);
++        if ui.is_rect_visible(head) {
++            let label = format!("{} ({})", tl!("Files"), self.count);
++            if put(ui, head, ("list-kept-head", 0), &mut |ui| section_header(ui, t, &label, !self.folded).clicked()) {
++                ui.data_mut(|d| d.insert_temp(folded_id(), !self.folded));
++                ui.ctx().request_repaint();
++            }
++        }
++        for (i, (f, depth, shown)) in self.files.iter().enumerate() {
++            let r = place(LIST_HEAD + i as f32 * LIST_ROW, LIST_ROW);
++            if !ui.is_rect_visible(r) {
++                continue;
++            }
++            if put(ui, r, ("list-kept", f.id), &mut |ui| kept_row(t, ui, acts, self.account, f, *depth, *shown)) {
++                let key = (self.account.to_string(), f.id);
++                ui.data_mut(|d| {
++                    let open = d.get_temp_mut_or_default::<HashSet<(String, u64)>>(open_id());
++                    if !open.remove(&key) {
++                        open.insert(key);
++                    }
++                });
++                ui.ctx().request_repaint();
 +            }
 +        }
 +    }
@@ -5220,6 +5388,8 @@ index 0000000..f3696f5
 +        }
 +    } else if resp.double_clicked() || (resp.clicked() && ui.input(|i| i.key_pressed(egui::Key::Enter))) {
 +        acts.push(act(KeptDo::Open));
++    } else if resp.clicked() {
++        acts.push(act(KeptDo::Show));
 +    }
 +    if resp.drag_started() {
 +        resp.dnd_set_drag_payload(DragKept { account: account.to_string(), id: f.id });
@@ -5310,10 +5480,10 @@ index 08d5161..e0805e6 100644
      let fill = if hovering_drop { t.accent.gamma_multiply(0.3) } else { crate::motion::mix(t.hover_row.gamma_multiply(hover), t.accent_soft, sel) };
      ui.painter().rect_filled(rect, f32::from(crate::sizes::CONTROL_RADIUS), fill);
 diff --git a/crates/ui-egui/src/reading.rs b/crates/ui-egui/src/reading.rs
-index a8ee32b..338c7d4 100644
+index a8ee32b..2b8acba 100644
 --- a/crates/ui-egui/src/reading.rs
 +++ b/crates/ui-egui/src/reading.rs
-@@ -37,6 +37,7 @@ mod reactions;
+@@ -37,10 +37,12 @@ mod reactions;
  mod security;
  mod signature_card;
  pub(crate) mod text_selection;
@@ -5321,7 +5491,12 @@ index a8ee32b..338c7d4 100644
  mod videos;
  #[cfg(test)]
  pub(crate) use attachments::Shown;
-@@ -62,7 +63,7 @@ pub(crate) use compose::recipients as compose_chips;
+ pub(crate) use attachments::ShownAttachment;
++pub(crate) use attachments::ShownKept;
+ pub(crate) use attachments::VIDEO_THUMBS;
+ pub(crate) use attachments::bound_video_frames;
+ pub(crate) use attachments::decode;
+@@ -62,7 +64,7 @@ pub(crate) use compose::recipients as compose_chips;
  #[cfg(test)]
  pub(crate) use compose::send_block_text;
  use compose::*;
@@ -5330,7 +5505,17 @@ index a8ee32b..338c7d4 100644
  pub(crate) use frame_lru::FrameLru;
  pub(crate) use long_text::LongText;
  #[cfg(test)]
-@@ -333,6 +334,7 @@ fn message_text(s: &Session, st: &mut UiState, ui: &mut Ui, o: &Open<'_>, format
+@@ -82,6 +84,9 @@ pub fn show(s: &mut Session, st: &mut UiState, ui: &mut Ui, acts: &mut Vec<Actio
+         return;
+     }
+     let t = st.tokens;
++    if kept_preview(s, st, ui, acts) {
++        return;
++    }
+     if s.reading.is_none() {
+         // Several selected: how many, as Outlook's pane says (issue #26).
+         let n = s.selection.len();
+@@ -333,6 +338,7 @@ fn message_text(s: &Session, st: &mut UiState, ui: &mut Ui, o: &Open<'_>, format
      if p.had_html {
          html_bar(s, &t, ui, &r.key, p, formatted, acts);
      }
@@ -5338,7 +5523,7 @@ index a8ee32b..338c7d4 100644
      // A mailing list's way out (issue #272): a link, opened as a message's links are (a web page
      // in the browser, a mail address a new message), all of it on hover and copied from its menu.
      if let Some(u) = &p.unsubscribe {
-@@ -386,6 +388,8 @@ fn message_text(s: &Session, st: &mut UiState, ui: &mut Ui, o: &Open<'_>, format
+@@ -386,6 +392,8 @@ fn message_text(s: &Session, st: &mut UiState, ui: &mut Ui, o: &Open<'_>, format
  /// The message's text itself, in the reading pane's colours (`st.tokens`).
  fn message_body(s: &Session, st: &mut UiState, ui: &mut Ui, o: &Open<'_>, formatted: bool, acts: &mut Vec<Action>) {
      let (r, p) = (o.r, o.p);
@@ -5347,6 +5532,218 @@ index a8ee32b..338c7d4 100644
      // The text is selected as one, whatever it's drawn as (`text_selection`).
      text_selection::begin(st, ui, ui.scope_id().with(("message-text", r.key.to_id())), o.in_window);
      // A search on: what it found marked (issue #173), the text drawn as formatted lines.
+diff --git a/crates/ui-egui/src/reading/attachments.rs b/crates/ui-egui/src/reading/attachments.rs
+index 5984f56..cd14ad4 100644
+--- a/crates/ui-egui/src/reading/attachments.rs
++++ b/crates/ui-egui/src/reading/attachments.rs
+@@ -5,6 +5,9 @@ use std::sync::Arc;
+ use super::*;
+ 
+ mod heif;
++mod kept;
++pub(crate) use kept::ShownKept;
++pub(super) use kept::kept_preview;
+ 
+ pub(super) fn kind_icon(k: AttachmentKind) -> Icon {
+     match k {
+@@ -404,7 +407,6 @@ pub(super) fn attachment_preview(
+     a: &mime::AttachmentInfo,
+     acts: &mut Vec<Action>,
+ ) {
+-    let t = st.tokens;
+     let kept = st.attachment_shown.as_ref().filter(|k| k.key == *key && k.index == a.index && Arc::ptr_eq(&k.parsed, parsed));
+     let shown = match kept {
+         Some(k) => k.shown.clone(),
+@@ -419,9 +421,17 @@ pub(super) fn attachment_preview(
+             shown
+         }
+     };
++    show_shown(st, ui, key, a, &shown, acts);
++}
++
++/// A file as it was read for its preview; its pictures and pages are `key`'s.
++pub(super) fn show_shown(st: &mut UiState, ui: &mut Ui, key: &MessageKey, a: &mime::AttachmentInfo, shown: &Shown, acts: &mut Vec<Action>) {
++    let t = st.tokens;
+     let width = ui.available_width();
+-    match shown.as_ref() {
+-        Shown::Picture => match st.pictures.get(key, a.index, Want::Big) {
++    // (The file of no message is its key's first.)
++    let index = if a.index == NO_MESSAGE { 0 } else { a.index };
++    match shown {
++        Shown::Picture => match st.pictures.get(key, index, Want::Big) {
+             Got::Ready(tex) => {
+                 let sz = tex.size_vec2();
+                 let scale = (width / sz.x).min(1.0);
+@@ -510,6 +520,9 @@ pub(super) fn read_shown(a: &mime::AttachmentInfo, data: Option<&[u8]>) -> Shown
+     }
+ }
+ 
++/// In place of an attachment's number: a file in no message, with no Save as of its own.
++pub(super) const NO_MESSAGE: usize = usize::MAX;
++
+ pub(super) fn no_preview(t: &Tokens, ui: &mut Ui, a: &mime::AttachmentInfo, acts: &mut Vec<Action>) {
+     ui.add_space(30.0);
+     ui.vertical_centered(|ui| {
+@@ -520,12 +533,13 @@ pub(super) fn no_preview(t: &Tokens, ui: &mut Ui, a: &mime::AttachmentInfo, acts
+         ui.label(RichText::new(tl!("Open it in its app, or save it.")).color(t.faint).small());
+         ui.add_space(8.0);
+         ui.horizontal(|ui| {
+-            let w = 180.0;
++            let saves = a.index != NO_MESSAGE;
++            let w = if saves { 180.0 } else { 80.0 };
+             ui.add_space(((ui.available_width() - w) / 2.0).max(0.0));
+             if widgets::pill_button(ui, Icon::PopOut, "Open", t).clicked() {
+                 acts.push(Action::OpenAttachment(a.index));
+             }
+-            if widgets::pill_button(ui, Icon::File, "Save as…", t).clicked() {
++            if saves && widgets::pill_button(ui, Icon::File, "Save as…", t).clicked() {
+                 acts.push(Action::SaveAttachment(a.index));
+             }
+         });
+@@ -539,15 +553,16 @@ pub(super) const PDF_PAGES: usize = 60;
+ /// (and kept): one not drawn yet takes the room the one before it had.
+ pub(super) fn pdf_pages(st: &mut UiState, ui: &mut Ui, key: &MessageKey, a: &mime::AttachmentInfo, width: f32, acts: &mut Vec<Action>) {
+     let t = st.tokens;
++    let index = if a.index == NO_MESSAGE { 0 } else { a.index };
+     // Made at the next 100 pixels up and drawn to the width: a window being resized doesn't
+     // make the pages again for each pixel.
+     let px = ((width * ui.ctx().pixels_per_point()).clamp(200.0, 2400.0) / 100.0).ceil() as u32 * 100;
+-    let count = st.pictures.pages(key, a.index);
++    let count = st.pictures.pages(key, index);
+     // A4's shape until a page is drawn.
+     let mut shape = 297.0 / 210.0;
+     for n in 0..count.unwrap_or(1).min(PDF_PAGES) {
+         let guess = Rect::from_min_size(ui.cursor().min, vec2(width, width * shape));
+-        let got = if ui.is_rect_visible(guess) { st.pictures.get(key, a.index, Want::PdfPage { n, px }) } else { Got::Pending };
++        let got = if ui.is_rect_visible(guess) { st.pictures.get(key, index, Want::PdfPage { n, px }) } else { Got::Pending };
+         if n == 0 && matches!(got, Got::Failed) {
+             no_preview(&t, ui, a, acts);
+             return;
+diff --git a/crates/ui-egui/src/reading/attachments/kept.rs b/crates/ui-egui/src/reading/attachments/kept.rs
+new file mode 100644
+index 0000000..06451a2
+--- /dev/null
++++ b/crates/ui-egui/src/reading/attachments/kept.rs
+@@ -0,0 +1,119 @@
++//! One of the user's own files kept with a mail folder, shown in the reading pane as an
++//! attachment is.
++
++use super::*;
++use crate::app::{Kept, KeptDo};
++use crate::reading::pictures::MAX_EACH;
++
++/// Files often big that have no preview, by how their names end.
++const FILMS: [&str; 10] = ["mp4", "mov", "avi", "mkv", "mp3", "wav", "m4a", "dmg", "iso", "exe"];
++
++/// The kept file the reading pane shows, as it was read for that.
++pub(crate) struct ShownKept {
++    pub(crate) account: String,
++    pub(crate) id: u64,
++    /// The folder it was clicked in: another opened lets go of it.
++    view: mailcraft_engine::View,
++    info: mime::AttachmentInfo,
++    /// A picture's or a PDF's bytes, which its pictures are made from.
++    data: Option<Arc<Vec<u8>>>,
++    shown: Shown,
++}
++
++impl ShownKept {
++    /// Kept file `id` read to be shown; one too big, or that can't be read, has no preview.
++    pub(crate) fn read(s: &Session, account: &str, id: u64) -> Option<ShownKept> {
++        let f = s.kept_files(account).iter().find(|f| f.id == id && !f.dir)?;
++        let info = mime::AttachmentInfo {
++            index: NO_MESSAGE,
++            name: f.name.clone(),
++            mime: String::new(),
++            size: usize::try_from(f.size).unwrap_or(usize::MAX),
++            inline: false,
++            content_id: None,
++            content_location: None,
++        };
++        let pictured = matches!(info.kind(), AttachmentKind::Image | AttachmentKind::Pdf);
++        // (Not read at all when nothing would come of it: a film, an archive.)
++        let readable = !matches!(info.kind(), AttachmentKind::Archive)
++            && !FILMS.contains(&info.name.rsplit('.').next().unwrap_or_default().to_ascii_lowercase().as_str());
++        let data = if readable {
++            s.store.as_ref().and_then(|st| {
++                st.kept_bytes(account, id, MAX_EACH).unwrap_or_else(|e| {
++                    log::warn!("a kept file can't be shown: {e}");
++                    None
++                })
++            })
++        } else {
++            None
++        };
++        let shown = match &data {
++            None => Shown::Nothing,
++            Some(d) if mime::text_preview_kind("", &f.name) == Some("text") => read_shown(&info, Some(in_utf8(d).as_bytes())),
++            Some(d) => read_shown(&info, Some(d)),
++        };
++        let data = data.filter(|_| pictured).map(Arc::new);
++        Some(ShownKept { account: account.to_string(), id, view: s.view.clone(), info, data, shown })
++    }
++}
++
++/// A text file's text: UTF-8, UTF-16 when it starts by saying so, else as Windows wrote it here
++/// (Windows-1254, which is Western European but for the Turkish letters).
++fn in_utf8(data: &[u8]) -> std::borrow::Cow<'_, str> {
++    let named = match data {
++        [0xff, 0xfe, rest @ ..] => mime::decode_in("utf-16le", rest),
++        [0xfe, 0xff, rest @ ..] => mime::decode_in("utf-16be", rest),
++        [0xef, 0xbb, 0xbf, rest @ ..] => return String::from_utf8_lossy(rest),
++        _ if std::str::from_utf8(data).is_ok() => None,
++        _ => mime::decode_in("windows-1254", data),
++    };
++    named.map_or_else(|| String::from_utf8_lossy(data), Into::into)
++}
++
++/// The kept file clicked, in place of a message; whether there was one. A message opened, another
++/// folder, or the file gone lets go of it.
++pub(in crate::reading) fn kept_preview(s: &Session, st: &mut UiState, ui: &mut Ui, acts: &mut Vec<Action>) -> bool {
++    let Some(k) = st.kept_shown.take() else { return false };
++    if s.reading.is_some()
++        || !s.selection.is_empty()
++        || s.view != k.view
++        || (!s.kept_unread(&k.account) && !s.kept_files(&k.account).iter().any(|f| f.id == k.id))
++    {
++        return false;
++    }
++    let t = st.tokens;
++    let key = MessageKey { account: k.account.clone(), folder: format!("\u{0}kept/{}", k.id), validity: 0, uid: 0 };
++    if let Some(data) = &k.data {
++        st.pictures.keep_file(&key, data);
++    }
++    let mut mine = Vec::new();
++    egui::ScrollArea::vertical().auto_shrink(false).id_salt(("kept-file", &k.account, k.id)).show(ui, |ui| {
++        egui::Frame::new().inner_margin(Margin { left: 24, right: 24, top: READING_TOP, bottom: 24 }).show(ui, |ui| {
++            ui.horizontal(|ui| {
++                let (r, _) = ui.allocate_exact_size(vec2(28.0, 28.0), Sense::hover());
++                icons::paint(ui.painter(), icons::centered(r, 22.0), kind_icon(k.info.kind()), t.accent);
++                ui.with_layout(crate::bidi::row_from_end(Align::Center), |ui| {
++                    if widgets::pill_button(ui, Icon::PopOut, "Open", &t).clicked() {
++                        mine.push(Action::OpenAttachment(NO_MESSAGE));
++                    }
++                    ui.with_layout(crate::bidi::column(), |ui| {
++                        ui.add(egui::Label::new(RichText::new(&k.info.name).font(theme::semibold(crate::sizes::SUBTITLE)).color(t.text)).truncate());
++                        ui.label(RichText::new(widgets::human_size(k.info.size)).color(t.dim).small());
++                    });
++                });
++            });
++            ui.add_space(10.0);
++            let sep = ui.available_rect_before_wrap();
++            ui.painter().line_segment([sep.left_top(), sep.right_top()], egui::Stroke::new(1.0, t.border));
++            ui.add_space(12.0);
++            show_shown(st, ui, &key, &k.info, &k.shown, &mut mine);
++        });
++    });
++    // What the preview asks is asked of the kept file.
++    acts.extend(mine.into_iter().filter_map(|a| match a {
++        Action::OpenAttachment(_) => Some(Action::Kept(Kept { account: k.account.clone(), id: k.id, what: KeptDo::Open })),
++        _ => None,
++    }));
++    st.kept_shown = Some(k);
++    true
++}
 diff --git a/crates/ui-egui/src/reading/compose.rs b/crates/ui-egui/src/reading/compose.rs
 index dfb71b9..aa637a4 100644
 --- a/crates/ui-egui/src/reading/compose.rs
@@ -5783,6 +6180,37 @@ index 0000000..feaf95e
 +    ui.painter().text(rect.center(), egui::Align2::CENTER_CENTER, emoji, theme::regular(SIZE), t.text);
 +    resp.clicked()
 +}
+diff --git a/crates/ui-egui/src/reading/pictures.rs b/crates/ui-egui/src/reading/pictures.rs
+index 93607fc..7d6d332 100644
+--- a/crates/ui-egui/src/reading/pictures.rs
++++ b/crates/ui-egui/src/reading/pictures.rs
+@@ -42,7 +42,7 @@ const DONE_MAX: usize = 32 << 20;
+ /// Most bytes of a message's files kept taken out (also the most one read takes out).
+ const SOURCES_MAX: usize = 128 << 20;
+ /// Largest file taken out to be shown (the largest PDF drawn).
+-const MAX_EACH: usize = 40 << 20;
++pub(crate) const MAX_EACH: usize = 40 << 20;
+ /// Most thumbnails asked of one message; its other chips show their kind's icon (a picture
+ /// opened, a `cid:` picture and a PDF's pages are always asked).
+ const MAX_PER_MESSAGE: usize = 200;
+@@ -320,6 +320,17 @@ impl Pictures {
+         }
+     }
+ 
++    /// A file in no message (one of the user's own, kept with a folder), shown this frame: its
++    /// pictures are made from these bytes, there again if they were let go of for room.
++    pub(crate) fn keep_file(&mut self, key: &MessageKey, data: &Arc<Vec<u8>>) {
++        let mut sources = lock(&self.shared.sources);
++        let id = (key.clone(), 0);
++        if !sources.map.contains_key(&id) {
++            sources.bytes = sources.bytes.saturating_add(data.len());
++            sources.map.insert(id, data.clone());
++        }
++    }
++
+     /// Frames ended so far (what's shown least recently goes first elsewhere too).
+     pub(crate) fn frame(&self) -> u64 {
+         self.frame
 diff --git a/crates/ui-egui/src/reading/translate.rs b/crates/ui-egui/src/reading/translate.rs
 new file mode 100644
 index 0000000..9530e07
@@ -7059,6 +7487,19 @@ index 0000000..9267e13
 +    assert!(a.session.find_task(&uid).is_none(), "deleted");
 +    assert_eq!(with_title(&a).len(), 1, "its copy stays");
 +}
+diff --git a/crates/ui-egui/src/tests/pictures.rs b/crates/ui-egui/src/tests/pictures.rs
+index 994d92b..7bbefa9 100644
+--- a/crates/ui-egui/src/tests/pictures.rs
++++ b/crates/ui-egui/src/tests/pictures.rs
+@@ -172,7 +172,7 @@ fn a_logo_pasted_with_a_signature_comes_along() {
+ }
+ 
+ /// A PDF of `pages` pages (100 x 50 points), each with a box in it.
+-fn pdf(pages: usize) -> Vec<u8> {
++pub(super) fn pdf(pages: usize) -> Vec<u8> {
+     let content = "0 0 1 rg 10 10 40 30 re f";
+     let kids: Vec<String> = (0..pages).map(|k| format!("{} 0 R", 3 + 2 * k)).collect();
+     let mut objects = vec!["<< /Type /Catalog /Pages 2 0 R >>".to_string(), format!("<< /Type /Pages /Kids [{}] /Count {pages} >>", kids.join(" "))];
 diff --git a/crates/ui-egui/src/tests/reading.rs b/crates/ui-egui/src/tests/reading.rs
 index 23e7746..d9f1b1d 100644
 --- a/crates/ui-egui/src/tests/reading.rs
@@ -7802,10 +8243,10 @@ index 0000000..1960b64
 +    assert_eq!(body(&a), "Thanks😊❤️ Ann!");
 +}
 diff --git a/crates/ui-egui/src/tests/writing/files.rs b/crates/ui-egui/src/tests/writing/files.rs
-index 5b17a49..ccd4b13 100644
+index 5b17a49..b179ba5 100644
 --- a/crates/ui-egui/src/tests/writing/files.rs
 +++ b/crates/ui-egui/src/tests/writing/files.rs
-@@ -642,3 +642,216 @@ fn a_file_of_the_message_written_opens() {
+@@ -642,3 +642,357 @@ fn a_file_of_the_message_written_opens() {
      assert_eq!(opened.borrow().len(), before + 1, "opened from its menu");
      assert_eq!(a.session.compose.as_ref().unwrap().attachments.len(), 2, "and still attached");
  }
@@ -8013,6 +8454,147 @@ index 5b17a49..ccd4b13 100644
 +    a.act(crate::Action::Kept(crate::app::Kept { account: "sample".into(), id, what: crate::app::KeptDo::Delete }));
 +    assert!(at(&ctx, &mut a, "Gone").is_some() && at(&ctx, &mut a, "Belgeler").is_some());
 +    assert!(at(&ctx, &mut a, "plan.pdf").is_none(), "deleted");
++}
++
++/// They're in the message list too, over the mail of the folder they're with, which keeps its
++/// place under them; folded away by their heading, and out of a filtered list.
++#[test]
++fn kept_files_are_over_the_folders_mail() {
++    let (mut a, dir) = app("kept-in-list");
++    std::fs::create_dir_all(dir.join("Belgeler")).unwrap();
++    std::fs::write(dir.join("Belgeler/rapor.xlsx"), b"PK veri").unwrap();
++    std::fs::write(dir.join("plan.pdf"), b"%PDF-1.4").unwrap();
++    let paths: Vec<String> = ["Belgeler", "plan.pdf"].iter().map(|n| dir.join(n).to_string_lossy().into_owned()).collect();
++    let ctx = egui::Context::default();
++    ctx.enable_accesskit();
++    let size = egui::vec2(1280.0, 800.0);
++    let look = |a: &mut MailApp| (0..3).map(|_| named(&ctx, a, size)).last().unwrap();
++    let list = |a: &MailApp| a.ui.panes.iter().find(|(p, _)| *p == crate::Pane::List).unwrap().1;
++    let at = |a: &mut MailApp, name: &str| {
++        let nodes = look(a);
++        let list = list(a);
++        nodes.iter().filter(|n| n.name().is_some_and(|l| l.starts_with(name))).filter_map(Named::centre).find(|c| list.contains(*c))
++    };
++    let mail = |a: &mut MailApp| {
++        let tops = look(a).iter().filter(|n| n.role == egui::accesskit::Role::ListItem).filter_map(|n| n.rect).map(|r| r.min.y).collect::<Vec<_>>();
++        tops.into_iter().reduce(f32::min)
++    };
++    let click = |a: &mut MailApp, pos: egui::Pos2| {
++        let press = |pressed| Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: Modifiers::NONE };
++        for e in [Event::PointerMoved(pos), press(true), press(false)] {
++            frame(&ctx, a, vec![e]);
++        }
++    };
++    let before = mail(&mut a).expect("mail in the Inbox");
++    assert!(at(&mut a, "Files").is_none());
++    let to = mailcraft_engine::store::KeptIn { account: "sample", folder: "INBOX", within: None };
++    assert_eq!(a.session.store.as_ref().unwrap().keep_files(to, &paths), (2, vec![]));
++    a.session.remove_kept("sample", u64::MAX).ok();
++    let (folder, plan) = (at(&mut a, "Belgeler").expect("the folder"), at(&mut a, "plan.pdf").expect("the file"));
++    let after = mail(&mut a).unwrap();
++    assert!(folder.y < plan.y && plan.y < after && after > before, "{folder:?} {plan:?} {before} {after}");
++    // The folder opens there.
++    assert!(at(&mut a, "rapor.xlsx").is_none());
++    click(&mut a, folder);
++    assert!(at(&mut a, "rapor.xlsx").is_some());
++    // A message under them is still the one clicked.
++    let first =
++        look(&mut a).iter().filter(|n| n.role == egui::accesskit::Role::ListItem).filter_map(Named::centre).min_by(|x, y| x.y.total_cmp(&y.y));
++    click(&mut a, first.unwrap());
++    let top = a.session.row_keys().first().cloned();
++    assert_eq!(a.session.focus, top);
++    // Delete on a file asks about the file.
++    let plan = at(&mut a, "plan.pdf").unwrap();
++    click(&mut a, plan);
++    frame(&ctx, &mut a, vec![key_plain(Key::Delete)]);
++    assert!(matches!(&a.ui.dialog, Some(Dialog::DeleteKept { name, .. }) if name == "plan.pdf"));
++    a.ui.dialog = None;
++    // A filter is about mail; the heading folds them away.
++    a.run("list.filter", json!({"value": "unread"}));
++    assert!(at(&mut a, "plan.pdf").is_none());
++    a.run("list.filter", json!({"value": "all"}));
++    let head = at(&mut a, "Files").expect("the heading");
++    click(&mut a, head);
++    assert!(at(&mut a, "plan.pdf").is_none() && at(&mut a, "Files").is_some());
++    // A folder with files and no mail shows them.
++    a.run("folder.create", json!({"account": "sample", "name": "Bos"}));
++    let to = mailcraft_engine::store::KeptIn { account: "sample", folder: "Bos", within: None };
++    assert_eq!(a.session.store.as_ref().unwrap().keep_files(to, &paths), (2, vec![]));
++    a.session.remove_kept("sample", u64::MAX).ok();
++    a.run("folder.open", json!({"account": "sample", "folder": "Bos"}));
++    assert!(a.session.list.is_empty());
++    let head = at(&mut a, "Files").expect("the heading, folded still");
++    click(&mut a, head);
++    assert!(at(&mut a, "plan.pdf").is_some());
++}
++
++/// A click on one shows it in the reading pane, as an attachment is: a picture, a PDF, text
++/// (Turkish from an old Windows program too); another says it has no preview. No message stays
++/// selected behind it, and one opened takes its place back.
++#[test]
++fn a_kept_file_clicked_is_previewed() {
++    let (mut a, dir) = app("kept-preview");
++    let png = super::super::pictures::png(300, 200);
++    let pdf = super::super::pictures::pdf(2);
++    let files: [(&str, &[u8]); 5] = [
++        ("resim.png", &png),
++        ("belge.pdf", &pdf),
++        ("eski.txt", b"\xdeirket \xf6zeti"),
++        ("yeni.txt", "Şirket özeti".as_bytes()),
++        ("arsiv.zip", b"PK"),
++    ];
++    for (n, d) in files {
++        std::fs::write(dir.join(n), d).unwrap();
++    }
++    let paths: Vec<String> = files.iter().map(|(n, _)| dir.join(n).to_string_lossy().into_owned()).collect();
++    let to = mailcraft_engine::store::KeptIn { account: "sample", folder: "INBOX", within: None };
++    assert_eq!(a.session.store.as_ref().unwrap().keep_files(to, &paths), (5, vec![]));
++    let ctx = egui::Context::default();
++    ctx.enable_accesskit();
++    let size = egui::vec2(1280.0, 800.0);
++    let first = a.session.list.first().unwrap().key.clone();
++    a.run("list.select", json!({"key": first.to_id()}));
++    let pane = |a: &mut MailApp| {
++        let nodes = (0..8).map(|_| named(&ctx, a, size)).last().unwrap();
++        let r = a.ui.panes.iter().find(|(p, _)| *p == crate::Pane::Reading).unwrap().1;
++        nodes
++            .iter()
++            .filter(|n| Named::centre(n).is_some_and(|c| r.contains(c)))
++            .filter_map(|n| n.name().map(str::to_string))
++            .collect::<Vec<_>>()
++            .join("|")
++    };
++    let show = |a: &mut MailApp, name: &str| {
++        let nodes = (0..3).map(|_| named(&ctx, a, size)).last().unwrap();
++        let list = a.ui.panes.iter().find(|(p, _)| *p == crate::Pane::List).unwrap().1;
++        let pos =
++            nodes.iter().filter(|n| n.name().is_some_and(|l| l.starts_with(name))).filter_map(Named::centre).find(|c| list.contains(*c)).unwrap();
++        let press = |pressed| Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: Modifiers::NONE };
++        for e in [Event::PointerMoved(pos), press(true), press(false)] {
++            frame(&ctx, a, vec![e]);
++        }
++        pane(a)
++    };
++    let none = "There's no preview for this file.";
++    for (name, says) in [("eski.txt", "Şirket özeti"), ("yeni.txt", "Şirket özeti"), ("arsiv.zip", none)] {
++        let said = show(&mut a, name);
++        assert!(said.contains(name) && said.contains(says), "{name}: {said}");
++        assert!(a.session.reading.is_none() && a.session.selection.is_empty(), "no mail selected behind it");
++    }
++    for name in ["resim.png", "belge.pdf"] {
++        let said = show(&mut a, name);
++        assert!(said.contains(name) && !said.contains(none), "{name}: {said}");
++        let key = MessageKey { account: "sample".into(), folder: format!("\u{0}kept/{}", a.ui.kept_shown.as_ref().unwrap().id), validity: 0, uid: 0 };
++        if name == "belge.pdf" {
++            assert_eq!(a.ui.pictures.pages(&key, 0), Some(2), "its pages drawn");
++        } else {
++            assert!(matches!(a.ui.pictures.get(&key, 0, crate::reading::Want::Big), crate::reading::Got::Ready(_)), "drawn");
++        }
++    }
++    // The message clicked again is read again; the file's preview is let go of.
++    a.run("list.select", json!({"key": first.to_id()}));
++    let said = pane(&mut a);
++    assert!(!said.contains("belge.pdf") && a.ui.kept_shown.is_none(), "{said}");
 +}
 +
 +fn key_plain(k: Key) -> Event {

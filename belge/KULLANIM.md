@@ -192,6 +192,12 @@ Bilgisayarınızdaki bir dosyayı ya da klasörü soldaki posta klasörlerinden 
 Dosya o klasörün altında durur; çift tıklayınca açılır, yazdığınız iletiye ya da başka bir klasöre
 sürüklenir, sağ tıklayınca kopyalanır ya da silinir. Kopyala ve yapıştır da aynı işi yapar.
 
+Klasörü açtığınızda dosyalar posta listesinin en üstünde, **Dosyalar** başlığının altında da görünür;
+başlığa basınca katlanır. Dosyaya bir kez tıklayınca okuma alanında önizlenir: resim, PDF, Word, Excel,
+PowerPoint ve metin dosyaları. Önizlemesi olmayanı **Aç** ile kendi programında açın.
+
+- Arama yaparken, bir süzgeç seçiliyken ve bütün gelen kutuları birlikte açıkken listede dosyalar görünmez.
+- 40 MB'tan büyük dosyalar önizlenmez.
 - Dosyalar yalnız bu bilgisayarda, hesabın veri dosyasının içinde saklanır; telefonda ya da web'de görünmez.
 - Açılan dosya salt okunur bir kopyadır. Değiştirirseniz başka yere kaydedip yeniden bırakın.
 - Silinen dosya geri gelmez.
